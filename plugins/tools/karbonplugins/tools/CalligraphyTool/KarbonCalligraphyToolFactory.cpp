@@ -18,6 +18,7 @@ KarbonCalligraphyToolFactory::KarbonCalligraphyToolFactory()
     : KoToolFactoryBase("KarbonCalligraphyTool")
 {
     setToolTip(i18n("Calligraphy"));
+    setToolName(i18n("Calligraphy"));
     setSection(ToolBoxSection::Main);
     setIconName(koIconNameCStr("calligraphy"));
     setPriority(6);
@@ -33,8 +34,10 @@ KoToolBase *KarbonCalligraphyToolFactory::createTool(KoCanvasBase *canvas)
     return new KarbonCalligraphyTool(canvas);
 }
 
-QList<QAction *> KarbonCalligraphyToolFactory::createActionsImpl()
+QList<QAction *> KarbonCalligraphyToolFactory::createActionsImpl(KoToolManager *toolManager)
 {
+    Q_UNUSED(toolManager);
+
     KisActionRegistry *actionRegistry = KisActionRegistry::instance();
     QList<QAction *> actions;
 

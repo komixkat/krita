@@ -44,6 +44,7 @@
 #include "widgets/kis_iconwidget.h"
 
 #include "widgets/gradient/KisGradientChooser.h"
+#include "KisMainWindow.h"
 #include "KisViewManager.h"
 #include "kis_config.h"
 #include "kis_paintop_box.h"
@@ -110,7 +111,7 @@ void KisControlFrame::setup(QWidget *parent)
     connect(m_viewManager->canvasResourceProvider(), SIGNAL(sigBGColorChanged(KoColor)), m_dual, SLOT(setBackgroundColor(KoColor)));
     connect(m_viewManager->canvasResourceProvider(), SIGNAL(sigFGColorChanged(KoColor)), m_dual, SLOT(setForegroundColor(KoColor)));
     m_dual->setFixedSize(28, 28);
-    connect(m_viewManager, &KisViewManager::viewChanged, [this]() {
+    connect(m_viewManager, &KisViewManager::viewChanged, this, [this]() {
         slotUpdateDisplayRenderer(m_dual);
     });
 
@@ -129,7 +130,7 @@ void KisControlFrame::setup(QWidget *parent)
     connect(m_viewManager->canvasResourceProvider(), SIGNAL(sigFGColorChanged(KoColor)), m_foreground, SLOT(setForegroundColor(KoColor)));
     m_foreground->setFixedSize(28, 28);
     connect(action, SIGNAL(triggered()), m_foreground, SLOT(openForegroundDialog()));
-    connect(m_viewManager, &KisViewManager::viewChanged, [this](){
+    connect(m_viewManager, &KisViewManager::viewChanged, this, [this](){
         slotUpdateDisplayRenderer(m_foreground);
     });
 
@@ -148,7 +149,7 @@ void KisControlFrame::setup(QWidget *parent)
     connect(m_viewManager->canvasResourceProvider(), SIGNAL(sigFGColorChanged(KoColor)), m_background, SLOT(setForegroundColor(KoColor)));
     m_background->setFixedSize(28, 28);
     connect(action, SIGNAL(triggered()), m_background, SLOT(openBackgroundDialog()));
-    connect(m_viewManager, &KisViewManager::viewChanged, [this]() {
+    connect(m_viewManager, &KisViewManager::viewChanged,this, [this]() {
         slotUpdateDisplayRenderer(m_background);
     });
 
@@ -167,7 +168,7 @@ void KisControlFrame::setup(QWidget *parent)
     connect(m_viewManager->canvasResourceProvider(), SIGNAL(sigFGColorChanged(KoColor)), m_swap, SLOT(setForegroundColor(KoColor)));
     m_swap->setFixedSize(28, 28);
     connect(action, SIGNAL(triggered()), m_swap, SLOT(swapColours()));
-    connect(m_viewManager, &KisViewManager::viewChanged, [this]() {
+    connect(m_viewManager, &KisViewManager::viewChanged, this, [this]() {
         slotUpdateDisplayRenderer(m_swap);
     });
 
@@ -184,7 +185,7 @@ void KisControlFrame::setup(QWidget *parent)
     connect(m_reset, SIGNAL(backgroundColorChanged(KoColor)), m_viewManager->canvasResourceProvider(), SLOT(slotSetBGColor(KoColor)));
     m_reset->setFixedSize(28, 28);
     connect(action, SIGNAL(triggered()), m_reset, SLOT(ResetColours()));
-    connect(m_viewManager, &KisViewManager::viewChanged, [this]() {
+    connect(m_viewManager, &KisViewManager::viewChanged, this, [this]() {
         slotUpdateDisplayRenderer(m_reset);
     });
     
@@ -198,11 +199,6 @@ void KisControlFrame::setup(QWidget *parent)
 
 
     createDockerBox(m_viewManager);
-
-    action = new QWidgetAction(this);
-    action->setText(i18n("&Docker Box"));
-    m_viewManager->actionCollection()->addAction("dockerBox", action);
-    action->setDefaultWidget(m_dockerPopupButton);
 }
 
 void KisControlFrame::slotUpdateDisplayRenderer(KoDualColorButton* colourSelector)
@@ -363,6 +359,14 @@ void KisControlFrame::createDockerBox(KisViewManager * view)
     m_dockerPopupButton->setArrowVisible(false);
 
     m_dockerPopup = new KisDockerHud(i18n("Toolbar Docker Box"), "toolbar");
+
+    /**
+     * Explicitly set the parent of the docker box popup to make sure it
+     * can be positioned even when the button is hidden and the popup is
+     * requested via a shortcut.
+     */
+    m_dockerPopup->setParent(m_viewManager->mainWindow());
+
     // Set a reasonable minimum size so that dockers capable of being tiny are not,
     // but are not too big either
     m_dockerPopup->setMinimumHeight(300);
@@ -374,4 +378,6 @@ void KisControlFrame::createDockerBox(KisViewManager * view)
     view->actionCollection()->addAction("docker_box", action);
     connect(action, SIGNAL(triggered()), m_dockerPopupButton, SLOT(showPopupWidget()));
     m_dockerPopup->addAction(action);
+
+    action->setDefaultWidget(m_dockerPopupButton);
 }

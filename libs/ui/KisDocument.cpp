@@ -66,6 +66,7 @@
 #include <QPainter>
 #include <QRect>
 #include <QScopedPointer>
+#include <QScopedValueRollback>
 #include <QSize>
 #include <QStringList>
 #include <QtGlobal>
@@ -992,7 +993,9 @@ QByteArray KisDocument::serializeToNativeByteArray()
         return buffer.data();
     }
 
-    d->savingImage = d->image;
+    // temporary set the saving image to avoid shared pointer
+    // leaking (see bug 528540)
+    QScopedValueRollback<KisImageSP> rollback(d->savingImage, d->image);
 
     if (!filter->convert(this, &buffer).isOk()) {
         qWarning() << "serializeToByteArray():: Could not export to our native format";
@@ -2690,17 +2693,7 @@ bool KisDocument::newImage(const QString& name,
     documentInfo()->setAboutInfo("abstract", description);
 
     KisConfig cfg(false);
-    cfg.defImageWidth(width);
-    cfg.defImageHeight(height);
-    cfg.defImageResolution(imageResolution);
-    if (!cfg.useDefaultColorSpace())
-    {
-        cfg.defColorModel(image->colorSpace()->colorModelId().id());
-        cfg.setDefaultColorDepth(image->colorSpace()->colorDepthId().id());
-        cfg.defColorProfile(image->colorSpace()->profile()->name());
-    }
-
-    bool autopin = cfg.autoPinLayersToTimeline();
+    const bool autopin = cfg.autoPinLayersToTimeline();
 
     KisLayerSP bgLayer;
     if (bgStyle == KisConfig::RASTER_LAYER || bgStyle == KisConfig::FILL_LAYER) {

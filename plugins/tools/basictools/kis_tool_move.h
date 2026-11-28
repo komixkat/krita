@@ -181,6 +181,7 @@ public:
     KisToolMoveFactory()
             : KisToolPaintFactoryBase("KritaTransform/KisToolMove") {
         setToolTip(i18n("Move Tool"));
+        setToolName(i18n("Move Tool"));
         setSection(ToolBoxSection::Transform);
         setActivationShapeId(KRITA_TOOL_ACTIVATION_ID);
         setPriority(3);
@@ -194,7 +195,7 @@ public:
         return new KisToolMove(canvas);
     }
 
-    QList<QAction *> createActionsImpl() override;
+    QList<QAction *> createActionsImpl(KoToolManager *toolManager) override;
 };
 
 #endif // KIS_TOOL_MOVE_H_

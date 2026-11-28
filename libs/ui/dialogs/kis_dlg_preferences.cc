@@ -86,6 +86,7 @@
 #include "KisMainWindow.h"
 #include "KisMimeDatabase.h"
 #include "kis_file_name_requester.h"
+#include "KisSplashSourceDialog.h"
 #include <KisWidgetConnectionUtils.h>
 #include <dialogs/KisFrameRateLimitModel.h>
 #include <KisPlatformPluginInterfaceFactory.h>
@@ -119,6 +120,10 @@
 #endif
 #include "config-high-dpi-scale-factor-rounding-policy.h"
 #include "KisWindowsPackageUtils.h"
+#endif
+
+#ifdef Q_OS_ANDROID
+#include <KisAndroidUtils.h>
 #endif
 
 /**
@@ -523,6 +528,10 @@ GeneralTab::GeneralTab(QWidget *_parent, const char *_name)
 
     m_chkConvertOnImport->setChecked(cfg.convertToImageColorspaceOnImport());
 
+    m_splashScreenImage = cfg.splashScreenImage();
+    slotUpdateCurrentSplashScreenTitle();
+    connect(m_btnChangeSplash, &QPushButton::clicked, this, &GeneralTab::slotChangeSplashScreen);
+
     m_undoStackSize->setValue(cfg.undoStackLimit());
     chkCumulativeUndo->setChecked(cfg.useCumulativeUndoRedo());
     connect(chkCumulativeUndo, SIGNAL(toggled(bool)), btnAdvancedCumulativeUndo, SLOT(setEnabled(bool)));
@@ -673,7 +682,7 @@ GeneralTab::GeneralTab(QWidget *_parent, const char *_name)
     // this should be the last item we add.
     m_resourceFolderSelector->addItem(i18n("Choose Manually"));
 
-    connect(m_resourceFolderSelector, qOverload<int>(&QComboBox::activated), [this](int index) {
+    connect(m_resourceFolderSelector, qOverload<int>(&QComboBox::activated), this, [this](int index) {
         const int previousIndex = m_resourceFolderSelector->currentIndex();
 
         // if it is the last item in the last item, then open file picker and set the name returned as the filename
@@ -752,6 +761,7 @@ GeneralTab::GeneralTab(QWidget *_parent, const char *_name)
 
         connect(grpWindowsAppData,
                 &KisWarningBlock::linkActivated,
+                qApp,
                 [userPath = appDataDir.absolutePath(),
                  privatePath = privateResourceDir.absolutePath()](const QString &link) {
                     if (link == QStringLiteral("copyuser")) {
@@ -809,6 +819,9 @@ void GeneralTab::setDefault()
     //convert to minutes
     m_autosaveSpinBox->setValue(cfg.autoSaveInterval(true) / 60);
     chkHideAutosaveFiles->setChecked(true);
+
+    m_splashScreenImage = cfg.splashScreenImage(true);
+    slotUpdateCurrentSplashScreenTitle();
 
     m_undoStackSize->setValue(cfg.undoStackLimit(true));
     chkCumulativeUndo->setChecked(cfg.useCumulativeUndoRedo(true));
@@ -931,6 +944,20 @@ void GeneralTab::colorSamplePreviewOutlineEnabledChanged(int value)
     m_lblColorSamplerPreviewSizePreview->setOutlineEnabled(value);
 }
 
+void GeneralTab::slotUpdateCurrentSplashScreenTitle()
+{
+    m_lblCurrentSplash->setText(KisSplashScreen::getAvailableSource(m_splashScreenImage).description());
+}
+
+void GeneralTab::slotChangeSplashScreen()
+{
+    KisSplashSourceDialog dlg(m_splashScreenImage, this);
+    if (dlg.exec() == QDialog::Accepted) {
+        m_splashScreenImage = dlg.selectedKey();
+        slotUpdateCurrentSplashScreenTitle();
+    }
+}
+
 void GeneralTab::setButtonGroupEnabled(const QButtonGroup &buttonGroup, bool value)
 {
     Q_FOREACH(QAbstractButton* button, buttonGroup.buttons()) {
@@ -1025,6 +1052,11 @@ int GeneralTab::autoSaveInterval()
 {
     //convert to seconds
     return m_autosaveCheckBox->isChecked() ? m_autosaveSpinBox->value() * 60 : 0;
+}
+
+QString GeneralTab::splashScreenImage() const
+{
+    return m_splashScreenImage;
 }
 
 int GeneralTab::undoStackSize()
@@ -1771,6 +1803,12 @@ void TabletSettingsTab::setDefault()
     m_page->chkUseIgnoreHistoricTabletEventsWorkaround->setChecked(cfg.useIgnoreHistoricTabletEventsWorkaround(true));
 #endif
 
+#ifdef Q_OS_ANDROID
+    if (KisAndroidUtils::canHideTouchAndStylusCursors()) {
+        m_page->chkHideTouchAndStylusCursorsWorkaround->setChecked(cfg.hideTouchAndStylusCursorsWorkaround(true));
+    }
+#endif
+
     m_page->chkUseTimestampsForBrushSpeed->setChecked(false);
     m_page->intMaxAllowedBrushSpeed->setValue(30);
     m_page->intBrushSpeedSmoothing->setValue(3);
@@ -1839,6 +1877,16 @@ TabletSettingsTab::TabletSettingsTab(QWidget* parent, const char* name): QWidget
     m_page->chkUseIgnoreHistoricTabletEventsWorkaround->setChecked(cfg.useIgnoreHistoricTabletEventsWorkaround());
 #else
     m_page->chkUseIgnoreHistoricTabletEventsWorkaround->hide();
+#endif
+
+#ifdef Q_OS_ANDROID
+    if (KisAndroidUtils::canHideTouchAndStylusCursors()) {
+        m_page->chkHideTouchAndStylusCursorsWorkaround->setChecked(cfg.hideTouchAndStylusCursorsWorkaround());
+    } else {
+        m_page->chkHideTouchAndStylusCursorsWorkaround->hide();
+    }
+#else
+    m_page->chkHideTouchAndStylusCursorsWorkaround->hide();
 #endif
 
     m_page->intMaxAllowedBrushSpeed->setRange(1, 100);
@@ -3128,6 +3176,7 @@ bool KisDlgPreferences::editPreferences(std::optional<PageDesc>page)
         cfg.setSelectionActionBar(m_general->chkEnableSelectionActionBar->isChecked());
 
         cfg.setConvertToImageColorspaceOnImport(m_general->convertToImageColorspaceOnImport());
+        cfg.setSplashScreenImage(m_general->splashScreenImage());
         cfg.setUndoStackLimit(m_general->undoStackSize());
         cfg.setCumulativeUndoRedo(m_general->chkCumulativeUndo->isChecked());
         cfg.setCumulativeUndoData(m_general->m_cumulativeUndoData);
@@ -3213,6 +3262,13 @@ bool KisDlgPreferences::editPreferences(std::optional<PageDesc>page)
 #if KRITA_QT_HAS_ANDROID_IGNORE_HISTORIC_TABLET_EVENTS
         cfg.setUseIgnoreHistoricTabletEventsWorkaround(
             m_tabletSettings->m_page->chkUseIgnoreHistoricTabletEventsWorkaround->isChecked());
+#endif
+
+#ifdef Q_OS_ANDROID
+        if (KisAndroidUtils::canHideTouchAndStylusCursors()) {
+            cfg.setHideTouchAndStylusCursorsWorkaround(
+                m_tabletSettings->m_page->chkHideTouchAndStylusCursorsWorkaround->isChecked());
+        }
 #endif
 
         cfg.writeEntry<int>("maxAllowedSpeedValue", m_tabletSettings->m_page->intMaxAllowedBrushSpeed->value());

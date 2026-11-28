@@ -101,6 +101,7 @@ public Q_SLOTS:
     void slotChangeTwoPointDensity(double value);
     void slotChangeTwoPointUseVertical(int value);
     void slotChangeSubdivisions(int value);
+    void slotChangeBrushPriority(int value);
     void slotChangeMinorSubdivisions(int value);
     void slotEnableFixedLength(int enabled);
     void slotChangeFixedLength(double value);
@@ -187,6 +188,7 @@ public:
     KisAssistantToolFactory()
             : KoToolFactoryBase("KisAssistantTool") {
         setToolTip(i18n("Assistant Tool"));
+        setToolName(i18n("Assistant Tool"));
         setSection(ToolBoxSection::View);
         setIconName(koIconNameCStr("krita_tool_assistant"));
         setPriority(0);
@@ -204,4 +206,3 @@ public:
 
 
 #endif
-

@@ -1,6 +1,17 @@
+if (NOT ANDROID)
+    kis_add_test(KisVideoExportOptionsTest.cpp
+        ../animation/VideoExportOptionsDialog.cpp
+        ../animation/KisHDRMetadataOptions.cpp
+        TEST_NAME KisVideoExportOptionsTest
+        LINK_LIBRARIES kritaui kritatestsdk
+    )
+    target_include_directories(KisVideoExportOptionsTest PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/..)
+endif()
+
 kis_add_tests(
     kis_image_view_converter_test.cpp
     kis_shape_selection_test.cpp
+    kis_clipboard_test.cpp
     kis_coordinates_converter_test.cpp
     kis_grid_config_test.cpp
     kis_temporary_paint_constraint_test.cpp
@@ -118,6 +129,10 @@ kis_add_test(
     LINK_LIBRARIES kritaui kritalibkis kritatestsdk
     )
 
+kis_add_test(move_selection_stroke_test.cpp  ../../../sdk/tests/stroke_testing_utils.cpp
+        TEST_NAME MoveSelectionStrokeTest
+        LINK_LIBRARIES kritadefaulttools_static kritabasicflakes kritaui kritatestsdk
+)
 
 ##### Tests that currently fail and should be fixed #####
 
@@ -125,11 +140,6 @@ kis_add_test(
 krita_add_broken_unit_test(
     kis_painting_assistants_decoration_test.cpp ../../../sdk/tests/testutil.cpp
     TEST_NAME KisPaintingAssistantsDecorationTest
-    LINK_LIBRARIES kritaui kritatestsdk
-    )
-
-krita_add_broken_unit_test( kis_clipboard_test.cpp
-    TEST_NAME KisClipboardTest
     LINK_LIBRARIES kritaui kritatestsdk
     )
 

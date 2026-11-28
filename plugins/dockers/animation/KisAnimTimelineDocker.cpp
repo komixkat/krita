@@ -116,6 +116,20 @@ KisAnimTimelineDockerTitlebar::KisAnimTimelineDockerTitlebar(QWidget* parent) :
         btnRemoveKeyframe->setAutoRaise(true);
         layout->addWidget(btnRemoveKeyframe);
 
+        layout->addSpacing(SPACING_UNIT);
+
+        btnCloneKeyframe = new QToolButton(this);
+        btnCloneKeyframe->setAutoRaise(true);
+        layout->addWidget(btnCloneKeyframe);
+
+        btnCopyKeyframe = new QToolButton(this);
+        btnCopyKeyframe->setAutoRaise(true);
+        layout->addWidget(btnCopyKeyframe);
+
+        btnPasteKeyframe = new QToolButton(this);
+        btnPasteKeyframe->setAutoRaise(true);
+        layout->addWidget(btnPasteKeyframe);
+
         widgetAreaLayout->addWidget(widget);
     }
 
@@ -306,7 +320,7 @@ KisAnimTimelineDocker::KisAnimTimelineDocker()
     // Titlebar Widget..
     setTitleBarWidget(m_d->titlebar);
 
-    connect(m_d->titlebar->btnOnionSkinsMenu, &QToolButton::released, [this](){
+    connect(m_d->titlebar->btnOnionSkinsMenu, &QToolButton::released, this, [this](){
         if (m_d->mainWindow) {
             QDockWidget *docker = m_d->mainWindow->dockWidget("OnionSkinsDocker");
             if (docker) {
@@ -654,6 +668,14 @@ void KisAnimTimelineDocker::unsetCanvas()
     setCanvas(0);
 }
 
+void KisAnimTimelineDocker::setUpFrameOptionButton(const KisAction *action,const QString iconName,QToolButton *button)
+{
+    button->setIcon(KisIconUtils::loadIcon(iconName));
+    button->setIconSize(QSize(22, 22));
+    button->setToolTip(action->toolTip());
+    QObject::connect(button, SIGNAL(released()), action, SLOT(trigger()));
+}
+
 void KisAnimTimelineDocker::setViewManager(KisViewManager *view)
 {
     m_d->mainWindow = view->mainWindow();
@@ -665,16 +687,22 @@ void KisAnimTimelineDocker::setViewManager(KisViewManager *view)
     KisAnimTimelineDockerTitlebar* titleBar = static_cast<KisAnimTimelineDockerTitlebar*>(titleBarWidget());
 
     action = actionManager->actionByName("add_blank_frame");
-    titleBar->btnAddKeyframe->setDefaultAction(action);
-    titleBar->btnAddKeyframe->setIconSize(QSize(22, 22));
+    setUpFrameOptionButton(action,"addblankframe",titleBar->btnAddKeyframe);
 
     action = actionManager->actionByName("add_duplicate_frame");
-    titleBar->btnDuplicateKeyframe->setDefaultAction(action);
-    titleBar->btnDuplicateKeyframe->setIconSize(QSize(22, 22));
+    setUpFrameOptionButton(action,"addduplicateframe",titleBar->btnDuplicateKeyframe);
 
     action = actionManager->actionByName("remove_frames");
-    titleBar->btnRemoveKeyframe->setDefaultAction(action);
-    titleBar->btnRemoveKeyframe->setIconSize(QSize(22, 22));
+    setUpFrameOptionButton(action,"deletekeyframe",titleBar->btnRemoveKeyframe);
+
+    action = actionManager->actionByName("copy_frames_as_clones");
+    setUpFrameOptionButton(action,"add-clone-frame-22",titleBar->btnCloneKeyframe);
+
+    action = actionManager->actionByName("copy_frames");
+    setUpFrameOptionButton(action,"copy-keyframe-22",titleBar->btnCopyKeyframe);
+
+    action = actionManager->actionByName("paste_frames");
+    setUpFrameOptionButton(action,"paste-keyframes-22",titleBar->btnPasteKeyframe);
 
     // Connect playback-related actions..
     action = actionManager->createAction("toggle_playback");

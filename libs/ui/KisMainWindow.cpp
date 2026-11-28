@@ -361,6 +361,64 @@ public:
     }
 };
 
+//This feels like a bit of a hack tbh, but better than digging around in QMdiArea
+class TabBarFilter : public QObject {
+public:
+    TabBarFilter(QMdiArea *mdi)
+        : mdi(mdi)
+    {
+    }
+
+    bool eventFilter(QObject *watched, QEvent *event) override
+    {
+        // This probably has too many checks, but i do not trust it to not trigger them
+        QTabBar *tabBar = dynamic_cast<QTabBar *>(watched);
+        if (!tabBar) {
+            // Shouldn't happen, but better safe than sorry
+            return false;
+        }
+
+        if (event->type() != QEvent::ToolTip) {
+            return false;
+        }
+
+        QHelpEvent *ev = dynamic_cast<QHelpEvent *>(event);
+        if (!ev) {
+            return false;
+        }
+
+        int tabIndex = tabBar->tabAt(ev->pos());
+
+        if (tabIndex == -1 || tabIndex > (mdi->subWindowList().count() - 1)) {
+            return false;
+        }
+
+        QMdiSubWindow *win = mdi->subWindowList()[tabIndex];
+
+        if (!win) {
+            return false;
+        }
+
+        KisView *view = dynamic_cast<KisView *>(win->widget());
+        if (!view) {
+            return false;
+        }
+
+        QString title = view->getTitle();
+
+        if (view->document()->isModified()) {
+            title += "*";
+        }
+
+        tabBar->setTabToolTip(tabIndex, title);
+
+        return false;
+    };
+
+private:
+    QMdiArea *mdi;
+};
+
 KisMainWindow::KisMainWindow(QUuid uuid)
     : KXmlGuiWindow()
     , d(new Private(this, uuid))
@@ -395,7 +453,7 @@ KisMainWindow::KisMainWindow(QUuid uuid)
 
     connect(this, SIGNAL(restoringDone()), this, SLOT(forceDockTabFonts()));
     connect(this, SIGNAL(themeChanged()), d->viewManager, SLOT(updateIcons()));
-    connect(this, SIGNAL(themeChanged()), KoToolManager::instance(), SLOT(themeChanged()));
+    connect(this, SIGNAL(themeChanged()), d->viewManager->toolManager(), SLOT(themeChanged()));
     connect(KisPart::instance(), SIGNAL(documentClosed(QString)), SLOT(updateWindowMenu()));
     connect(KisPart::instance(), SIGNAL(documentOpened(QString)), SLOT(updateWindowMenu()));
     connect(KisConfigNotifier::instance(), SIGNAL(configChanged()), this, SLOT(configChanged()));
@@ -434,7 +492,7 @@ KisMainWindow::KisMainWindow(QUuid uuid)
     if (d->toolOptionsDocker) {
         dockwidgetActions[d->toolOptionsDocker->toggleViewAction()->text()] = d->toolOptionsDocker->toggleViewAction();
     }
-    connect(KoToolManager::instance(), SIGNAL(toolOptionWidgetsChanged(KoCanvasController*,QList<QPointer<QWidget> >)), this, SLOT(newOptionWidgets(KoCanvasController*,QList<QPointer<QWidget> >)));
+    connect(d->viewManager->toolManager(), SIGNAL(toolOptionWidgetsChanged(KoCanvasController*,QList<QPointer<QWidget> >)), this, SLOT(newOptionWidgets(KoCanvasController*,QList<QPointer<QWidget> >)));
 
     Q_FOREACH (QString title, dockwidgetActions.keys()) {
         d->dockWidgetMenu->addAction(dockwidgetActions[title]);
@@ -472,7 +530,7 @@ KisMainWindow::KisMainWindow(QUuid uuid)
     // Load all the actions from the tool plugins
     // ToolBoxDocker needs them when at setViewManager()
     Q_FOREACH(KoToolFactoryBase *toolFactory, KoToolRegistry::instance()->values()) {
-        toolFactory->createActions(actionCollection());
+        toolFactory->createActions(actionCollection(), d->viewManager->toolManager());
     }
 
 
@@ -674,6 +732,8 @@ KisMainWindow::KisMainWindow(QUuid uuid)
         tabBar->setExpanding(true);
         tabBar->setAcceptDrops(true);
         tabBar->setChangeCurrentOnDrag(true);
+
+        tabBar->installEventFilter(new TabBarFilter(d->mdiArea));
     }
 
     applyMainWindowSettings(d->windowStateConfig);
@@ -850,7 +910,7 @@ void KisMainWindow::showView(KisView *imageView, QMdiSubWindow *subwin)
          * So here we just explicitly call the tool activation stub.
          */
 
-        KoToolManager::instance()->initializeCurrentToolForCanvas();
+        d->viewManager->toolManager()->initializeCurrentToolForCanvas();
 
         // No, no, no: do not try to call this _before_ the show() has
         // been called on the view; only when that has happened is the
@@ -2491,17 +2551,12 @@ QDockWidget* KisMainWindow::createDockWidget(KoDockFactoryBase* factory)
         }
 
         if (dockWidget->titleBarWidget() && !dockWidget->titleBarWidget()->inherits("KisUtilityTitleBar")) {
-            dockWidget->titleBarWidget()->setVisible(KisConfig(true).showDockerTitleBars());
+            dockWidget->titleBarWidget()->setVisible(showTitlebars);
         }
 
         dockWidget->setObjectName(factory->id());
         dockWidget->setParent(this);
-        if (!showTitlebars) {
-            if (dockWidget->titleBarWidget() && !dockWidget->titleBarWidget()->inherits("KisUtilityTitleBar")) {
-                dockWidget->titleBarWidget()->setVisible(false);
-            }
-            dockWidget->setFeatures(QDockWidget::NoDockWidgetFeatures);
-        }
+
         if (dockWidget->widget() && dockWidget->widget()->layout())
             dockWidget->widget()->layout()->setContentsMargins(1, 1, 1, 1);
 
@@ -2781,6 +2836,7 @@ void KisMainWindow::updateWindowMenu()
 
     connect(workspaceMenu->addAction(i18nc("@action:inmenu", "&New Workspace...")),
             &QAction::triggered,
+            this,
             [=]() {
         QString name;
         name = QInputDialog::getText(this, i18nc("@title:window", "New Workspace..."),
@@ -3041,7 +3097,7 @@ QPointer<KisView> KisMainWindow::activeKisView()
 
 void KisMainWindow::newOptionWidgets(KoCanvasController *controller, const QList<QPointer<QWidget> > &optionWidgetList)
 {
-    KIS_ASSERT_RECOVER_NOOP(controller == KoToolManager::instance()->activeCanvasController());
+    KIS_ASSERT_RECOVER_NOOP(controller == d->viewManager->toolManager()->activeCanvasController());
     bool isOurOwnView = false;
 
     Q_FOREACH (QPointer<KisView> view, KisPart::instance()->views()) {

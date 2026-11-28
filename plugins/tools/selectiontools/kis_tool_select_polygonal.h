@@ -46,6 +46,7 @@ public:
         : KisSelectionToolFactoryBase("KisToolSelectPolygonal")
     {
         setToolTip(i18n("Polygonal Selection Tool"));
+        setToolName(i18n("Polygonal Selection Tool"));
         setSection(ToolBoxSection::Select);
         setIconName(koIconNameCStr("tool_polygonal_selection"));
         setPriority(2);
@@ -58,10 +59,10 @@ public:
         return new KisToolSelectPolygonal(canvas);
     }
 
-    QList<QAction *> createActionsImpl() override
+    QList<QAction *> createActionsImpl(KoToolManager *toolManager) override
     {
         KisActionRegistry *actionRegistry = KisActionRegistry::instance();
-        QList<QAction *> actions = KisSelectionToolFactoryBase::createActionsImpl();
+        QList<QAction *> actions = KisSelectionToolFactoryBase::createActionsImpl(toolManager);
 
         actions << actionRegistry->makeQAction("undo_polygon_selection", this);
         actions << actionRegistry->makeQAction("selection_tool_mode_add", this);

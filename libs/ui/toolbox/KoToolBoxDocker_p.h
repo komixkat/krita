@@ -40,6 +40,7 @@ protected:
 protected Q_SLOTS:
     void updateToolBoxOrientation(Qt::DockWidgetArea);
     void updateFloating(bool);
+    void customizeDisabledTools();
 
 private:
     enum Orientation {
@@ -56,6 +57,7 @@ private:
 
 private:
     KoToolBox *m_toolBox;
+    KisViewManager *m_viewManager {nullptr};
     KoToolBoxScrollArea *m_scrollArea;
     QMenu *m_contextMenu {nullptr};
     Qt::DockWidgetArea m_dockArea {Qt::NoDockWidgetArea};

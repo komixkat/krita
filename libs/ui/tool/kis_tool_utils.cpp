@@ -29,6 +29,7 @@
 #include <KisViewManager.h>
 #include <kis_node_manager.h>
 #include <KoSelection.h>
+#include <kis_painter.h>
 
 #include <algorithm>
 
@@ -89,11 +90,14 @@ namespace KisToolUtils {
         
         // Color blending.
         if (!pure && blendColor && blend < 100) {
+            KoColor effectiveBlendColor = *blendColor;
+            effectiveBlendColor.convertTo(dev->colorSpace());
+
             //Scale from 0..100% to 0..255 range for mixOp weights.
             quint8 blendScaled = static_cast<quint8>(blend * 2.55f);
 
             const quint8 *colors[2];
-            colors[0] = blendColor->data();
+            colors[0] = effectiveBlendColor.data();
             colors[1] = sampledColor.data();
             qint16 weights[2];
             weights[0] = 255 - blendScaled;
@@ -267,7 +271,7 @@ namespace KisToolUtils {
         , updateColor(true)
         , addColorToCurrentPalette(false)
         , normaliseValues(false)
-        , sampleMerged(true)
+        , sampleSource(SampleSourceImage)
         , radius(1)
         , blend(100)
     {
@@ -280,7 +284,7 @@ namespace KisToolUtils {
         props.setProperty("updateColor", updateColor);
         props.setProperty("addPalette", addColorToCurrentPalette);
         props.setProperty("normaliseValues", normaliseValues);
-        props.setProperty("sampleMerged", sampleMerged);
+        props.setProperty("sampleSource", sampleSource);
         props.setProperty("radius", radius);
         props.setProperty("blend", blend);
 
@@ -300,9 +304,14 @@ namespace KisToolUtils {
         updateColor = props.getBool("updateColor", true);
         addColorToCurrentPalette = props.getBool("addPalette", false);
         normaliseValues = props.getBool("normaliseValues", false);
-        sampleMerged = props.getBool("sampleMerged", true);
+        sampleSource = static_cast<ColorSamplerSource>(props.getInt("sampleSource", static_cast<int>(SampleSourceImage)));
         radius = props.getInt("radius", 1);
         blend = props.getInt("blend", 100);
+    }
+
+    bool KRITAUI_EXPORT platformSupportsSetCursorPos()
+    {
+        return qApp->platformName() != "wayland";
     }
 
     void KRITAUI_EXPORT setCursorPos(const QPoint &point)
@@ -422,7 +431,7 @@ namespace KisToolUtils {
             } else if(!node->visible()) {
                 message = i18n("Layer is invisible.");
             } else if (blockedNoIndirectPainting) {
-                message = i18n("Layer can be painted in Wash Mode only.");
+                message = i18n("Layer can't be painted in Build Up mode.");
             } else {
                 message = i18n("Group not editable.");
             }
@@ -455,5 +464,92 @@ namespace KisToolUtils {
         return result != m_sizes.rend() ? *result : m_sizes.front();
     }
 
+
+    void trimDeviceForClipboard(KisImageSP image,
+                                KisPaintDeviceSP device,
+                                KisSelectionSP selection,
+                                bool makeSharpClip)
+    {
+        KIS_SAFE_ASSERT_RECOVER_RETURN(image);
+
+        QRect rc = selection ? selection->selectedExactRect() : image->bounds();
+
+        const KoColorSpace *cs = device->colorSpace();
+
+        if (selection) {
+            // Apply selection mask.
+            KisPaintDeviceSP selectionProjection = selection->projection();
+            const KoColorSpace *selCs = selection->projection()->colorSpace();
+
+            KisSequentialIterator layerIt(device, rc);
+            KisSequentialConstIterator selectionIt(selectionProjection, rc);
+
+            while (layerIt.nextPixel() && selectionIt.nextPixel()) {
+
+                /**
+                 * Sharp method is an exact reverse of COMPOSITE_OVER
+                 * so if you cover the cut/copied piece over its source
+                 * you get an exactly the same image without any seams
+                 */
+                if (makeSharpClip) {
+                    qreal dstAlpha = cs->opacityF(layerIt.rawData());
+                    qreal sel = selCs->opacityF(selectionIt.oldRawData());
+                    qreal newAlpha = sel * dstAlpha / (1.0 - dstAlpha + sel * dstAlpha);
+                    float mask = newAlpha / dstAlpha;
+
+                    cs->applyAlphaNormedFloatMask(layerIt.rawData(), &mask, 1);
+                } else {
+                    cs->applyAlphaU8Mask(layerIt.rawData(), selectionIt.oldRawData(), 1);
+                }
+            }
+
+            // if we have a selection, then we should remove the rest of the image
+            // and make it fully transparent
+            device->setDefaultPixel(KoColor::createTransparent(device->colorSpace()));
+            device->purgeDefaultPixels();
+        }
+
+        device->crop(rc);
+    }
+
+    KisImageSP buildImageForClipboard(KisImageSP srcImage, KisNodeList nodes)
+    {
+        KisImageSP clipImage = new KisImage(0, srcImage->width(), srcImage->height(), srcImage->colorSpace(), "ClipImage");
+        clipImage->setResolution(srcImage->xRes(), srcImage->yRes());
+        Q_FOREACH (KisNodeSP node, nodes) {
+            clipImage->addNode(node, clipImage->root());
+        }
+
+        clipImage->refreshGraphAsync();
+        clipImage->waitForDone();
+
+        return clipImage;
+    }
+
+    void recenterClip(KisPaintDeviceSP clip, const QPoint &newCenter)
+    {
+        const QRect clipBounds = clip->nonDefaultPixelArea();
+        const QPoint diff = newCenter - clipBounds.center();
+        clip->moveTo(clip->offset() + diff);
+    }
+
+    void ensureClipVisible(const QRect &imageBounds, KisPaintDeviceSP clip)
+    {
+        const QRect clipBounds = clip->nonDefaultPixelArea();
+        if (!imageBounds.intersects(clipBounds)) {
+            const QPoint diff = imageBounds.center() - clipBounds.center();
+            clip->moveTo(clip->offset() + diff);
+        }
+    }
+
+    void bakeDefaultPixel(KisPaintDeviceSP clip, const QRect &rc)
+    {
+        if (clip->defaultPixel().opacityU8() != OPACITY_TRANSPARENT_U8) {
+            KisPaintDeviceSP copy = new KisPaintDevice(clip->colorSpace());
+            copy->makeCloneFromRough(clip, rc);
+            KisPainter::copyAreaOptimized(rc.topLeft(), copy, clip, rc);
+            clip->setDefaultPixel(KoColor::createTransparent(clip->colorSpace()));
+        }
+    }
 
 }

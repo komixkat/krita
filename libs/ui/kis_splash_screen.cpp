@@ -18,7 +18,6 @@
 #include <QDir>
 #include <QRandomGenerator>
 #include <QStandardPaths>
-#include <QScreen>
 #include <QWindow>
 #include <QSvgWidget>
 #include <QVBoxLayout>
@@ -28,11 +27,13 @@
 #include <KisApplication.h>
 
 #include <kis_icon.h>
+#include <kis_config.h>
 
 #include <klocalizedstring.h>
-#include <kconfig.h>
-#include <ksharedconfig.h>
-#include <kconfiggroup.h>
+
+#ifdef Q_OS_ANDROID
+#include <KisAndroidDonations.h>
+#endif
 
 static void addDropShadow(QWidget *widget)
 {
@@ -42,6 +43,111 @@ static void addDropShadow(QWidget *widget)
     effect->setColor(QColor(0, 0, 0, 255));
     widget->setGraphicsEffect(effect);
 }
+
+QString KisSplashScreen::Source::description() const
+{
+    QString text = title;
+    if (isAvailable) {
+        if (isDefault) {
+            return i18nc("Splash image default", "%1 (default)", text);
+        } else {
+            return text;
+        }
+    } else {
+        return i18nc("Splash image unavailable", "%1 (not available)", text);
+    }
+}
+
+QString KisSplashScreen::Source::artistCredit() const
+{
+    if (!creditText.isEmpty()) {
+        return creditText;
+    }
+    if (artistName.isEmpty()) {
+        return QString();
+    } else {
+        return i18nc("splash image credit", "Artwork by: %1", artistName);
+    }
+}
+
+namespace {
+
+// --- custom splash override -------------------------------------------------
+// One splash is picked at random per launch, in this order:
+//   1. $KRITA_CUSTOM_SPLASH (one existing file path, no credit)
+//   2. every png/jpg/jpeg/webp in <config dir>/splashes/ plus
+//      <config dir>/custom_splash.png (Linux: ~/.config/krita/splashes/)
+//   3. the images bundled into this build (:/splash/custom/)
+//   4. nothing: fall through to the stock Krita splash.
+// User images can set a credit via the first line of splashes/credit.txt;
+// bundled images use kBundledCredit. The pick is cached so every caller in one
+// session (startup splash, About dialog, Android splash) sees the same image.
+KisSplashScreen::Source customSplashSource()
+{
+    static const QString kBundledCredit = QStringLiteral("Screenshot by komixkat");
+    static QString s_path;
+    static QString s_credit;
+    static bool s_resolved = false;
+
+    if (!s_resolved) {
+        s_resolved = true;
+        const QString envPath = qEnvironmentVariable("KRITA_CUSTOM_SPLASH");
+        if (!envPath.isEmpty() && QFileInfo::exists(envPath)) {
+            s_path = envPath;
+        } else {
+            const QString configDir =
+                QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation);
+            const QDir splashDir(configDir + QStringLiteral("/splashes"));
+            const QStringList nameFilters = {
+                QStringLiteral("*.png"), QStringLiteral("*.jpg"),
+                QStringLiteral("*.jpeg"), QStringLiteral("*.webp")
+            };
+            QStringList candidates;
+            const QStringList files = splashDir.entryList(
+                nameFilters, QDir::Files | QDir::Readable, QDir::Name);
+            for (const QString &file : files) {
+                candidates << splashDir.filePath(file);
+            }
+            const QString single = configDir + QStringLiteral("/custom_splash.png");
+            if (QFileInfo::exists(single)) {
+                candidates << single;
+            }
+
+            const bool fromUser = !candidates.isEmpty();
+            if (!fromUser) {
+                const QDir bundledDir(QStringLiteral(":/splash/custom"));
+                const QStringList bundled = bundledDir.entryList(nameFilters, QDir::Files, QDir::Name);
+                for (const QString &file : bundled) {
+                    candidates << bundledDir.filePath(file);
+                }
+            }
+            if (!candidates.isEmpty()) {
+                s_path = candidates.at(
+                    int(QRandomGenerator::global()->bounded(quint32(candidates.size()))));
+                if (fromUser) {
+                    QFile creditFile(splashDir.filePath(QStringLiteral("credit.txt")));
+                    if (creditFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
+                        s_credit = QString::fromUtf8(creditFile.readLine()).trimmed();
+                    }
+                } else {
+                    s_credit = kBundledCredit;
+                }
+            }
+        }
+    }
+
+    KisSplashScreen::Source source;
+    source.key = QStringLiteral("custom");
+    source.title = i18nc("Splash screen option using a custom image", "Custom");
+    source.resourcePath = s_path;
+    source.creditText = s_credit;
+    source.isAvailable = !s_path.isEmpty();
+    source.isDefault = false;
+    return source;
+}
+
+} // namespace
+// ---------------------------------------------------------------------------
 
 KisSplashScreen::KisSplashScreen(int height, QWidget *parent, Qt::WindowFlags f)
     : QWidget(parent, f)
@@ -89,7 +195,7 @@ void KisSplashScreen::updateSplashImage(const int height)
     const int marginTop = height * 0.05;
     const int marginRight = height * 0.1;
 
-    Source source = getImageSource();
+    Source source = getCurrentSource();
     QPixmap img(source.resourcePath);
 
     if (img.isNull() || img.height() == 0) return;
@@ -118,7 +224,7 @@ void KisSplashScreen::updateSplashImage(const int height)
     m_loadingTextLabel->setFixedWidth(m_bannerSvg->geometry().right() - marginRight);
 
     // Place credits text on bottom right with similar margins.
-    m_artCreditsLabel->setText(source.artistCredit);
+    m_artCreditsLabel->setText(source.artistCredit());
     m_artCreditsLabel->setFixedWidth(m_loadingTextLabel->width());
     m_artCreditsLabel->setFixedHeight(20);
     m_artCreditsLabel->move(m_loadingTextLabel->x(), height - marginTop - m_artCreditsLabel->height());
@@ -133,106 +239,82 @@ void KisSplashScreen::setLoadingText(QString text)
     m_loadingTextLabel->setText(htmlText);
 }
 
-KisSplashScreen::Source KisSplashScreen::getImageSource()
+KisSplashScreen::Source KisSplashScreen::getCurrentSource()
 {
-    QString artistCredit = i18nc("Normal splash artist name", "Tyson Tan");
+    const Source custom = customSplashSource();
+    if (custom.isAvailable) {
+        return custom;
+    }
+    return getAvailableSource(KisConfig(true).splashScreenImage());
+}
 
-    // --- custom splash override ------------------------------------------
-    // One splash is picked at random per launch. Checked in order:
-    //   1. $KRITA_CUSTOM_SPLASH (one file path)
-    //   2. every image in <config dir>/splashes/ plus
-    //      <config dir>/custom_splash.png (e.g. ~/.config/krita/splashes/ on
-    //      Linux). Works without recompiling.
-    //   3. the images bundled into this build (:/splash/custom/, see
-    //      krita/data/splash/custom/ and splash.qrc)
-    //   4. the stock Krita splash below.
-    // Supported: png, jpg, jpeg, webp. Credit: bundled images use kBundledCredit,
-    // user images use the first line of splashes/credit.txt (none if absent).
-    // The pick is cached so every caller in one session (startup splash and
-    // the About dialog) sees the same image.
-    // Credit shown at the bottom right for the bundled images. Edit this one
-    // line to change it (set it to an empty string to show no credit).
-    static const QString kBundledCredit = QStringLiteral("Screenshot by komixkat");
-    static QString s_customPath;
-    static QString s_customCredit;
-    static bool s_customResolved = false;
-    if (!s_customResolved) {
-        s_customResolved = true;
-        const QString envPath = qEnvironmentVariable("KRITA_CUSTOM_SPLASH");
-        if (!envPath.isEmpty() && QFileInfo::exists(envPath)) {
-            s_customPath = envPath;
-        } else {
-            const QString configDir =
-                QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation);
-            QStringList candidates;
-            const QDir splashDir(configDir + QStringLiteral("/splashes"));
-            const QStringList files = splashDir.entryList(
-                {QStringLiteral("*.png"), QStringLiteral("*.jpg"),
-                 QStringLiteral("*.jpeg"), QStringLiteral("*.webp")},
-                QDir::Files | QDir::Readable, QDir::Name);
-            for (const QString &f : files) {
-                candidates << splashDir.filePath(f);
-            }
-            const QString single = configDir + QStringLiteral("/custom_splash.png");
-            if (QFileInfo::exists(single)) {
-                candidates << single;
-            }
-            const bool fromUser = !candidates.isEmpty();
-            if (!fromUser) {
-                // No user images: fall back to the ones compiled into the build.
-                const QDir bundledDir(QStringLiteral(":/splash/custom"));
-                const QStringList bundled = bundledDir.entryList(
-                    {QStringLiteral("*.png"), QStringLiteral("*.jpg"),
-                     QStringLiteral("*.jpeg"), QStringLiteral("*.webp")},
-                    QDir::Files, QDir::Name);
-                for (const QString &f : bundled) {
-                    candidates << bundledDir.filePath(f);
-                }
-            }
-            if (!candidates.isEmpty()) {
-                s_customPath = candidates.at(
-                    int(QRandomGenerator::global()->bounded(quint32(candidates.size()))));
-                if (fromUser) {
-                    // Optional: first line of <config dir>/splashes/credit.txt
-                    // is used as the credit for user images.
-                    QFile creditFile(splashDir.filePath(QStringLiteral("credit.txt")));
-                    if (creditFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
-                        s_customCredit = QString::fromUtf8(creditFile.readLine()).trimmed();
-                    }
-                } else {
-                    s_customCredit = kBundledCredit;
-                }
-            }
+KisSplashScreen::Source KisSplashScreen::getAvailableSource(const QString &key)
+{
+    QVector<Source> sources = getSources();
+    for (const Source &source : sources) {
+        if (source.isAvailable && source.key == key) {
+            return source;
         }
     }
-    if (!s_customPath.isEmpty()) {
-        return Source{s_customPath, s_customCredit};
-    }
-    // -----------------------------------------------------------------------
+    return sources[0];
+}
 
+bool KisSplashScreen::canChooseSplashScreen()
+{
+    // The "professional" splash screen is available on purchased versions of
+    // Krita, since professionals can pay for their tools. On Android, we'll
+    // err on the side of allowing changing the splash screen unless we have
+    // evidence to the contrary, otherwise a bad internet connection could
+    // show the user the wrong splash screen. KisAndroidDonations will reset
+    // the splash screen setting if it sees the user is not a supporter.
+#ifdef Q_OS_ANDROID
+    KisAndroidDonations *donations = KisAndroidDonations::instance();
+    return !donations || donations->isMaybeSupporter();
+#else
+    return KisApplication::isStoreApplication();
+#endif
+}
+
+QVector<KisSplashScreen::Source> KisSplashScreen::getSources()
+{
+    bool canChoose = canChooseSplashScreen();
+    return {
+        // First entry is used as the default.
+        {
+            QString(),
+            i18nc("Splash screen option showing Kiki", "Mascot"),
+            defaultSplashResourcePath(),
+            i18nc("Splash artist name", "Tyson Tan"),
+            QString(),
+            true,
+            true,
+        },
+        {
+            QStringLiteral("corpo1"),
+            i18nc("Splash screen option without Kiki", "Plain"),
+            QStringLiteral(":/splash/corpo1.jpg"),
+            // This splash screen was also created by Tyson, but they preferred
+            // to not be credited prominently for something so simple.
+            QString(),
+            QString(),
+            canChoose,
+            false,
+        },
+    };
+}
+
+QString KisSplashScreen::defaultSplashResourcePath()
+{
     // Loading the ginormous 4K PNG splash image increases the startup time on
     // Android by several seconds and at the same time looks really bad when
     // scaled down to a dinky size. Instead of overengineering this into an
     // Enterprise Splash Screen Solution where we choose the image based on
     // screen size or something, we'll just use a HD JPEG instead. It's fine.
 #ifdef Q_OS_ANDROID
-    QString resourcePath = QStringLiteral(":/splash/hd.jpg");
+    return QStringLiteral(":/splash/hd.jpg");
 #else
-    QString resourcePath = QStringLiteral(":/splash/0.png");
-    // TODO: Re-add the holiday splash...
-#if 0
-    QDate currentDate = QDate::currentDate();
-    if (currentDate > QDate(currentDate.year(), 12, 4) ||
-            currentDate < QDate(currentDate.year(), 1, 9)) {
-        resourcePath = QStringLiteral(":/splash/1.png");
-        artistCredit = QStringLiteral("???")};
-    }
+    return QStringLiteral(":/splash/0.png");
 #endif
-#endif
-    if (!artistCredit.isEmpty()) {
-        artistCredit = i18nc("splash image credit", "Artwork by: %1", artistCredit);
-    }
-    return Source{resourcePath, artistCredit};
 }
 
 void KisSplashScreen::repaint()

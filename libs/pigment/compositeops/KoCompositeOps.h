@@ -50,6 +50,9 @@ struct OptimizedOpsSelector
             return new KoCompositeOpAlphaDarken<Traits, KoAlphaDarkenParamsWrapperHard>(cs);
         }
     }
+    static KoCompositeOp* createAlphaDarkenClampOp(const KoColorSpace *cs) {
+        return new KoCompositeOpAlphaDarken<Traits, KoAlphaDarkenParamsWrapperCreamy, false>(cs);
+    }
     static KoCompositeOp* createOverOp(const KoColorSpace *cs) {
         return new KoCompositeOpOver<Traits>(cs);
     }
@@ -66,6 +69,9 @@ struct OptimizedOpsSelector<KoBgrU8Traits>
         return useCreamyAlphaDarken() ?
             KoOptimizedCompositeOpFactory::createAlphaDarkenOpCreamy32(cs) :
             KoOptimizedCompositeOpFactory::createAlphaDarkenOpHard32(cs);
+    }
+    static KoCompositeOp* createAlphaDarkenClampOp(const KoColorSpace *cs) {
+        return KoOptimizedCompositeOpFactory::createAlphaDarkenClampOp32(cs);
     }
     static KoCompositeOp* createOverOp(const KoColorSpace *cs) {
         return KoOptimizedCompositeOpFactory::createOverOp32(cs);
@@ -84,6 +90,9 @@ struct OptimizedOpsSelector<KoLabU8Traits>
             KoOptimizedCompositeOpFactory::createAlphaDarkenOpCreamy32(cs) :
             KoOptimizedCompositeOpFactory::createAlphaDarkenOpHard32(cs);
     }
+    static KoCompositeOp* createAlphaDarkenClampOp(const KoColorSpace *cs) {
+        return KoOptimizedCompositeOpFactory::createAlphaDarkenClampOp32(cs);
+    }
     static KoCompositeOp* createOverOp(const KoColorSpace *cs) {
         return KoOptimizedCompositeOpFactory::createOverOp32(cs);
     }
@@ -101,6 +110,9 @@ struct OptimizedOpsSelector<KoRgbF32Traits>
             KoOptimizedCompositeOpFactory::createAlphaDarkenOpHard128(cs);
 
     }
+    static KoCompositeOp* createAlphaDarkenClampOp(const KoColorSpace *cs) {
+        return KoOptimizedCompositeOpFactory::createAlphaDarkenClampOp128(cs);
+    }
     static KoCompositeOp* createOverOp(const KoColorSpace *cs) {
         return KoOptimizedCompositeOpFactory::createOverOp128(cs);
     }
@@ -117,6 +129,9 @@ struct OptimizedOpsSelector<KoBgrU16Traits>
             KoOptimizedCompositeOpFactory::createAlphaDarkenOpCreamyU64(cs) :
             KoOptimizedCompositeOpFactory::createAlphaDarkenOpHardU64(cs);
 
+    }
+    static KoCompositeOp* createAlphaDarkenClampOp(const KoColorSpace *cs) {
+        return KoOptimizedCompositeOpFactory::createAlphaDarkenClampOpU64(cs);
     }
     static KoCompositeOp* createOverOp(const KoColorSpace *cs) {
         return KoOptimizedCompositeOpFactory::createOverOpU64(cs);
@@ -216,6 +231,7 @@ struct AddGeneralOps<Traits, true>
          add<CFPenumbraB<Arg>      >(cs, COMPOSITE_PENUMBRAB     , KoCompositeOp::categoryMix());
          add<&cfPenumbraC<Arg>     >(cs, COMPOSITE_PENUMBRAC     , KoCompositeOp::categoryMix());
          add<&cfPenumbraD<Arg>     >(cs, COMPOSITE_PENUMBRAD     , KoCompositeOp::categoryMix());
+         cs->addCompositeOp(OptimizedOpsSelector<Traits>::createAlphaDarkenClampOp(cs));
          cs->addCompositeOp(new KoCompositeOpMarker<Traits>(cs));
 
          add<&cfScreen<Arg>      >(cs, COMPOSITE_SCREEN      , KoCompositeOp::categoryLight());
@@ -384,35 +400,42 @@ struct AddRGBOps<Traits, true>
 
 
 template<class Traits, bool flag>
-struct AddGeneralAlphaOps
+struct AddSAIOps
 {
     static void add(KoColorSpace* cs) { Q_UNUSED(cs); }
 };
 
 template<class Traits>
-struct AddGeneralAlphaOps<Traits, true>
+struct AddSAIOps<Traits, true>
 {
-    typedef float Arg;
+    typedef typename Traits::channels_type Arg;
     static const qint32 alpha_pos  = Traits::alpha_pos;
-    template<void compositeFunc(Arg, Arg, Arg&, Arg&)>
+    template<Arg compositeFunc(Arg, Arg, Arg)>
 
 
     static void add(KoColorSpace* cs, const QString& id, const QString& category)
     {
         if constexpr (std::is_base_of_v<KoCmykTraits<typename Traits::channels_type>, Traits>) {
             if (useSubtractiveBlendingForCmykColorSpaces()) {
-                cs->addCompositeOp(new KoCompositeOpGenericSCAlpha<Traits, compositeFunc, KoSubtractiveBlendingPolicy<Traits>>(cs, id, category));
+                cs->addCompositeOp(new KoCompositeOpGenericSCSAI<Traits, compositeFunc, KoSubtractiveBlendingPolicy<Traits>>(cs, id, category));
             } else {
-                cs->addCompositeOp(new KoCompositeOpGenericSCAlpha<Traits, compositeFunc, KoAdditiveBlendingPolicy<Traits>>(cs, id, category));
+                cs->addCompositeOp(new KoCompositeOpGenericSCSAI<Traits, compositeFunc, KoAdditiveBlendingPolicy<Traits>>(cs, id, category));
             }
         } else {
-            cs->addCompositeOp(new KoCompositeOpGenericSCAlpha<Traits, compositeFunc, KoAdditiveBlendingPolicy<Traits>>(cs, id, category));
+            cs->addCompositeOp(new KoCompositeOpGenericSCSAI<Traits, compositeFunc, KoAdditiveBlendingPolicy<Traits>>(cs, id, category));
         }
     }
 
     static void add(KoColorSpace* cs)
     {
-        add<&cfAdditionSAI<HSVType,Arg>>(cs, COMPOSITE_LUMINOSITY_SAI, KoCompositeOp::categoryHSV());
+        add<&cfAdditionSAI<Arg>>(cs, COMPOSITE_LUMINOSITY_SAI, KoCompositeOp::categoryLight());
+        add<&cfColorDodgeSAI<Arg>>(cs, COMPOSITE_DODGE_SAI, KoCompositeOp::categoryLight());
+        add<&cfColorBurnSAI<Arg>>(cs, COMPOSITE_BURN_SAI, KoCompositeOp::categoryDark());
+        add<&cfLinearBurnSAI<Arg>>(cs, COMPOSITE_SHADE_SAI, KoCompositeOp::categoryDark());
+        add<&cfVividLightSAI<Arg>>(cs, COMPOSITE_BURN_DODGE_SAI, KoCompositeOp::categoryMix());
+        add<&cfLinearLightSAI<Arg>>(cs, COMPOSITE_SHADE_SHINE_SAI, KoCompositeOp::categoryMix());
+        add<&cfHardMixSAI<Arg>>(cs, COMPOSITE_HARD_MIX_SAI, KoCompositeOp::categoryMix());
+        add<&cfDifferenceSAI<Arg>>(cs, COMPOSITE_DIFFERENCE_SAI, KoCompositeOp::categoryNegative());
     }
 
 
@@ -443,7 +466,7 @@ void addStandardCompositeOps(KoColorSpace* cs)
 
     _Private::AddGeneralOps      <_Traits_, useGeneralOps>::add(cs);
     _Private::AddRGBOps          <_Traits_, useRGBOps    >::add(cs);
-    _Private::AddGeneralAlphaOps <_Traits_, useGeneralOps>::add(cs);
+    _Private::AddSAIOps          <_Traits_, useGeneralOps>::add(cs);
 
 }
 
@@ -451,6 +474,12 @@ template<class _Traits_>
 KoCompositeOp* createAlphaDarkenCompositeOp(const KoColorSpace *cs)
 {
     return _Private::OptimizedOpsSelector<_Traits_>::createAlphaDarkenOp(cs);
+}
+
+template<class _Traits_>
+KoCompositeOp* createAlphaDarkenClampCompositeOp(const KoColorSpace *cs)
+{
+    return _Private::OptimizedOpsSelector<_Traits_>::createAlphaDarkenClampOp(cs);
 }
 
 #endif

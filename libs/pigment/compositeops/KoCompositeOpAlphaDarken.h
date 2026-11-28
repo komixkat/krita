@@ -1,6 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2006 Cyrille Berger <cberger@cberger.net>
  * SPDX-FileCopyrightText: 2011 Silvio Heinrich <plassy@web.de>
+ * SPDX-FileCopyrightText: 2026 Carsten Hartenfels <carsten.hartenfels@pm.me>
  *
  * SPDX-License-Identifier: LGPL-2.0-or-later
  */
@@ -15,7 +16,7 @@
 /**
  * A template version of the alphadarken composite operation to use in colorspaces
  */
-template<class Traits, class ParamsWrapper>
+template<class Traits, class ParamsWrapper, bool wash = true>
 class KoCompositeOpAlphaDarken: public KoCompositeOp
 {
     typedef typename Traits::channels_type channels_type;
@@ -25,7 +26,7 @@ class KoCompositeOpAlphaDarken: public KoCompositeOp
 
 public:
     KoCompositeOpAlphaDarken(const KoColorSpace* cs):
-        KoCompositeOp(cs, COMPOSITE_ALPHA_DARKEN, KoCompositeOp::categoryMix()) { }
+        KoCompositeOp(cs, wash ? COMPOSITE_ALPHA_DARKEN : COMPOSITE_ALPHA_DARKEN_CLAMP, KoCompositeOp::categoryMix()) { }
 
     using KoCompositeOp::composite;
 
@@ -77,7 +78,24 @@ public:
                 }
 
                 if(alpha_pos != -1) {
-                    dst[alpha_pos] = calculateAlpha(params, paramsWrapper, flow, opacity, srcAlpha, dstAlpha, mskAlpha);
+                    if constexpr (wash) {
+                        dst[alpha_pos] = calculateAlpha(params, paramsWrapper, flow, opacity, srcAlpha, dstAlpha, mskAlpha);
+                    } else {
+                        // This is for the Clamp paint mode. Instead of meddling
+                        // with opacity and averageOpacity, we just look at the
+                        // alpha of each pixel. If it's higher, that's our full
+                        // flow alpha, otherwise leave it be. There is a prior
+                        // commit that implements averageOpacity instead that
+                        // gets a different effect on brush tails, but it's
+                        // doubtful whether that's the right thing to do.
+                        if (srcAlpha > dstAlpha) {
+                            if (params.flow == 1.0f) {
+                                dst[alpha_pos] = srcAlpha;
+                            } else {
+                                dst[alpha_pos] = lerp(dstAlpha, srcAlpha, flow);
+                            }
+                        }
+                    }
                 }
 
                 src += srcInc;

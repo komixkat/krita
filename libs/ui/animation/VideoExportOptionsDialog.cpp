@@ -166,6 +166,10 @@ KisVideoExportOptionsDialog::KisVideoExportOptionsDialog(ContainerType container
     ui->intBitrate->setValue(5000);
     ui->intBitrate->setSuffix(i18nc("kilo-bits-per-second, video bitrate suffix", "kbps"));
 
+    // Alpha is stored in WebM/Matroska block additions, not in the VP9 stream
+    // itself. MP4 cannot carry this transparency data.
+    ui->vp9PreserveTransparency->setEnabled(containerType == WEBM || containerType == MKV);
+
     ui->gifReserveTransparent->setChecked(true);
     ui->gifLoop->setChecked(true);
     ui->gifTransDiff->setChecked(true);
@@ -256,6 +260,9 @@ KisPropertiesConfigurationSP KisVideoExportOptionsDialog::configuration() const
     cfg->setProperty("h265UseHDRMetadata", ui->chkUseHDRMetadata->isChecked());
 
     cfg->setProperty("TheoraBitrate", ui->intBitrate->value());
+    cfg->setProperty("vp9PreserveTransparency", ui->vp9PreserveTransparency->isChecked());
+    cfg->setProperty("vp9Lossless", ui->vp9Lossless->isChecked());
+    cfg->setProperty("vp9Mbits", ui->vp9Mbits->value());
     cfg->setProperty("CustomLineValue", ui->txtCustomLine->text());
     cfg->setProperty("customUserOptions", customUserOptions().join(' '));
 
@@ -268,6 +275,10 @@ KisVideoExportOptionsDialog::ContainerType KisVideoExportOptionsDialog::mimeToCo
 {
     if (mimeType == "video/webm") {
         return ContainerType::WEBM;
+    } else if (mimeType == "video/x-matroska") {
+        return ContainerType::MKV;
+    } else if (mimeType == "video/quicktime") {
+        return ContainerType::MOV;
     } else if (mimeType == "video/ogg") {
         return ContainerType::OGV;
     } else if (mimeType == "image/gif") {
@@ -295,6 +306,9 @@ QVector<KoID> KisVideoExportOptionsDialog::encoderIdentifiers(ContainerType type
     
 
     switch (type) {
+        case ContainerType::MOV:
+            encoders << KoID("prores_ks", i18nc("ProRes codec name", "ProRes 4444 (with transparency)"));
+            break;
         case ContainerType::OGV:
             encoders << KoID("libtheora", i18nc("theora codec name, check simplescreenrecorder for standard translations", "Theora"));
             break;
@@ -364,6 +378,8 @@ void KisVideoExportOptionsDialog::slotCodecSelected(int index)
         ui->stackedWidget->setCurrentIndex(CODEC_APNG);
     } else if (codec == "libwebp") {
         ui->stackedWidget->setCurrentIndex(CODEC_WEBP);
+    } else if (codec == "prores_ks") {
+        ui->stackedWidget->setCurrentIndex(CODEC_PRORES);
     }
 }
 
@@ -432,6 +448,9 @@ void KisVideoExportOptionsDialog::setConfiguration(const KisPropertiesConfigurat
     ui->chkUseHDRMetadata->setChecked(cfg->getBool("h265UseHDRMetadata", false));
 
     ui->intBitrate->setValue(cfg->getInt("TheoraBitrate", 5000));
+    ui->vp9PreserveTransparency->setChecked(cfg->getBool("vp9PreserveTransparency", false));
+    ui->vp9Lossless->setChecked(cfg->getBool("vp9Lossless", false));
+    ui->vp9Mbits->setValue(cfg->getInt("vp9Mbits", 2));
 
     m_d->currentCustomLine = cfg->getString("CustomLineValue", QString());
     ui->chkCustomLine->setChecked(!m_d->currentCustomLine.isEmpty());
@@ -509,8 +528,15 @@ QStringList KisVideoExportOptionsDialog::generateCustomLine() const
 
     } else if (currentCodecId() == "libtheora") {
         options << "-b" << QString::number(ui->intBitrate->value()) + "k";
+    } else if (currentCodecId() == "prores_ks") {
+        options << "-c:v" << "prores_ks"
+                << "-profile:v" << "4"
+                << "-pix_fmt" << "yuva444p10le";
     } else if (currentCodecId() == "libvpx-vp9") {
         options << "-c:v" << currentCodecId();
+        const bool preserveTransparency = (m_d->containerType == WEBM || m_d->containerType == MKV)
+            && ui->vp9PreserveTransparency->isChecked();
+        options << "-pix_fmt" << (preserveTransparency ? "yuva420p" : "yuv420p");
         if (ui->vp9Lossless->isChecked()) {
             options << "-lossless" <<  "1";
         } else {

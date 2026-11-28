@@ -163,6 +163,15 @@ void KisToolPaint::activate(const QSet<KoShape*> &shapes)
     }
 
     KisTool::activate(shapes);
+
+    if (canvas() && canvas()->canvasController()) {
+        connect(canvas()->canvasController()->proxyObject,
+                SIGNAL(canvasStateChanged()),
+                this,
+                SLOT(slotCanvasStateChanged()),
+                Qt::UniqueConnection);
+    }
+    
     if (flags() & KisTool::FLAG_USES_CUSTOM_SIZE) {
         connect(action("increase_brush_size"), SIGNAL(triggered()), SLOT(increaseBrushSize()), Qt::UniqueConnection);
         connect(action("decrease_brush_size"), SIGNAL(triggered()), SLOT(decreaseBrushSize()), Qt::UniqueConnection);
@@ -194,7 +203,36 @@ void KisToolPaint::deactivate()
     tryRestoreOpacitySnapshot();
     Q_EMIT statusTextChanged(QString());
 
+    if (canvas() && canvas()->canvasController()) {
+        disconnect(canvas()->canvasController()->proxyObject,
+                   SIGNAL(canvasStateChanged()),
+                   this,
+                   SLOT(slotCanvasStateChanged()));
+    }
+
     KisTool::deactivate();
+}
+
+void KisToolPaint::slotCanvasStateChanged()
+{
+    if (!isActive() || !isOutlineEnabled())
+        return;
+
+    KisCanvas2 *kisCanvas = dynamic_cast<KisCanvas2 *>(canvas());
+    if (!kisCanvas)
+        return;
+
+    QWidget *widget = kisCanvas->canvasWidget();
+    if (!widget)
+        return;
+
+    const QPointF widgetPos = widget->mapFromGlobal(QCursor::pos());
+    if (!widget->rect().contains(widgetPos.toPoint()))
+        return;
+
+    const QPointF docPoint = kisCanvas->coordinatesConverter()->widgetToDocument(widgetPos);
+
+    requestUpdateOutline(docPoint, lastDeliveredPointerEvent());
 }
 
 void KisToolPaint::slotColorPickerRequestedCursor(const QCursor &cursor)
@@ -288,9 +326,26 @@ void KisToolPaint::activateAlternateAction(AlternateAction action)
         return;
     }
 
-    const bool sampleCurrentLayer = action == SampleFgNode || action == SampleBgNode;
-    const bool sampleFgColor = action == SampleFgNode || action == SampleFgImage;
-    m_colorSamplerHelper.activate(sampleCurrentLayer, sampleFgColor);
+    KisToolUtils::ColorSamplerSource sampleSource;
+
+    switch (action) {
+    case SampleFgGroup:
+    case SampleBgGroup:
+        sampleSource = KisToolUtils::SampleSourceGroup;
+        break;
+    case SampleFgNode:
+    case SampleBgNode:
+        sampleSource = KisToolUtils::SampleSourceNode;
+        break;
+    case SampleFgImage:
+    case SampleBgImage:
+    default:
+        sampleSource = KisToolUtils::SampleSourceImage;
+        break;
+    }
+
+    const bool sampleFgColor = action == SampleFgNode || action == SampleFgGroup || action == SampleFgImage;
+    m_colorSamplerHelper.activate(sampleSource, sampleFgColor);
 }
 
 void KisToolPaint::deactivateAlternateAction(AlternateAction action)
@@ -306,6 +361,8 @@ void KisToolPaint::deactivateAlternateAction(AlternateAction action)
 bool KisToolPaint::isSamplingAction(AlternateAction action) {
     return action == SampleFgNode ||
         action == SampleBgNode ||
+        action == SampleFgGroup ||
+        action == SampleBgGroup ||
         action == SampleFgImage ||
         action == SampleBgImage;
 }

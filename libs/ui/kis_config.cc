@@ -1732,6 +1732,22 @@ void KisConfig::setUseIgnoreHistoricTabletEventsWorkaround(bool value)
     KisConfigNotifier::instance()->notifyUseIgnoreHistoricTabletEventsWorkaroundChanged(value);
 }
 
+bool KisConfig::hideTouchAndStylusCursorsWorkaround(bool defaultValue) const
+{
+    bool fallback = KisAndroidUtils::looksLikeBrokenCursorDevice();
+    if (defaultValue) {
+        return fallback;
+    } else {
+        return m_cfg.readEntry("hideTouchAndStylusCursorsWorkaround", fallback);
+    }
+}
+
+void KisConfig::setHideTouchAndStylusCursorsWorkaround(bool value)
+{
+    m_cfg.writeEntry("hideTouchAndStylusCursorsWorkaround", value);
+    KisConfigNotifier::instance()->notifyHideTouchAndStylusCursorsWorkaroundChanged(value);
+}
+
 qreal KisConfig::androidScalingLastInitialScale(bool defaultValue) const
 {
     if (defaultValue) {
@@ -1787,7 +1803,8 @@ void KisConfig::setVastScrolling(const qreal factor) const
 
 int KisConfig::presetChooserViewMode(bool defaultValue) const
 {
-    return (defaultValue ? 0 : m_cfg.readEntry("presetChooserViewMode", 0));
+    // For like 10 people that used a nightly after brush preview was merged, but before the detail option was removed.
+    return std::min(2, (defaultValue ? 1 : m_cfg.readEntry("presetChooserViewMode", 1)));
 }
 
 void KisConfig::setPresetChooserViewMode(const int mode) const
@@ -1813,6 +1830,20 @@ bool KisConfig::firstRun(bool defaultValue) const
 void KisConfig::setFirstRun(const bool first) const
 {
     m_cfg.writeEntry("firstRun", first);
+}
+
+QString KisConfig::splashScreenImage(bool defaultValue) const
+{
+    if (defaultValue) {
+        return QString();
+    } else {
+        return m_cfg.readEntry(QStringLiteral("splashScreenImage"), QString());
+    }
+}
+
+void KisConfig::setSplashScreenImage(const QString &value)
+{
+    m_cfg.writeEntry(QStringLiteral("splashScreenImage"), value);
 }
 
 int KisConfig::horizontalSplitLines(bool defaultValue) const
@@ -2032,8 +2063,6 @@ KisOcioConfiguration KisConfig::ocioConfiguration(bool defaultValue) const
         cfg.lutPath = m_cfg.readEntry("Krita/Ocio/OcioLutPath", QString());
         cfg.inputColorSpace = m_cfg.readEntry("Krita/Ocio/InputColorSpace", QString());
         cfg.displayDevice = m_cfg.readEntry("Krita/Ocio/DisplayDevice", QString());
-        cfg.displayView = m_cfg.readEntry("Krita/Ocio/DisplayView", QString());
-        cfg.look = m_cfg.readEntry("Krita/Ocio/DisplayLook", QString());
     }
 
     return cfg;
@@ -2046,8 +2075,6 @@ void KisConfig::setOcioConfiguration(const KisOcioConfiguration &cfg)
     m_cfg.writeEntry("Krita/Ocio/OcioLutPath", cfg.lutPath);
     m_cfg.writeEntry("Krita/Ocio/InputColorSpace", cfg.inputColorSpace);
     m_cfg.writeEntry("Krita/Ocio/DisplayDevice", cfg.displayDevice);
-    m_cfg.writeEntry("Krita/Ocio/DisplayView", cfg.displayView);
-    m_cfg.writeEntry("Krita/Ocio/DisplayLook", cfg.look);
 }
 
 KisConfig::OcioColorManagementMode
@@ -2191,44 +2218,44 @@ void KisConfig::setHidePopups(bool hidePopups)
     m_cfg.writeEntry("hidePopups", hidePopups);
 }
 
-int KisConfig::numDefaultLayers(bool defaultValue) const
+int KisConfig::numDefaultLayers(const QLatin1String &dialogType, bool defaultValue) const
 {
-    return (defaultValue ? 2 : m_cfg.readEntry("NumberOfLayersForNewImage", 2));
+    return (defaultValue ? 2 : m_cfg.readEntry(dialogType + "NumberOfLayersForNewImage", 2));
 }
 
-void KisConfig::setNumDefaultLayers(int num)
+void KisConfig::setNumDefaultLayers(const QLatin1String &dialogType, int num)
 {
-    m_cfg.writeEntry("NumberOfLayersForNewImage", num);
+    m_cfg.writeEntry(dialogType + "NumberOfLayersForNewImage", num);
 }
 
-quint8 KisConfig::defaultBackgroundOpacity(bool defaultValue) const
+quint8 KisConfig::defaultBackgroundOpacity(const QLatin1String &dialogType, bool defaultValue) const
 {
-  return (defaultValue ? (int)OPACITY_OPAQUE_U8 : m_cfg.readEntry("BackgroundOpacityForNewImage", (int)OPACITY_OPAQUE_U8));
+  return (defaultValue ? (int)OPACITY_OPAQUE_U8 : m_cfg.readEntry(dialogType + "BackgroundOpacityForNewImage", (int)OPACITY_OPAQUE_U8));
 }
 
-void KisConfig::setDefaultBackgroundOpacity(quint8 value)
+void KisConfig::setDefaultBackgroundOpacity(const QLatin1String &dialogType, quint8 value)
 {
-  m_cfg.writeEntry("BackgroundOpacityForNewImage", (int)value);
+  m_cfg.writeEntry(dialogType + "BackgroundOpacityForNewImage", (int)value);
 }
 
-QColor KisConfig::defaultBackgroundColor(bool defaultValue) const
+QColor KisConfig::defaultBackgroundColor(const QLatin1String &dialogType, bool defaultValue) const
 {
-  return (defaultValue ? QColor(Qt::white) : m_cfg.readEntry("BackgroundColorForNewImage", QColor(Qt::white)));
+  return (defaultValue ? QColor(Qt::white) : m_cfg.readEntry(dialogType + "BackgroundColorForNewImage", QColor(Qt::white)));
 }
 
-void KisConfig::setDefaultBackgroundColor(const QColor &value)
+void KisConfig::setDefaultBackgroundColor(const QLatin1String &dialogType, const QColor &value)
 {
-  m_cfg.writeEntry("BackgroundColorForNewImage", value);
+  m_cfg.writeEntry(dialogType + "BackgroundColorForNewImage", value);
 }
 
-KisConfig::BackgroundStyle KisConfig::defaultBackgroundStyle(bool defaultValue) const
+KisConfig::BackgroundStyle KisConfig::defaultBackgroundStyle(const QLatin1String &dialogType, bool defaultValue) const
 {
-  return (KisConfig::BackgroundStyle)(defaultValue ? RASTER_LAYER : m_cfg.readEntry("BackgroundStyleForNewImage", (int)RASTER_LAYER));
+  return (KisConfig::BackgroundStyle)(defaultValue ? RASTER_LAYER : m_cfg.readEntry(dialogType + "BackgroundStyleForNewImage", (int)RASTER_LAYER));
 }
 
-void KisConfig::setDefaultBackgroundStyle(KisConfig::BackgroundStyle value)
+void KisConfig::setDefaultBackgroundStyle(const QLatin1String &dialogType, KisConfig::BackgroundStyle value)
 {
-  m_cfg.writeEntry("BackgroundStyleForNewImage", (int)value);
+  m_cfg.writeEntry(dialogType + "BackgroundStyleForNewImage", (int)value);
 }
 
 int KisConfig::lineSmoothingType(bool defaultValue) const
@@ -3026,6 +3053,26 @@ int KisConfig::layerThumbnailGenerationTimeout(bool defaultValue) const
 void KisConfig::setLayerThumbnailGenerationTimeout(int value)
 {
     m_cfg.writeEntry("layerThumbnailGenerationTimeout", value);
+}
+
+bool KisConfig::newsCheckEnabled() const
+{
+    return m_cfg.readEntry(QStringLiteral("newsCheckEnabled"), true);
+}
+
+void KisConfig::setNewsCheckEnabled(bool value)
+{
+    m_cfg.writeEntry(QStringLiteral("newsCheckEnabled"), value);
+}
+
+bool KisConfig::newsFirstStartup() const
+{
+    return m_cfg.readEntry(QStringLiteral("newsFirstStartup"), true);
+}
+
+void KisConfig::setNewsFirstStartup(bool value)
+{
+    m_cfg.writeEntry(QStringLiteral("newsFirstStartup"), value);
 }
 
 #include <QDomDocument>

@@ -94,6 +94,7 @@ public:
     ToolReferenceImagesFactory()
     : DefaultToolFactory("ToolReferenceImages") {
         setToolTip(i18n("Reference Images Tool"));
+        setToolName(i18n("Reference Images Tool"));
         setSection(ToolBoxSection::View);
         setIconName(koIconNameCStr("krita_tool_reference_images"));
         setPriority(2);
@@ -107,7 +108,7 @@ public:
         return new ToolReferenceImages(canvas);
     }
 
-    QList<QAction *> createActionsImpl() override;
+    QList<QAction *> createActionsImpl(KoToolManager *toolManager) override;
 
 };
 

@@ -29,6 +29,7 @@ public:
     QString tooltip;
     QString activationId;
     QString iconName;
+    QString toolName;
     const QString id;
     QKeySequence shortcut;
 };
@@ -44,17 +45,17 @@ KoToolFactoryBase::~KoToolFactoryBase()
     delete d;
 }
 
-QList<QAction *> KoToolFactoryBase::createActions(KisKActionCollection *actionCollection)
+QList<QAction *> KoToolFactoryBase::createActions(KisKActionCollection *actionCollection, KoToolManager *toolManager)
 {
     QList<QAction *> toolActions;
 
     KisActionRegistry *actionRegistry = KisActionRegistry::instance();
-    QList<QAction*> actions = createActionsImpl();
+    QList<QAction*> actions = createActionsImpl(toolManager);
     QAction *action = actionRegistry->makeQAction(id(), this);
     actionCollection->addAction(id(), action);
-    connect(action, SIGNAL(triggered()), SLOT(activateTool()));
-    //qDebug() << action << action->shortcut();
-
+    connect(action, &QAction::triggered, toolManager, [toolId = id(), toolManager] () {
+        toolManager->switchToolRequested(toolId);
+    });
 
     Q_FOREACH(QAction *action, actions) {
         if (action->objectName().isEmpty()) {
@@ -150,6 +151,11 @@ QString KoToolFactoryBase::toolTip() const
     return d->tooltip;
 }
 
+QString KoToolFactoryBase::toolName() const
+{
+    return d->toolName;
+}
+
 QString KoToolFactoryBase::iconName() const
 {
     return d->iconName;
@@ -173,6 +179,11 @@ void KoToolFactoryBase::setActivationShapeId(const QString &activationShapeId)
 void KoToolFactoryBase::setToolTip(const QString & tooltip)
 {
     d->tooltip = tooltip;
+}
+
+void KoToolFactoryBase::setToolName(const QString & toolName)
+{
+    d->toolName = toolName;
 }
 
 void KoToolFactoryBase::setSection(const QString & section)
@@ -200,13 +211,8 @@ void KoToolFactoryBase::setShortcut(const QKeySequence &shortcut)
     d->shortcut = shortcut;
 }
 
-QList<QAction *> KoToolFactoryBase::createActionsImpl()
+QList<QAction *> KoToolFactoryBase::createActionsImpl(KoToolManager *toolManager)
 {
+    Q_UNUSED(toolManager);
     return QList<QAction *>();
 }
-
-void KoToolFactoryBase::activateTool()
-{
-    KoToolManager::instance()->switchToolRequested(sender()->objectName());
-}
-

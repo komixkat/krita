@@ -16,6 +16,7 @@ KoPathToolFactory::KoPathToolFactory()
         : KoToolFactoryBase("PathTool")
 {
     setToolTip(i18n("Edit Shapes Tool"));
+    setToolName(i18n("Edit Shapes Tool"));
     setSection(ToolBoxSection::Main);
     setIconName(koIconNameCStr("shape_handling"));
     setPriority(2);
@@ -31,8 +32,10 @@ KoToolBase * KoPathToolFactory::createTool(KoCanvasBase *canvas)
     return new KoPathTool(canvas);
 }
 
-QList<QAction *> KoPathToolFactory::createActionsImpl()
+QList<QAction *> KoPathToolFactory::createActionsImpl(KoToolManager *toolManager)
 {
+    Q_UNUSED(toolManager);
+
     KisActionRegistry *actionRegistry = KisActionRegistry::instance();
     QList<QAction *> actions;
     actions << actionRegistry->makeQAction("pathpoint-corner", this);

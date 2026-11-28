@@ -99,4 +99,13 @@ void KoCompositeOpsBenchmark::benchmarkCompositeAlphaDarkenCreamy()
 }
 
 
+void KoCompositeOpsBenchmark::benchmarkCompositeAlphaDarkenClamp()
+{
+    KoCompositeOp *compositeOp = KoOptimizedCompositeOpFactory::createAlphaDarkenClampOp32(KoColorSpaceRegistry::instance()->rgb8());
+    QBENCHMARK{
+        COMPOSITE_BENCHMARK
+    }
+}
+
+
 QTEST_GUILESS_MAIN(KoCompositeOpsBenchmark)

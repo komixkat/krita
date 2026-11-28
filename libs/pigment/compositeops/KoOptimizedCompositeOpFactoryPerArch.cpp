@@ -36,6 +36,15 @@ KoCompositeOp *KoOptimizedCompositeOpFactoryPerArch<
 
 template<>
 template<>
+KoCompositeOp *KoOptimizedCompositeOpFactoryPerArch<
+    KoOptimizedCompositeOpAlphaDarkenClamp32>::
+    create<xsimd::current_arch>(const KoColorSpace *param)
+{
+    return new KoOptimizedCompositeOpAlphaDarkenClamp32<xsimd::current_arch>(param);
+}
+
+template<>
+template<>
 KoCompositeOp *
 KoOptimizedCompositeOpFactoryPerArch<KoOptimizedCompositeOpOver32>::create<
     xsimd::current_arch>(const KoColorSpace *param)
@@ -59,6 +68,15 @@ KoCompositeOp *KoOptimizedCompositeOpFactoryPerArch<
     create<xsimd::current_arch>(const KoColorSpace *param)
 {
     return new KoOptimizedCompositeOpAlphaDarkenCreamy128<xsimd::current_arch>(param);
+}
+
+template<>
+template<>
+KoCompositeOp *KoOptimizedCompositeOpFactoryPerArch<
+    KoOptimizedCompositeOpAlphaDarkenClamp128>::
+    create<xsimd::current_arch>(const KoColorSpace *param)
+{
+    return new KoOptimizedCompositeOpAlphaDarkenClamp128<xsimd::current_arch>(param);
 }
 
 template<>
@@ -122,6 +140,15 @@ KoCompositeOp *KoOptimizedCompositeOpFactoryPerArch<
     create<xsimd::current_arch>(const KoColorSpace *param)
 {
     return new KoOptimizedCompositeOpAlphaDarkenCreamyU64<xsimd::current_arch>(param);
+}
+
+template<>
+template<>
+KoCompositeOp *KoOptimizedCompositeOpFactoryPerArch<
+    KoOptimizedCompositeOpAlphaDarkenClampU64>::
+    create<xsimd::current_arch>(const KoColorSpace *param)
+{
+    return new KoOptimizedCompositeOpAlphaDarkenClampU64<xsimd::current_arch>(param);
 }
 
 #endif // XSIMD_UNIVERSAL_BUILD_PASS

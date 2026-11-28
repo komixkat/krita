@@ -38,6 +38,11 @@ private Q_SLOTS:
     void compareRgbU16AlphaDarkenOps();
     void compareRgbF32AlphaDarkenOps();
 
+    void compareAlphaDarkenClampOps();
+    void compareAlphaDarkenClampOpsNoMask();
+    void compareRgbU16AlphaDarkenClampOps();
+    void compareRgbF32AlphaDarkenClampOps();
+
     void compareOverOps();
     void compareOverOpsNoMask();
     void compareRgbU16OverOps();
@@ -49,6 +54,9 @@ private Q_SLOTS:
 
     void testRgb8CompositeAlphaDarkenLegacy();
     void testRgb8CompositeAlphaDarkenOptimized();
+
+    void testRgb8CompositeAlphaDarkenClampLegacy();
+    void testRgb8CompositeAlphaDarkenClampOptimized();
 
     void testRgb8CompositeOverLegacy();
     void testRgb8CompositeOverOptimized();

@@ -138,8 +138,11 @@
 
 #endif /* KRITA_USE_SURFACE_COLOR_MANAGEMENT_API */
 
-#if defined(Q_OS_ANDROID) && KRITA_QT_HAS_ANDROID_QPLATFORMSCREEN_DENSITY_ADJUSTMENT
+#ifdef Q_OS_ANDROID
+#include <KisAndroidUtils.h>
+#if KRITA_QT_HAS_ANDROID_QPLATFORMSCREEN_DENSITY_ADJUSTMENT
 #include <KisAndroidScaling.h>
+#endif
 #endif
 
 namespace {
@@ -645,7 +648,7 @@ bool KisApplication::start(const KisApplicationArguments &args)
 
     //configure the unit manager
     KisSpinBoxUnitManagerFactory::setDefaultUnitManagerBuilder(new KisDocumentAwareSpinBoxUnitManagerBuilder());
-    connect(this, &KisApplication::aboutToQuit, &KisSpinBoxUnitManagerFactory::clearUnitManagerBuilder); //ensure the builder is destroyed when the application leave.
+    connect(this, &KisApplication::aboutToQuit, qApp, &KisSpinBoxUnitManagerFactory::clearUnitManagerBuilder); //ensure the builder is destroyed when the application leave.
     //the new syntax slot syntax allow to connect to a non q_object static method.
 
     // Long-press emulation.
@@ -698,6 +701,22 @@ bool KisApplication::start(const KisApplicationArguments &args)
             this,
             setIgnoreHistoricTabletEventsWorkaround);
     setIgnoreHistoricTabletEventsWorkaround(cfg.useIgnoreHistoricTabletEventsWorkaround());
+#endif
+
+    // Wacom and XPPEN workaround: these devices have broken cursors for stylus
+    // events, which will show up when hovering the stylus and disappear when
+    // pressing it down. Support for this is in Java code, so no #if.
+#ifdef Q_OS_ANDROID
+    if (KisAndroidUtils::canHideTouchAndStylusCursors()) {
+        auto setHideTouchAndStylusCursorsWorkaround = [](bool enabled) {
+            KisAndroidUtils::setHideTouchAndStylusCursors(enabled);
+        };
+        connect(cfgNotifier,
+                &KisConfigNotifier::sigHideTouchAndStylusCursorsWorkaroundChanged,
+                this,
+                setHideTouchAndStylusCursorsWorkaround);
+        setHideTouchAndStylusCursorsWorkaround(cfg.hideTouchAndStylusCursorsWorkaround());
+    }
 #endif
 
     // Create a new image, if needed
@@ -965,20 +984,34 @@ void KisApplication::processPostponedSynchronizationEvents()
     }
 }
 
+#ifndef Q_OS_ANDROID
 bool KisApplication::isStoreApplication()
 {
-    if (qEnvironmentVariableIsSet("STEAMAPPID") || qEnvironmentVariableIsSet("SteamAppId")) {
+    if (qEnvironmentVariableIsSet("STEAMAPPID") || qEnvironmentVariableIsSet("SteamAppId")
+        || qEnvironmentVariableIsSet("STEAMGAMEID") || qEnvironmentVariableIsSet("SteamGameId")) {
         return true;
     }
 
-    if (applicationDirPath().toLower().contains("steam")) {
+    for (const QString &arg : arguments()) {
+        if (arg.startsWith("-epicapp=", Qt::CaseInsensitive) || arg.compare("-EpicPortal", Qt::CaseInsensitive) == 0) {
+            return true;
+        }
+    }
+
+    if (QDir(applicationDirPath()).exists(".egstore")) {
+        return true;
+    }
+
+    if (QRegularExpression(QStringLiteral("[/\\\\](?:steam|steamapps|epic\\s*games)[/\\\\]"),
+                           QRegularExpression::CaseInsensitiveOption)
+            .match(applicationDirPath())
+            .hasMatch()) {
         return true;
     }
 
 #ifdef Q_OS_WIN
     // This is also true for user-installed MSIX, but that's
-    // likely only true in institutional situations, where
-    // we don't want to show the beginning banner either.
+    // likely only true in institutional situations, so whatever.
     if (KisWindowsPackageUtils::isRunningInPackage()) {
         return true;
     }
@@ -993,6 +1026,7 @@ bool KisApplication::isStoreApplication()
 
     return false;
 }
+#endif
 
 void KisApplication::verifyMetatypeRegistration()
 {

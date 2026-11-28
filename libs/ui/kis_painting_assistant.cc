@@ -130,6 +130,7 @@ struct KisPaintingAssistant::Private {
         QString id;
         QString name;
         bool isSnappingActive {true};
+        int brushPriority {0};
         bool outlineVisible {true};
         bool isLocal {false};
         bool isLocked {false};
@@ -291,6 +292,16 @@ void KisPaintingAssistant::setSnappingActive(bool set)
     d->s->isSnappingActive = set;
 }
 
+int KisPaintingAssistant::brushPriority() const
+{
+    return d->s->brushPriority;
+}
+
+void KisPaintingAssistant::setBrushPriority(int priority)
+{
+    d->s->brushPriority = priority;
+}
+
 void KisPaintingAssistant::endStroke()
 {
     d->s->adjustedPositionValid = false;
@@ -360,7 +371,7 @@ void KisPaintingAssistant::setEditorWidgetOffset(QPointF offset)
 }
 
 
-void KisPaintingAssistant::drawPath(QPainter& painter, const QPainterPath &path, const KoColorDisplayRendererInterface *displayRenderInterface, bool isSnappingOn)
+void KisPaintingAssistant::drawPath(QPainter& painter, const QPainterPath &path, const KoColorDisplayRendererInterface *displayRenderInterface, bool isSnappingOn, QPen startingPen)
 {
 
     QColor paintingColor = displayRenderInterface->convertColorToDisplayColorSpace(KoColor(effectiveAssistantColor(), KoColorSpaceRegistry::instance()->rgb8()));;
@@ -370,7 +381,9 @@ void KisPaintingAssistant::drawPath(QPainter& painter, const QPainterPath &path,
     }
 
     painter.save();
-    QPen pen_a(paintingColor, d->mainLineWidth * d->decorationThickness);
+    QPen pen_a = startingPen;
+    pen_a.setColor(paintingColor);
+    pen_a.setWidth(d->mainLineWidth * d->decorationThickness);
     pen_a.setCosmetic(true);
     painter.setPen(pen_a);
     painter.drawPath(path);
@@ -581,6 +594,7 @@ QByteArray KisPaintingAssistant::saveXml(QMap<KisPaintingAssistantHandleSP, int>
     xml.writeStartElement("assistant");
     xml.writeAttribute("type",d->s->id);
     xml.writeAttribute("active", QString::number(d->s->isSnappingActive));
+    xml.writeAttribute("brushPriority", QString::number(d->s->brushPriority));
     xml.writeAttribute("useCustomColor", QString::number(d->s->useCustomColor));
     xml.writeAttribute("customColor",  KisDomUtils::qColorToQString(d->s->assistantCustomColor));
     xml.writeAttribute("locked", QString::number(d->s->isLocked));
@@ -645,6 +659,10 @@ void KisPaintingAssistant::loadXml(KoStore* store, QMap<int, KisPaintingAssistan
 
                 auto active = xml.attributes().value("active");
                 setSnappingActive( (active != "0")  );
+
+                if (xml.attributes().hasAttribute("brushPriority")) {
+                    setBrushPriority(xml.attributes().value("brushPriority").toInt());
+                }
 
                 // load custom shared assistant properties
                 if ( xml.attributes().hasAttribute("useCustomColor")) {
@@ -1165,4 +1183,3 @@ KisPaintingAssistantFactoryRegistry* KisPaintingAssistantFactoryRegistry::instan
 {
     return s_instance;
 }
-

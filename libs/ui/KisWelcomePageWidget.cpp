@@ -90,13 +90,6 @@
 #include <QRandomGenerator>
 #endif
 
-// Used for triggering a QAction::setChecked signal from a QLabel::linkActivated signal
-void ShowNewsAction::enableFromLink(QString unused_url)
-{
-    Q_UNUSED(unused_url);
-    Q_EMIT setChecked(true);
-}
-
 
 // class to override item height for Breeze since qss seems to not work
 class RecentItemDelegate : public QStyledItemDelegate
@@ -140,11 +133,6 @@ KisWelcomePageWidget::KisWelcomePageWidget(QWidget *parent)
     recentDocumentsListView->installEventFilter(this);
     recentDocumentsListView->setViewMode(QListView::IconMode);
     recentDocumentsListView->setSelectionMode(QAbstractItemView::NoSelection);
-
-//    m_recentItemDelegate.reset(new RecentItemDelegate(this));
-//    m_recentItemDelegate->setItemHeight(KisRecentDocumentsModelWrapper::ICON_SIZE_LENGTH);
-//    recentDocumentsListView->setItemDelegate(m_recentItemDelegate.data());
-    recentDocumentsListView->setIconSize(QSize(KisRecentDocumentsModelWrapper::ICON_SIZE_LENGTH, KisRecentDocumentsModelWrapper::ICON_SIZE_LENGTH));
     recentDocumentsListView->setVerticalScrollMode(QListView::ScrollPerPixel);
     recentDocumentsListView->verticalScrollBar()->setSingleStep(50);
     {
@@ -155,14 +143,14 @@ KisWelcomePageWidget::KisWelcomePageWidget(QWidget *parent)
     }
     recentDocumentsListView->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(recentDocumentsListView, SIGNAL(customContextMenuRequested(QPoint)), SLOT(slotRecentDocContextMenuRequest(QPoint)));
+    recentFilesResized();
 
     // News widget...
     QMenu *newsOptionsMenu = new QMenu(this);
     newsOptionsMenu->setToolTipsVisible(true);
-    ShowNewsAction *showNewsAction = new ShowNewsAction(i18n("Enable news and check for new releases"), newsOptionsMenu);
-    newsOptionsMenu->addAction(showNewsAction);
-    showNewsAction->setToolTip(i18n("Show news about Krita: this needs internet to retrieve information from the krita.org website"));
-    showNewsAction->setCheckable(true);
+    m_enableNewsAction = newsOptionsMenu->addAction(i18n("Automatically check for updates"));
+    m_enableNewsAction->setToolTip(i18n("Show news about Krita: this needs internet to retrieve information from the krita.org website"));
+    m_enableNewsAction->setCheckable(true);
 
     newsOptionsMenu->addSection(i18n("Language"));
     QAction *newsInfoAction = newsOptionsMenu->addAction(i18n("English news is always up to date."));
@@ -171,16 +159,17 @@ KisWelcomePageWidget::KisWelcomePageWidget(QWidget *parent)
     setupNewsLangSelection(newsOptionsMenu);
     btnNewsOptions->setMenu(newsOptionsMenu);
 
+    checkNowButton->setIcon(KisIconUtils::loadIcon(QStringLiteral("view-refresh")));
+
     labelSupportText->setFont(largerFont());
 
-    connect(showNewsAction, SIGNAL(toggled(bool)), newsWidget, SLOT(setVisible(bool)));
-    connect(showNewsAction, SIGNAL(toggled(bool)), labelNoFeed, SLOT(setHidden(bool)));
-    connect(showNewsAction, SIGNAL(toggled(bool)), newsWidget, SLOT(toggleNews(bool)));
-    connect(labelNoFeed, SIGNAL(linkActivated(QString)), showNewsAction, SLOT(enableFromLink(QString)));
+    connect(btnDismisAll, SIGNAL(clicked()), newsWidget, SLOT(dismissAll()));
+    connect(newsWidget, SIGNAL(newsStateChanged(bool)), this, SLOT(newsStateChanged(bool)));
+    newsStateChanged(false);
 
-#ifdef ENABLE_UPDATERS
-    connect(showNewsAction, SIGNAL(toggled(bool)), this, SLOT(slotToggleUpdateChecks(bool)));
-#endif
+    connect(m_enableNewsAction, SIGNAL(triggered(bool)), this, SLOT(slotSetNewsEnabled(bool)));
+    connect(enableNewsBox, SIGNAL(clicked(bool)), this, SLOT(slotSetNewsEnabled(bool)));
+    connect(checkNowButton, SIGNAL(clicked()), this, SLOT(slotCheckNews()));
 
     supporterBadge->hide();
     wdgAndroidSupportBanner->hide();
@@ -188,10 +177,19 @@ KisWelcomePageWidget::KisWelcomePageWidget(QWidget *parent)
     initDonations();
 #endif
 
-    // configure the News area
-    KisConfig cfg(true);
-    m_networkIsAllowed = cfg.readEntry<bool>("FetchNews", false);
+    // We want to enable updates by default, but allow the user the chance to
+    // disable them before making a network connection when they see the option
+    // the first time.
+    bool newsCheckEnabled, newsFirstStartup;
+    {
+        KisConfig cfg(false);
+        newsCheckEnabled = cfg.newsCheckEnabled();
+        newsFirstStartup = cfg.newsFirstStartup();
+        cfg.setNewsFirstStartup(false);
+    }
 
+    m_enableNewsAction->setChecked(newsCheckEnabled);
+    enableNewsBox->setChecked(newsCheckEnabled);
 
 #ifdef ENABLE_UPDATERS
 #ifndef Q_OS_ANDROID
@@ -207,7 +205,9 @@ KisWelcomePageWidget::KisWelcomePageWidget(QWidget *parent)
     if (!qEnvironmentVariableIsSet("SteamAppId")) { // do not create updater for linux/steam
         if (qEnvironmentVariableIsSet("APPIMAGE")) {
             m_versionUpdater.reset(new KisAppimageUpdater());
-        } else {
+        }
+        // Fall back to the manual updater if the AppImage one doesn't work.
+        if (m_versionUpdater.isNull() || !m_versionUpdater->hasUpdateCapability()) {
             m_versionUpdater.reset(new KisManualUpdater());
         }
     }
@@ -227,18 +227,15 @@ KisWelcomePageWidget::KisWelcomePageWidget(QWidget *parent)
 		connect(bnErrorDetails, SIGNAL(clicked()), this, SLOT(slotShowUpdaterErrorDetails()));
 		connect(m_versionUpdater.data(), SIGNAL(sigUpdateCheckStateChange(KisUpdaterStatus)),
 				this, SLOT(slotSetUpdateStatus(const KisUpdaterStatus&)));
-
-        if (m_networkIsAllowed) { // only if the user wants them
-			m_versionUpdater->checkForUpdate();
-		}
 	}
 #endif // ifndef Q_OS_ANDROID
 #endif // ENABLE_UPDATERS
 
-
-    showNewsAction->setChecked(m_networkIsAllowed);
-    newsWidget->setVisible(m_networkIsAllowed);
-    versionNotificationLabel->setEnabled(m_networkIsAllowed);
+    if (newsCheckEnabled && !newsFirstStartup) {
+        slotCheckNews();
+    } else {
+        newsWidget->hide();
+    }
 
     // Drop area..
     setAcceptDrops(true);
@@ -270,7 +267,7 @@ void KisWelcomePageWidget::setMainWindow(KisMainWindow* mainWin)
         slotUpdateThemeColors();
 
         // allows RSS news items to apply analytics tracking.
-        newsWidget->setAnalyticsTracking("?" + analyticsString);
+        Q_EMIT newsWidget->setAnalyticsTracking("?" + analyticsString);
 
         KisRecentDocumentsModelWrapper *recentFilesModel = KisRecentDocumentsModelWrapper::instance();
         connect(recentFilesModel, SIGNAL(sigModelIsUpToDate()), this, SLOT(slotRecentFilesModelIsUpToDate()));
@@ -342,6 +339,8 @@ void KisWelcomePageWidget::slotUpdateThemeColors()
     btnNewsOptions->setIcon(KisIconUtils::loadIcon("view-choose"));
     btnNewsOptions->setFlat(true);
 
+    notifyIcon->setIcon(KisIconUtils::loadIcon("notification-dot"));
+
     supportKritaIcon->setIcon(KisIconUtils::loadIcon(QStringLiteral("support-krita")));
     userManualIcon->setIcon(KisIconUtils::loadIcon(QStringLiteral("help-contents")));
     gettingStartedIcon->setIcon(KisIconUtils::loadIcon(QStringLiteral("get_started")));
@@ -371,14 +370,6 @@ void KisWelcomePageWidget::slotUpdateThemeColors()
 
     poweredByKDELink->setText(QString("<a style=\"color: " + blendedColor.name() + " \" href=\"https://userbase.kde.org/What_is_KDE\">")
                               .append(i18n("Powered by KDE")).append("</a>"));
-
-    QString translationNoFeed = i18n("You can <a href=\"ignored\" style=\"color: COLOR_PLACEHOLDER; text-decoration: underline;\">enable news</a> from krita.org in various languages with the menu above");
-    labelNoFeed->setText(translationNoFeed.replace("COLOR_PLACEHOLDER", blendedColor.name()));
-
-    const QColor faintTextColor = KisPaintingTweaks::blendColors(textColor, backgroundColor, 0.4);
-    const QString &faintTextStyle = "QWidget{color: " + faintTextColor.name() + "}";
-    labelNoRecentDocs->setStyleSheet(faintTextStyle);
-    labelNoFeed->setStyleSheet(faintTextStyle);
 
     const QColor frameColor = KisPaintingTweaks::blendColors(textColor, backgroundColor, 0.1);
     const QString &frameQss = "{border: 1px solid " + frameColor.name() + "}";
@@ -477,6 +468,8 @@ bool KisWelcomePageWidget::eventFilter(QObject *watched, QEvent *event)
 {
     if (watched == recentDocumentsListView && event->type() == QEvent::Leave) {
         recentDocumentsListView->clearSelection();
+    }else if (watched == recentDocumentsListView && event->type() == QEvent::Resize) {
+        recentFilesResized();
     }
     return QWidget::eventFilter(watched, event);
 }
@@ -491,10 +484,10 @@ QString getAutoNewsLang()
     if (autoNewsLang.isEmpty()) {
         // If nothing else, use English.
         autoNewsLang = QString("en");
-    } else if (autoNewsLang == "ja") {
-        return QString("jp");
+    } else if (autoNewsLang == "jp") {
+        return QString("ja");
     } else if (autoNewsLang == "zh_CN") {
-        return QString("zh");
+        return QString("zh-cn");
     } else if (autoNewsLang == "zh_TW") {
         return QString("zh-tw");
     } else if (autoNewsLang == "zh_HK") {
@@ -521,8 +514,8 @@ void KisWelcomePageWidget::setupNewsLangSelection(QMenu *newsOptionsMenu)
     };
     static const std::array<Lang, 22> newsLangs = {{
         {QString("en"), QStringLiteral("English")},
-        {QString("jp"), QStringLiteral("日本語")},
-        {QString("zh"), QStringLiteral("中文 (简体)")},
+        {QString("ja"), QStringLiteral("日本語")},
+        {QString("zh-cn"), QStringLiteral("中文 (简体)")},
         {QString("zh-tw"), QStringLiteral("中文 (台灣正體)")},
         {QString("zh-hk"), QStringLiteral("廣東話 (香港)")},
         {QString("ca"), QStringLiteral("Català")},
@@ -576,7 +569,7 @@ void KisWelcomePageWidget::setupNewsLangSelection(QMenu *newsOptionsMenu)
 
         // Connect this lambda after setting the initial checked state because
         // we don't want to overwrite the config when doing the initial setup.
-        connect(langItem, &QAction::toggled, [=](bool checked) {
+        connect(langItem, &QAction::toggled, qApp, [=](bool checked) {
             KisConfig cfg(false);
             // It is safe to modify `enabledNewsLangs` here, because the slots
             // are called synchronously on the UI thread so there is no need
@@ -693,28 +686,31 @@ void KisWelcomePageWidget::slotRecentFilesModelIsUpToDate()
     clearRecentFilesLink->setVisible(!modelIsEmpty);
 }
 
-#ifdef ENABLE_UPDATERS
-void KisWelcomePageWidget::slotToggleUpdateChecks(bool state)
+void KisWelcomePageWidget::slotSetNewsEnabled(bool newsEnabled)
 {
-	if (m_versionUpdater.isNull()) {
-		return;
-	}
-
-    m_networkIsAllowed = state;
-
-    if (m_networkIsAllowed) {
-        m_versionUpdater->checkForUpdate();
-    }
-
-    updateVersionUpdaterFrame();
+    enableNewsBox->setChecked(newsEnabled);
+    m_enableNewsAction->setChecked(newsEnabled);
+    KisConfig(false).setNewsCheckEnabled(newsEnabled);
 }
+
+void KisWelcomePageWidget::slotCheckNews()
+{
+    checkNowButton->setEnabled(false);
+    noNewsWidget->hide();
+    newsWidget->show();
+    newsWidget->toggleNews(true);
+#ifdef ENABLE_UPDATERS
+    if (m_versionUpdater) {
+        m_versionUpdater->checkForUpdate();
+        updateVersionUpdaterFrame();
+    }
+#endif
+}
+
+#ifdef ENABLE_UPDATERS
 void KisWelcomePageWidget::slotRunVersionUpdate()
 {
-	if (m_versionUpdater.isNull()) {
-		return;
-	}
-
-    if (m_networkIsAllowed) {
+	if (!m_versionUpdater.isNull()) {
 		m_versionUpdater->doUpdate();
 	}
 }
@@ -734,10 +730,12 @@ void KisWelcomePageWidget::updateVersionUpdaterFrame()
 {
     updaterFrame->setVisible(false);
     versionNotificationLabel->setVisible(false);
+    versionNotificationLabel->setEnabled(false);
+    updateWidget->setVisible(false);
     bnVersionUpdate->setVisible(false);
     bnErrorDetails->setVisible(false);
 
-    if (!m_networkIsAllowed || m_versionUpdater.isNull()) {
+    if (m_versionUpdater.isNull()) {
         return;
     }
 
@@ -747,11 +745,13 @@ void KisWelcomePageWidget::updateVersionUpdaterFrame()
         updaterFrame->setVisible(true);
         updaterFrame->setEnabled(true);
         versionLabelText = i18n("New version of Krita is available.");
+        versionNotificationLabel->setEnabled(true);
         versionNotificationLabel->setVisible(true);
         updateIcon->setIcon(KisIconUtils::loadIcon("update-medium"));
 
         if (m_versionUpdater->hasUpdateCapability()) {
             bnVersionUpdate->setVisible(true);
+            updateWidget->setVisible(true);
         } else {
             // build URL for label
             QString downloadLink = QString(" <a style=\"color: %1; text-decoration: underline\" href=\"%2?%3\">Download Krita %4</a>")
@@ -778,6 +778,7 @@ void KisWelcomePageWidget::updateVersionUpdaterFrame()
         versionLabelText = i18n("An error occurred during the update");
         versionNotificationLabel->setVisible(true);
         bnErrorDetails->setVisible(true);
+        updateWidget->setVisible(true);
         updateIcon->setIcon(KisIconUtils::loadIcon("warning"));
     } else if (m_updaterStatus.status() == UpdaterStatus::StatusID::RESTART_REQUIRED) {
         updaterFrame->setVisible(true);
@@ -1006,4 +1007,38 @@ QFont KisWelcomePageWidget::largerFont()
         larger.setPixelSize(qRound(larger.pixelSize() * ratio));
     }
     return larger;
+}
+
+void KisWelcomePageWidget::recentFilesResized()
+{
+    int scrollSize = qApp->style()->pixelMetric(QStyle::PM_SliderThickness);
+    int spacing = 8;
+
+    int iconLength = KisRecentDocumentsModelWrapper::DEFALT_ICON_SIZE_LENGTH + spacing;
+
+    int currentSize = recentDocumentsListView->size().width()-scrollSize-2;
+    int iconAmount = floor(currentSize/iconLength);
+    int length = floor(currentSize / iconAmount)-spacing;
+
+    recentDocumentsListView->setIconSize(QSize(length,length));
+}
+
+void KisWelcomePageWidget::newsStateChanged(bool hasNews)
+{
+    btnDismisAll->setVisible(hasNews);
+    notifyIcon->setVisible(hasNews);
+
+
+    //colapse or expand notifyIcon and btnDismisAll
+
+    QSizePolicy sizePolicy = notifyIcon->sizePolicy();
+    if (hasNews) {
+        sizePolicy.setHorizontalPolicy(QSizePolicy::Preferred);
+    } else {
+        sizePolicy.setHorizontalPolicy(QSizePolicy::Ignored);
+    }
+    notifyIcon->setSizePolicy(sizePolicy);
+
+    //notifyIcon and btnDismisAll should both have the same size policy
+    btnDismisAll->setSizePolicy(sizePolicy);
 }

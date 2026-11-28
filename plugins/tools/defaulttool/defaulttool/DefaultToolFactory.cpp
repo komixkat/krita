@@ -17,6 +17,7 @@ DefaultToolFactory::DefaultToolFactory()
     : KoToolFactoryBase(KoInteractionTool_ID)
 {
     setToolTip(i18n("Select Shapes Tool"));
+    setToolName(i18n("Select Shapes Tool"));
     setSection(ToolBoxSection::Main);
     setPriority(0);
     setIconName(koIconNameCStr("select"));
@@ -37,8 +38,10 @@ KoToolBase *DefaultToolFactory::createTool(KoCanvasBase *canvas)
     return new DefaultTool(canvas, true);
 }
 
-QList<QAction *> DefaultToolFactory::createActionsImpl()
+QList<QAction *> DefaultToolFactory::createActionsImpl(KoToolManager *toolManager)
 {
+    Q_UNUSED(toolManager);
+
     KisActionRegistry *actionRegistry = KisActionRegistry::instance();
 
     QList<QAction *> actions;

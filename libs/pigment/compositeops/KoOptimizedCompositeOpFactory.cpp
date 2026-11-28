@@ -21,6 +21,13 @@ KoCompositeOp* KoOptimizedCompositeOpFactory::createAlphaDarkenOpCreamy32(const 
             KoOptimizedCompositeOpAlphaDarkenCreamy32>>(cs);
 }
 
+KoCompositeOp* KoOptimizedCompositeOpFactory::createAlphaDarkenClampOp32(const KoColorSpace *cs)
+{
+    return createOptimizedClass<
+        KoOptimizedCompositeOpFactoryPerArch<
+            KoOptimizedCompositeOpAlphaDarkenClamp32>>(cs);
+}
+
 KoCompositeOp* KoOptimizedCompositeOpFactory::createOverOp32(const KoColorSpace *cs)
 {
     return createOptimizedClass<KoOptimizedCompositeOpFactoryPerArch<KoOptimizedCompositeOpOver32> >(cs);
@@ -45,6 +52,13 @@ KoCompositeOp* KoOptimizedCompositeOpFactory::createAlphaDarkenOpCreamy128(const
             KoOptimizedCompositeOpAlphaDarkenCreamy128>>(cs);
 }
 
+KoCompositeOp* KoOptimizedCompositeOpFactory::createAlphaDarkenClampOp128(const KoColorSpace *cs)
+{
+    return createOptimizedClass<
+        KoOptimizedCompositeOpFactoryPerArch<
+            KoOptimizedCompositeOpAlphaDarkenClamp128>>(cs);
+}
+
 KoCompositeOp* KoOptimizedCompositeOpFactory::createOverOp128(const KoColorSpace *cs)
 {
     return createOptimizedClass<KoOptimizedCompositeOpFactoryPerArch<KoOptimizedCompositeOpOver128> >(cs);
@@ -67,6 +81,13 @@ KoCompositeOp* KoOptimizedCompositeOpFactory::createAlphaDarkenOpCreamyU64(const
     return createOptimizedClass<
         KoOptimizedCompositeOpFactoryPerArch<
             KoOptimizedCompositeOpAlphaDarkenCreamyU64>>(cs);
+}
+
+KoCompositeOp* KoOptimizedCompositeOpFactory::createAlphaDarkenClampOpU64(const KoColorSpace *cs)
+{
+    return createOptimizedClass<
+        KoOptimizedCompositeOpFactoryPerArch<
+            KoOptimizedCompositeOpAlphaDarkenClampU64>>(cs);
 }
 
 KoCompositeOp* KoOptimizedCompositeOpFactory::createOverOpU64(const KoColorSpace *cs)

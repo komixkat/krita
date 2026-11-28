@@ -1,6 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2016 Thorsten Zachmann <zachmann@kde.org>
  * SPDX-FileCopyrightText: 2022 L. E. Segovia <amy@amyspark.me>
+ * SPDX-FileCopyrightText: 2026 Carsten Hartenfels <carsten.hartenfels@pm.me>
  *
  * SPDX-License-Identifier: LGPL-2.0-or-later
  */
@@ -13,7 +14,7 @@
 #include "KoStreamedMath.h"
 #include "KoAlphaDarkenParamsWrapper.h"
 
-template<typename channels_type, typename ParamsWrapperT>
+template<typename channels_type, typename ParamsWrapperT, bool wash = true>
 struct AlphaDarkenCompositor128 {
     using ParamsWrapper = ParamsWrapperT;
 
@@ -99,34 +100,50 @@ struct AlphaDarkenCompositor128 {
             dst_c3 = src_c3;
         }
 
-        const float_v fullFlowAlpha = [&]() {
-            if (oparams.averageOpacity > opacity) {
-                const float_v average_opacity_vec(oparams.averageOpacity);
-                const float_m fullFlowAlpha_mask = average_opacity_vec > dst_alpha;
-                return xsimd::select(fullFlowAlpha_mask,
-                                (average_opacity_vec - src_alpha)
-                                        * (dst_alpha / average_opacity_vec)
-                                    + src_alpha,
-                                dst_alpha);
-            } else {
-                const float_m fullFlowAlpha_mask = opacity_vec > dst_alpha;
-                return xsimd::select(
-                    fullFlowAlpha_mask,
-                    (opacity_vec - dst_alpha) * msk_norm_alpha + dst_alpha,
-                    dst_alpha);
-            }
-        }();
+        if constexpr (wash) {
+            const float_v fullFlowAlpha = [&]() {
+                if (oparams.averageOpacity > opacity) {
+                    const float_v average_opacity_vec(oparams.averageOpacity);
+                    const float_m fullFlowAlpha_mask = average_opacity_vec > dst_alpha;
+                    return xsimd::select(fullFlowAlpha_mask,
+                                    (average_opacity_vec - src_alpha)
+                                            * (dst_alpha / average_opacity_vec)
+                                        + src_alpha,
+                                    dst_alpha);
+                } else {
+                    const float_m fullFlowAlpha_mask = opacity_vec > dst_alpha;
+                    return xsimd::select(
+                        fullFlowAlpha_mask,
+                        (opacity_vec - dst_alpha) * msk_norm_alpha + dst_alpha,
+                        dst_alpha);
+                }
+            }();
 
-        dst_alpha = [&]() {
-            if (oparams.flow == 1.0) {
-                return fullFlowAlpha;
+            dst_alpha = [&]() {
+                if (oparams.flow == 1.0) {
+                    return fullFlowAlpha;
+                }
+                else {
+                    const float_v zeroFlowAlpha = ParamsWrapper::calculateZeroFlowAlpha(src_alpha, dst_alpha);
+                    const float_v flow_norm_vec(oparams.flow);
+                    return (fullFlowAlpha - zeroFlowAlpha) * flow_norm_vec + zeroFlowAlpha;
+                }
+            }();
+        } else {
+            // Clamp paint mode.
+            const float_m fullFlowAlpha_mask = src_alpha > dst_alpha;
+            if (!xsimd::none(fullFlowAlpha_mask)) {
+                dst_alpha = [&]() {
+                    if (oparams.flow == 1.0f) {
+                        return xsimd::select(fullFlowAlpha_mask, src_alpha, dst_alpha);
+                    } else {
+                        const float_v flow_norm_vec(oparams.flow);
+                        const float_v lerped = (src_alpha - dst_alpha) * flow_norm_vec + dst_alpha;
+                        return xsimd::select(fullFlowAlpha_mask, lerped, dst_alpha);
+                    }
+                }();
             }
-            else {
-                const float_v zeroFlowAlpha = ParamsWrapper::calculateZeroFlowAlpha(src_alpha, dst_alpha);
-                const float_v flow_norm_vec(oparams.flow);
-                return (fullFlowAlpha - zeroFlowAlpha) * flow_norm_vec + zeroFlowAlpha;
-            }
-        }();
+        }
 
         dataWrapper.write(dst, dst_c1, dst_c2, dst_c3, dst_alpha);
     }
@@ -160,33 +177,57 @@ struct AlphaDarkenCompositor128 {
             dst[1] = PixelWrapper<channels_type, _impl>::lerpMixedUintFloat(dst[1], src[1], srcAlphaNorm);
             dst[2] = PixelWrapper<channels_type, _impl>::lerpMixedUintFloat(dst[2], src[2], srcAlphaNorm);
         } else {
-            const auto *s = reinterpret_cast<const Pixel*>(src);
-            auto *d = reinterpret_cast<Pixel*>(dst);
-            *d = *s;
+            if constexpr (wash) {
+                const auto *s = reinterpret_cast<const Pixel*>(src);
+                auto *d = reinterpret_cast<Pixel*>(dst);
+                *d = *s;
+            } else {
+                dst[0] = src[0];
+                dst[1] = src[1];
+                dst[2] = src[2];
+            }
         }
 
-        const float flow = oparams.flow;
-        const float averageOpacity = oparams.averageOpacity;
+        if constexpr (wash) {
+            const float flow = oparams.flow;
+            const float averageOpacity = oparams.averageOpacity;
 
-        const float fullFlowAlpha = [&]() {
-            if (averageOpacity > opacity) {
-                return averageOpacity > dstAlphaNorm ? lerp(srcAlphaNorm, averageOpacity, dstAlphaNorm / averageOpacity) : dstAlphaNorm;
-            } else {
-                return opacity > dstAlphaNorm ? lerp(dstAlphaNorm, opacity, mskAlphaNorm) : dstAlphaNorm;
+            const float fullFlowAlpha = [&]() {
+                if (averageOpacity > opacity) {
+                    return averageOpacity > dstAlphaNorm ? lerp(srcAlphaNorm, averageOpacity, dstAlphaNorm / averageOpacity) : dstAlphaNorm;
+                } else {
+                    return opacity > dstAlphaNorm ? lerp(dstAlphaNorm, opacity, mskAlphaNorm) : dstAlphaNorm;
+                }
+            }();
+
+            dstAlphaNorm = [&]() {
+                if (flow == 1.0f) {
+                    return fullFlowAlpha;
+                } else {
+                    const float zeroFlowAlpha = ParamsWrapper::calculateZeroFlowAlpha(srcAlphaNorm, dstAlphaNorm);
+                    return lerp(zeroFlowAlpha, fullFlowAlpha, flow);
+                }
+            }();
+
+            PixelWrapper<channels_type, _impl>::denormalizeAlpha(dstAlphaNorm);
+            dst[alpha_pos] = PixelWrapper<channels_type, _impl>::roundFloatToUint(dstAlphaNorm);
+        } else {
+            // Clamp paint mode.
+            if (srcAlphaNorm > dstAlphaNorm) {
+                const float flow = oparams.flow;
+
+                dstAlphaNorm = [&](){
+                    if (flow == 1.0f) {
+                        return srcAlphaNorm;
+                    } else {
+                        return lerp(dstAlphaNorm, srcAlphaNorm, flow);
+                    }
+                }();
+
+                PixelWrapper<channels_type, _impl>::denormalizeAlpha(dstAlphaNorm);
+                dst[alpha_pos] = PixelWrapper<channels_type, _impl>::roundFloatToUint(dstAlphaNorm);
             }
-        }();
-
-        dstAlphaNorm = [&]() {
-            if (flow == 1.0f) {
-                return fullFlowAlpha;
-            } else {
-                const float zeroFlowAlpha = ParamsWrapper::calculateZeroFlowAlpha(srcAlphaNorm, dstAlphaNorm);
-                return lerp(zeroFlowAlpha, fullFlowAlpha, flow);
-            }
-        }();
-
-        PixelWrapper<channels_type, _impl>::denormalizeAlpha(dstAlphaNorm);
-        dst[alpha_pos] = PixelWrapper<channels_type, _impl>::roundFloatToUint(dstAlphaNorm);
+        }
     }
 };
 
@@ -195,21 +236,21 @@ struct AlphaDarkenCompositor128 {
  * colorspaces with alpha channel placed at the last byte of
  * the pixel: C1_C2_C3_A.
  */
-template<typename _impl, typename ParamsWrapper>
+template<typename _impl, typename ParamsWrapper, bool wash = true>
 class KoOptimizedCompositeOpAlphaDarken128Impl : public KoCompositeOp
 {
 public:
     KoOptimizedCompositeOpAlphaDarken128Impl(const KoColorSpace* cs)
-        : KoCompositeOp(cs, COMPOSITE_ALPHA_DARKEN, KoCompositeOp::categoryMix()) {}
+        : KoCompositeOp(cs, wash ? COMPOSITE_ALPHA_DARKEN : COMPOSITE_ALPHA_DARKEN_CLAMP, KoCompositeOp::categoryMix()) {}
 
     using KoCompositeOp::composite;
 
     void composite(const KoCompositeOp::ParameterInfo& params) const override
     {
         if(params.maskRowStart) {
-            KoStreamedMath<_impl>::template genericComposite128<true, true, AlphaDarkenCompositor128<float, ParamsWrapper> >(params);
+            KoStreamedMath<_impl>::template genericComposite128<true, true, AlphaDarkenCompositor128<float, ParamsWrapper, wash> >(params);
         } else {
-            KoStreamedMath<_impl>::template genericComposite128<false, true, AlphaDarkenCompositor128<float, ParamsWrapper> >(params);
+            KoStreamedMath<_impl>::template genericComposite128<false, true, AlphaDarkenCompositor128<float, ParamsWrapper, wash> >(params);
         }
     }
 };
@@ -232,21 +273,30 @@ public:
         : KoOptimizedCompositeOpAlphaDarken128Impl<_impl, KoAlphaDarkenParamsWrapperCreamy>(cs) {}
 };
 
-template<typename _impl, typename ParamsWrapper>
+template<typename _impl>
+class KoOptimizedCompositeOpAlphaDarkenClamp128
+    : public KoOptimizedCompositeOpAlphaDarken128Impl<_impl, KoAlphaDarkenParamsWrapperCreamy, false>
+{
+public:
+    KoOptimizedCompositeOpAlphaDarkenClamp128(const KoColorSpace* cs)
+        : KoOptimizedCompositeOpAlphaDarken128Impl<_impl, KoAlphaDarkenParamsWrapperCreamy, false>(cs) {}
+};
+
+template<typename _impl, typename ParamsWrapper, bool wash = true>
 class KoOptimizedCompositeOpAlphaDarkenU64Impl : public KoCompositeOp
 {
 public:
     KoOptimizedCompositeOpAlphaDarkenU64Impl(const KoColorSpace* cs)
-        : KoCompositeOp(cs, COMPOSITE_ALPHA_DARKEN, KoCompositeOp::categoryMix()) {}
+        : KoCompositeOp(cs, wash ? COMPOSITE_ALPHA_DARKEN : COMPOSITE_ALPHA_DARKEN_CLAMP, KoCompositeOp::categoryMix()) {}
 
     using KoCompositeOp::composite;
 
     void composite(const KoCompositeOp::ParameterInfo& params) const override
     {
         if(params.maskRowStart) {
-            KoStreamedMath<_impl>::template genericComposite64<true, true, AlphaDarkenCompositor128<quint16, ParamsWrapper> >(params);
+            KoStreamedMath<_impl>::template genericComposite64<true, true, AlphaDarkenCompositor128<quint16, ParamsWrapper, wash> >(params);
         } else {
-            KoStreamedMath<_impl>::template genericComposite64<false, true, AlphaDarkenCompositor128<quint16, ParamsWrapper> >(params);
+            KoStreamedMath<_impl>::template genericComposite64<false, true, AlphaDarkenCompositor128<quint16, ParamsWrapper, wash> >(params);
         }
     }
 };
@@ -267,6 +317,15 @@ class KoOptimizedCompositeOpAlphaDarkenCreamyU64
 public:
     KoOptimizedCompositeOpAlphaDarkenCreamyU64(const KoColorSpace* cs)
         : KoOptimizedCompositeOpAlphaDarkenU64Impl<_impl, KoAlphaDarkenParamsWrapperCreamy>(cs) {}
+};
+
+template<typename _impl>
+class KoOptimizedCompositeOpAlphaDarkenClampU64
+    : public KoOptimizedCompositeOpAlphaDarkenU64Impl<_impl, KoAlphaDarkenParamsWrapperCreamy, false>
+{
+public:
+    KoOptimizedCompositeOpAlphaDarkenClampU64(const KoColorSpace* cs)
+        : KoOptimizedCompositeOpAlphaDarkenU64Impl<_impl, KoAlphaDarkenParamsWrapperCreamy, false>(cs) {}
 };
 
 

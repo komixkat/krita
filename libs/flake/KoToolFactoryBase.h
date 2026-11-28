@@ -16,6 +16,7 @@
 
 class KoCanvasBase;
 class KoToolBase;
+class KoToolManager;
 class QKeySequence;
 class KisKActionCollection;
 class QAction;
@@ -24,13 +25,13 @@ class QAction;
  * Each tool has a "section" which it uses to be grouped in the toolbox.
  */
 namespace ToolBoxSection {
-    static const QString Main {"main"};                   ///< Tools that only work on vector shapes
-    static const QString Shape {"0 Krita/Shape"};         ///< Freehand and shapes like ellipses and lines
+    static const QString Main {"0 main"};                   ///< Tools that only work on vector shapes
+    static const QString Shape {"1 Krita/Shape"};         ///< Freehand and shapes like ellipses and lines
     static const QString Transform {"2 Krita/Transform"}; ///< Tools that transform the layer
     static const QString Fill {"3 Krita/Fill"};           ///< Tools that fill parts of the canvas
     static const QString View {"4 Krita/View"};           ///< Assistance tools: guides, reference, etc.
     static const QString Select {"5 Krita/Select"};       ///< Tools that select pixels
-    static const QString Navigation {"navigation"};       ///< Tools that affect the canvas: pan, zoom, etc.
+    static const QString Navigation {"6 navigation"};       ///< Tools that affect the canvas: pan, zoom, etc.
 }
 
 /**
@@ -46,6 +47,7 @@ namespace ToolBoxSection {
  *   MyToolFactory(const QStringList&)
  *       : KoToolFactoryBase("MyTool") {
  *       setToolTip(i18n("Create object"));
+ *       setToolName(i18n("Create Object Tool"));
  *       setSection("main");
  *       setPriority(5);
  *   }
@@ -73,7 +75,7 @@ public:
      * Create the actions for this tool. Actions are unique per window, not per
      * tool instance; tool instances are unique per view/canvas.
      */
-    QList<QAction *> createActions(KisKActionCollection *actionCollection);
+    QList<QAction *> createActions(KisKActionCollection *actionCollection, KoToolManager *toolManager);
 
     /**
      * Instantiate a new tool
@@ -103,6 +105,13 @@ public:
      * @return a translated tooltip Text
      */
     QString toolTip() const;
+
+    /**
+     * return the translated tool name
+     * @return the translated tool name
+     */
+    QString toolName() const;
+
     /**
      * return the basename of the icon for this tool
      * @return the basename of the icon for this tool
@@ -142,6 +151,12 @@ protected:
     void setToolTip(const QString &tooltip);
 
     /**
+     * Set the tool name to be used for this tool
+     * @param toolName the tool name
+     */
+    void setToolName(const QString &toolName);
+
+    /**
      * Set the section used to group tools in the toolbox
      * @param section the section
      */
@@ -177,11 +192,7 @@ protected:
      *
      * @return the list of actions this tool wishes to be available.
      */
-    virtual QList<QAction *> createActionsImpl();
-
-private Q_SLOTS:
-
-    void activateTool();
+    virtual QList<QAction *> createActionsImpl(KoToolManager *toolManager);
 
 private:
     class Private;

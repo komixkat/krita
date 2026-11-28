@@ -73,7 +73,8 @@ set(kritaui_LIB_SRCS
     dialogs/KisRecoverNamedAutosaveDialog.cpp
     dialogs/KisDlgSavePreset.cpp
     dialogs/kis_dlg_missing_color_profile.cpp
-    dialogs/kis_dlg_hlg_import.cpp
+    dialogs/KisSplashSourceDialog.cpp
+
     dialogs/KisDlgConfigureCumulativeUndo.cpp
     dialogs/KisCumulativeUndoModel.cpp
     dialogs/KisColorSpaceConversionDialog.cpp
@@ -231,6 +232,7 @@ set(kritaui_LIB_SRCS
     tool/strokes/KisMaskingBrushRenderer.cpp
     tool/strokes/KisMaskingBrushCompositeOpFactory.cpp
     tool/strokes/move_stroke_strategy.cpp
+    tool/strokes/move_selection_stroke_strategy.cpp
     tool/strokes/KisNodeSelectionRecipe.cpp
     tool/KisSelectionToolFactoryBase.cpp
     tool/KisToolPaintFactoryBase.cpp
@@ -275,6 +277,8 @@ set(kritaui_LIB_SRCS
     widgets/kis_pattern_chooser.cc
 
     widgets/kis_preset_chooser.cpp
+    widgets/KisBrushStrokePreviewCache.cpp
+    widgets/KisBrushStrokePreviewGenerator.cpp
     widgets/kis_progress_widget.cpp
     widgets/kis_selection_options.cc
     widgets/kis_scratch_pad.cpp
@@ -334,8 +338,10 @@ set(kritaui_LIB_SRCS
     dialogs/KisDlgPaletteEditor.cpp
 
     widgets/KisNewsWidget.cpp
+    widgets/KisNewsItem.cpp
     widgets/KisGamutMaskToolbar.cpp
 	widgets/KisColorSamplerPreviewPreview.cpp
+    widgets/KisSplashPreview.cpp
 
     utils/kis_document_aware_spin_box_unit_manager.cpp
     utils/KisSpinBoxSplineUnitConverter.cpp
@@ -635,6 +641,7 @@ ki18n_wrap_ui(kritaui_LIB_SRCS
     forms/KisWelcomePage.ui
     forms/WdgDlgPaletteEditor.ui
     forms/KisNewsPage.ui
+    forms/KisNewsItem.ui
     forms/wdgGamutMaskToolbar.ui
     forms/wdgchangeclonesource.ui
     forms/koDocumentInfoAboutWidget.ui
@@ -647,8 +654,8 @@ ki18n_wrap_ui(kritaui_LIB_SRCS
 
     widgets/KisDlgListPicker.ui
     dialogs/kis_delayed_save_dialog.ui
-    dialogs/kis_dlg_hlg_import.ui
     dialogs/KisRecoverNamedAutosaveDialog.ui
+    dialogs/KisSplashSourceDialog.ui
     input/config/kis_input_configuration_page.ui
     input/config/kis_edit_profiles_dialog.ui
     input/config/kis_input_configuration_page_item.ui
@@ -778,6 +785,13 @@ if (HAVE_X11)
 endif()
 
 if (QT_MAJOR_VERSION STREQUAL "6")
+    #Need provate headers to access platform stuff for proper screen color sampling
+    set_source_files_properties(
+      widgets/KisScreenColorSampler.cpp
+      PROPERTIES
+      INCLUDE_DIRECTORIES "${Qt${QT_MAJOR_VERSION}Gui_PRIVATE_INCLUDE_DIRS}"
+    )
+
     target_link_libraries(kritaui
         PRIVATE
             Qt6::OpenGLWidgets
@@ -828,7 +842,6 @@ target_include_directories(kritaui
     PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/canvas>
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/flake>
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/ora>
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/tool>
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/utils>
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/widgets>

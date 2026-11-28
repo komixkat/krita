@@ -15,7 +15,8 @@ class KisPropertiesConfiguration;
 
 enum class enumPaintingMode {
     BUILDUP,
-    WASH
+    WASH,
+    CLAMP,
 };
 
 struct PAINTOP_EXPORT KisPaintingModeOptionData : boost::equality_comparable<KisPaintingModeOptionData>

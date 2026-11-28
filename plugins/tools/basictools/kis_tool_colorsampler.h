@@ -43,22 +43,6 @@ public:
     ~KisToolColorSampler() override;
 
 public:
-    struct Configuration {
-        Configuration();
-
-        bool toForegroundColor;
-        bool updateColor;
-        bool addPalette;
-        bool normaliseValues;
-        bool sampleMerged;
-        int radius;
-        int blend;
-
-        void save() const;
-        void load();
-    };
-
-public:
     QWidget* createOptionWidget() override;
 
     void beginPrimaryAction(KoPointerEvent *event) override;
@@ -122,6 +106,7 @@ public:
     KisToolColorSamplerFactory()
             : KoToolFactoryBase("KritaSelected/KisToolColorSampler") {
         setToolTip(i18n("Color Sampler Tool"));
+        setToolName(i18n("Color Sampler Tool"));
         setSection(ToolBoxSection::Fill);
         setPriority(2);
         setIconName(koIconNameCStr("krita_tool_color_sampler"));
