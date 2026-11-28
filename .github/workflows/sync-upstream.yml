@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   sync:
@@ -62,6 +63,6 @@ jobs:
                 "",
                 "To fix: pull upstream locally, merge, resolve the conflict in that ",
                 "file (keep the '--- custom splash override ---' block), push, then ",
-                "re-run this workflow or close this issue once `main` is green again."
+                "re-run this workflow or close this issue once `master` is green again."
               ].join("\n")
             });
