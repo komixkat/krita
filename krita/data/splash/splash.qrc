@@ -8,5 +8,14 @@
         <file>banner.svg</file>
         <file alias="0.png">electrichearts_20250824A_kiki_4K.png</file>
         <file alias="1.png">splash_holidays_dummy.png</file>
+        <!-- Custom splashes: one is picked at random per launch.
+             Read in libs/ui/kis_splash_screen.cpp via QDir(":/splash/custom"). -->
+        <file alias="custom/01_eye.jpg">custom/01_eye.jpg</file>
+        <file alias="custom/02_purple_burst.jpg">custom/02_purple_burst.jpg</file>
+        <file alias="custom/03_sky_tower.jpg">custom/03_sky_tower.jpg</file>
+        <file alias="custom/04_moon_tree.jpg">custom/04_moon_tree.jpg</file>
+        <file alias="custom/05_sky_platform.jpg">custom/05_sky_platform.jpg</file>
+        <file alias="custom/06_blue_orb.jpg">custom/06_blue_orb.jpg</file>
+        <file alias="custom/07_petals.jpg">custom/07_petals.jpg</file>
     </qresource>
 </RCC>

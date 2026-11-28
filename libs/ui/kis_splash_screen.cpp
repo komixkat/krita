@@ -15,6 +15,8 @@
 #include <kis_debug.h>
 #include <QFile>
 #include <QFileInfo>
+#include <QDir>
+#include <QRandomGenerator>
 #include <QStandardPaths>
 #include <QScreen>
 #include <QWindow>
@@ -136,16 +138,75 @@ KisSplashScreen::Source KisSplashScreen::getImageSource()
     QString artistCredit = i18nc("Normal splash artist name", "Tyson Tan");
 
     // --- custom splash override ------------------------------------------
-    // Drop a PNG/JPG at $KRITA_CUSTOM_SPLASH, or at
-    // <config dir>/custom_splash.png (e.g. ~/.config/krita/custom_splash.png
-    // on Linux), to replace the splash image without recompiling Krita.
-    QString customPath = qEnvironmentVariable("KRITA_CUSTOM_SPLASH");
-    if (customPath.isEmpty()) {
-        customPath = QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation)
-                + QStringLiteral("/custom_splash.png");
+    // One splash is picked at random per launch. Checked in order:
+    //   1. $KRITA_CUSTOM_SPLASH (one file path)
+    //   2. every image in <config dir>/splashes/ plus
+    //      <config dir>/custom_splash.png (e.g. ~/.config/krita/splashes/ on
+    //      Linux). Works without recompiling.
+    //   3. the images bundled into this build (:/splash/custom/, see
+    //      krita/data/splash/custom/ and splash.qrc)
+    //   4. the stock Krita splash below.
+    // Supported: png, jpg, jpeg, webp. Credit: bundled images use kBundledCredit,
+    // user images use the first line of splashes/credit.txt (none if absent).
+    // The pick is cached so every caller in one session (startup splash and
+    // the About dialog) sees the same image.
+    // Credit shown at the bottom right for the bundled images. Edit this one
+    // line to change it (set it to an empty string to show no credit).
+    static const QString kBundledCredit = QStringLiteral("Screenshot by komixkat");
+    static QString s_customPath;
+    static QString s_customCredit;
+    static bool s_customResolved = false;
+    if (!s_customResolved) {
+        s_customResolved = true;
+        const QString envPath = qEnvironmentVariable("KRITA_CUSTOM_SPLASH");
+        if (!envPath.isEmpty() && QFileInfo::exists(envPath)) {
+            s_customPath = envPath;
+        } else {
+            const QString configDir =
+                QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation);
+            QStringList candidates;
+            const QDir splashDir(configDir + QStringLiteral("/splashes"));
+            const QStringList files = splashDir.entryList(
+                {QStringLiteral("*.png"), QStringLiteral("*.jpg"),
+                 QStringLiteral("*.jpeg"), QStringLiteral("*.webp")},
+                QDir::Files | QDir::Readable, QDir::Name);
+            for (const QString &f : files) {
+                candidates << splashDir.filePath(f);
+            }
+            const QString single = configDir + QStringLiteral("/custom_splash.png");
+            if (QFileInfo::exists(single)) {
+                candidates << single;
+            }
+            const bool fromUser = !candidates.isEmpty();
+            if (!fromUser) {
+                // No user images: fall back to the ones compiled into the build.
+                const QDir bundledDir(QStringLiteral(":/splash/custom"));
+                const QStringList bundled = bundledDir.entryList(
+                    {QStringLiteral("*.png"), QStringLiteral("*.jpg"),
+                     QStringLiteral("*.jpeg"), QStringLiteral("*.webp")},
+                    QDir::Files, QDir::Name);
+                for (const QString &f : bundled) {
+                    candidates << bundledDir.filePath(f);
+                }
+            }
+            if (!candidates.isEmpty()) {
+                s_customPath = candidates.at(
+                    int(QRandomGenerator::global()->bounded(quint32(candidates.size()))));
+                if (fromUser) {
+                    // Optional: first line of <config dir>/splashes/credit.txt
+                    // is used as the credit for user images.
+                    QFile creditFile(splashDir.filePath(QStringLiteral("credit.txt")));
+                    if (creditFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
+                        s_customCredit = QString::fromUtf8(creditFile.readLine()).trimmed();
+                    }
+                } else {
+                    s_customCredit = kBundledCredit;
+                }
+            }
+        }
     }
-    if (QFileInfo::exists(customPath)) {
-        return Source{customPath, QString()};
+    if (!s_customPath.isEmpty()) {
+        return Source{s_customPath, s_customCredit};
     }
     // -----------------------------------------------------------------------
 
