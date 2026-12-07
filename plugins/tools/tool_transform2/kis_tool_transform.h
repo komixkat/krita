@@ -219,6 +219,7 @@ Q_SIGNALS:
     void warpTransformChanged();
 
 public Q_SLOTS:
+    void slotSelectedNodesChanged(const KisNodeList &nodes);
     void requestUndoDuringStroke() override;
     void requestRedoDuringStroke() override;
     void requestStrokeEnd() override;
@@ -255,6 +256,7 @@ private:
 
     void initThumbnailImage(KisPaintDeviceSP previewDevice);
     void updateApplyResetAvailability();
+    void restartStrokeAfterNodeSelectionChange(const KisNodeList &oldRoots, ToolTransformArgs::TransformMode oldMode);
 
 private:
     ToolTransformArgs m_currentArgs;
@@ -271,6 +273,7 @@ private:
     bool m_currentlyUsingOverlayPreviewStyle {false};
     bool m_preferOverlayPreviewStyle {false};
     bool m_forceLodMode {false};
+    bool m_restartOnLayerChange {true};
 
 
     QPainterPath m_selectionPath; // original (unscaled) selection outline, used for painting decorations
@@ -391,4 +394,3 @@ private Q_SLOTS:
 
 
 #endif // KIS_TOOL_TRANSFORM_H_
-

@@ -21,8 +21,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Krita trunk\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-28 01:07+0000\n"
-"PO-Revision-Date: 2026-11-12 10:38+0100\n"
+"POT-Creation-Date: 2026-12-06 01:03+0000\n"
+"PO-Revision-Date: 2026-12-05 21:18+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -16616,12 +16616,6 @@ msgstr "Ponovi"
 msgid "Redo %1"
 msgstr "Ponovi %1"
 
-#: libs/command/kundo2model.cpp:54
-#: plugins/dockers/historydocker/KisUndoModel.cpp:57
-#, kde-format
-msgid "<empty>"
-msgstr "<prazno>"
-
 #: libs/command/kundo2stack.cpp:1397 libs/ui/input/KisTouchGestureAction.cpp:22
 #: libs/widgetutils/xmlgui/kundoactions.cpp:31
 #, kde-format
@@ -16631,7 +16625,7 @@ msgstr "Ponovi"
 #. i18n: ectx: property (text), widget (QToolButton, liquifyUndo)
 #: libs/command/kundo2stack.cpp:1416 libs/ui/input/KisTouchGestureAction.cpp:21
 #: libs/widgetutils/xmlgui/kundoactions.cpp:50
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1930
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1889
 #, kde-format
 msgid "Undo"
 msgstr "Razveljavi"
@@ -16776,7 +16770,7 @@ msgstr "Razporedi like"
 
 #: libs/flake/commands/KoShapeGroupCommand.cpp:67
 #: libs/libkis/VectorLayer.cpp:225
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1611
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1588
 msgctxt "(qtundo-format)"
 msgid "Group shapes"
 msgstr "Združi like"
@@ -16863,7 +16857,7 @@ msgid "Unclip Shapes"
 msgstr "Odpni lik"
 
 #: libs/flake/commands/KoShapeUngroupCommand.cpp:42
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1639
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1616
 msgctxt "(qtundo-format)"
 msgid "Ungroup shapes"
 msgstr "Razdruži like"
@@ -21119,7 +21113,7 @@ msgstr "Velikost"
 #: libs/ui/dialogs/kis_dlg_layer_style.cpp:1417
 #: libs/ui/dialogs/kis_dlg_layer_style.cpp:1420
 #: libs/ui/dialogs/kis_dlg_layer_style.cpp:1483
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2045
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2076
 #: libs/ui/forms/wdgdisplaysettings.ui:379
 #: libs/ui/forms/wdggeneralsettings.ui:361
 #: libs/ui/forms/wdgrectangleconstraints.ui:59
@@ -21178,8 +21172,8 @@ msgstr "Velikost"
 #: plugins/tools/basictools/kis_tool_fill.cc:582
 #: plugins/tools/basictools/kis_tool_fill.cc:598
 #: plugins/tools/basictools/kis_tool_fill.cc:610
-#: plugins/tools/basictools/kis_tool_movetooloptionswidget.cpp:51
-#: plugins/tools/basictools/kis_tool_movetooloptionswidget.cpp:52
+#: plugins/tools/basictools/kis_tool_movetooloptionswidget.cpp:90
+#: plugins/tools/basictools/kis_tool_movetooloptionswidget.cpp:91
 #: plugins/tools/basictools/kis_tool_multihand.cpp:481
 #: plugins/tools/basictools/kis_tool_multihand.cpp:492
 #: plugins/tools/basictools/kis_tool_multihand.cpp:494
@@ -21446,8 +21440,8 @@ msgid "<%1> (embedded)"
 msgstr "<%1> (vdelano)"
 
 #: libs/image/kis_base_mask_generator.h:22
-#: libs/ui/dialogs/kis_dlg_preferences.cc:581
-#: libs/ui/dialogs/kis_dlg_preferences.cc:640
+#: libs/ui/dialogs/kis_dlg_preferences.cc:587
+#: libs/ui/dialogs/kis_dlg_preferences.cc:646
 #: libs/ui/kis_bookmarked_configurations_model.cc:54
 #, kde-format
 msgid "Default"
@@ -22804,7 +22798,7 @@ msgstr "Slika RGBE Radiance"
 msgid "Import frames"
 msgstr "Uvozi sličice"
 
-#: libs/libkis/PaintingResources.cpp:61
+#: libs/libkis/PaintingResources.cpp:48
 msgctxt "(qtundo-format)"
 msgid "Scripted Brush Stroke"
 msgstr "Poteza s čopičem po skriptu"
@@ -23395,15 +23389,13 @@ msgstr "Enostavno zapeci"
 #, kde-format
 msgctxt "Blending mode - Burn (SAI)"
 msgid "Burn (SAI)"
-msgstr ""
+msgstr "Zapeci (SAI)"
 
 #: libs/pigment/KoCompositeOpRegistry.cpp:70
-#, fuzzy, kde-format
-#| msgctxt "Blending mode - Shade (IFS Illusions)"
-#| msgid "Shade (IFS Illusions)"
+#, kde-format
 msgctxt "Blending mode - Shade (SAI)"
 msgid "Shade (SAI)"
-msgstr "Senca (IFS Illusions)"
+msgstr "Senca (SAI)"
 
 #: libs/pigment/KoCompositeOpRegistry.cpp:72
 #, kde-format
@@ -23556,12 +23548,10 @@ msgid "Luminosity/Shine (SAI)"
 msgstr "Svetilnost/bleščanje (SAI)"
 
 #: libs/pigment/KoCompositeOpRegistry.cpp:97
-#, fuzzy, kde-format
-#| msgctxt "action"
-#| msgid "Dodge"
+#, kde-format
 msgctxt "Blending mode - Dodge (SAI)"
 msgid "Dodge (SAI)"
-msgstr "Posvetli"
+msgstr "Posvetli (SAI)"
 
 #: libs/pigment/KoCompositeOpRegistry.cpp:99
 #, kde-format
@@ -23606,12 +23596,10 @@ msgid "Difference"
 msgstr "Razlika"
 
 #: libs/pigment/KoCompositeOpRegistry.cpp:107
-#, fuzzy, kde-format
-#| msgctxt "Blending mode - Difference"
-#| msgid "Difference"
+#, kde-format
 msgctxt "Blending mode - Difference (SAI)"
 msgid "Difference (SAI)"
-msgstr "Razlika"
+msgstr "Razlika (SAI)"
 
 #: libs/pigment/KoCompositeOpRegistry.cpp:108
 #, kde-format
@@ -23724,12 +23712,10 @@ msgid "Hard Mix Softer (Photoshop)"
 msgstr "Mehkejša ostra mešanica (Photoshop)"
 
 #: libs/pigment/KoCompositeOpRegistry.cpp:128
-#, fuzzy, kde-format
-#| msgctxt "Blending mode - Hard Mix"
-#| msgid "Hard Mix"
+#, kde-format
 msgctxt "Blending mode - Hard Mix (SAI)"
 msgid "Hard Mix (SAI)"
-msgstr "Ostra mešanica"
+msgstr "Ostra mešanica (SAI)"
 
 #: libs/pigment/KoCompositeOpRegistry.cpp:129
 #, kde-format
@@ -23822,10 +23808,10 @@ msgid "Penumbra D"
 msgstr "Penumbra D"
 
 #: libs/pigment/KoCompositeOpRegistry.cpp:144
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "Blending mode - Burn/Dodge (SAI)"
 msgid "Burn/Dodge (SAI)"
-msgstr ""
+msgstr "Zapeci / posvetli (SAI)"
 
 #: libs/pigment/KoCompositeOpRegistry.cpp:145
 #, fuzzy, kde-format
@@ -24200,7 +24186,7 @@ msgstr "Krajevni viri"
 #: libs/ui/animation/KisDlgImportVideoAnimation.cpp:703
 #: libs/ui/animation/KisDlgImportVideoAnimation.cpp:773
 #: libs/ui/dialogs/kis_dlg_layer_style.cpp:401
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1234
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1240
 #: libs/ui/input/kis_tablet_debugger.cpp:121 libs/ui/kis_clipboard.cc:506
 #: libs/ui/kis_custom_pattern.cc:126 libs/ui/kis_filter_manager.cc:234
 #: libs/ui/kis_filter_manager.cc:243 libs/ui/kis_layer_manager.cc:327
@@ -24217,7 +24203,7 @@ msgstr "Krajevni viri"
 #: libs/ui/KisMainWindow.cpp:2315 libs/ui/KisMainWindow.cpp:2376
 #: libs/ui/KisMainWindow.cpp:2395 libs/ui/KisMainWindow.cpp:3038
 #: libs/ui/KisPart.cpp:554 libs/ui/KisPart.cpp:557
-#: libs/ui/KisReferenceImage.cpp:197 libs/ui/KisRemoteFileFetcher.cpp:40
+#: libs/ui/KisReferenceImage.cpp:198 libs/ui/KisRemoteFileFetcher.cpp:40
 #: libs/ui/KisRemoteFileFetcher.cpp:64 libs/ui/KisRemoteFileFetcher.cpp:91
 #: libs/ui/KisTemplateCreateDia.cpp:284 libs/ui/KisTemplateCreateDia.cpp:390
 #: libs/ui/KisView.cpp:689 libs/ui/KisView.cpp:1176
@@ -24254,11 +24240,11 @@ msgstr "Krajevni viri"
 #: plugins/filters/colorsfilters/kis_multichannel_filter_base.cpp:488
 #: plugins/filters/levelfilter/KisLevelsConfigWidget.cpp:163
 #: plugins/tools/defaulttool/referenceimagestool/KisReferenceImageCollection.cpp:95
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:152
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:195
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:216
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:251
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:260
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:153
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:196
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:217
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:252
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:261
 #: plugins/tools/karbonplugins/tools/CalligraphyTool/KarbonCalligraphyOptionWidget.cpp:227
 #: plugins/tools/svgtexttool/SvgTextEditor.cpp:388
 #: plugins/tools/tool_transform2/kis_free_transform_strategy_gsl_helpers.cpp:437
@@ -24491,8 +24477,8 @@ msgstr "Manjkajo nekateri viri:"
 #. i18n: ectx: attribute (title), widget (QWidget, tab_hsx)
 #. i18n: ectx: property (text), widget (QLabel, lblCurrentRenderer)
 #: libs/resources/KisResourceStorage.h:117
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2432
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2436
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2463
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2467
 #: libs/ui/forms/wdgdisplaysettings.ui:77 libs/ui/KoDocumentInfo.cpp:37
 #: libs/widgets/KisDlgInternalColorSelector.cpp:336
 #: libs/widgets/WdgDlgInternalColorSelector.ui:89
@@ -25321,7 +25307,7 @@ msgstr "Veljavna izvršljiva datoteka FFmpeg ni podana …"
 #: libs/ui/animation/KisDlgAnimationRenderer.cpp:636
 #, kde-format
 msgid "ProRes 4444 Video"
-msgstr ""
+msgstr "Videposnetek ProRes 4444"
 
 #: libs/ui/animation/KisDlgAnimationRenderer.cpp:696
 #, kde-format
@@ -25352,7 +25338,7 @@ msgid "Dimensions larger than 1920 pixels are not widely supported."
 msgstr "Video z merami, večjimi od 1920 slikovnih točk, ni širše podprt."
 
 #: libs/ui/animation/KisDlgAnimationRenderer.cpp:721
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2469
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2500
 #, kde-format
 msgid "Warning:"
 msgid_plural "Warnings:"
@@ -25788,11 +25774,13 @@ msgid ""
 "opaque background layers before rendering. Playback requires a player that "
 "supports video transparency."
 msgstr ""
+"Ohranite alfa kanal animacije v videoposnetku v zapisu WebM ali Matroska. "
+"Pred izrisovanjem skrijte prekrivne plasti ozadja. Za predvajanje je "
+"potreben predvajalnik, ki podpira prosojnost videoposnetkov."
 
 #. i18n: ectx: property (text), widget (QCheckBox, vp9PreserveTransparency)
 #: libs/ui/animation/video_export_options_dialog.ui:272
-#, fuzzy, kde-format
-#| msgid "Preserve Transparency"
+#, kde-format
 msgid "Preserve transparency"
 msgstr "Ohrani prosojnost"
 
@@ -25900,6 +25888,8 @@ msgid ""
 "ProRes 4444 preserves transparency in MOV video. Hide opaque background "
 "layers before rendering."
 msgstr ""
+"ProRes 4444 ohranja prosojnost v videoposnetkih v zapisu MOV. Pred "
+"izrisovanjem skrijte prekrivne plasti ozadja."
 
 #. i18n: ectx: property (title), widget (QGroupBox, chkCustomLine)
 #: libs/ui/animation/video_export_options_dialog.ui:480
@@ -25929,7 +25919,7 @@ msgstr ""
 #: plugins/filters/colorsfilters/wdg_hsv_adjustment.ui:337
 #: plugins/filters/colorsfilters/wdg_perchannel.ui:346
 #: plugins/tools/basictools/wdgmultihandtool.ui:192
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:141
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:142
 #, kde-format
 msgid "Reset"
 msgstr "Ponastavi"
@@ -26305,11 +26295,10 @@ msgid "VP9"
 msgstr "VP9"
 
 #: libs/ui/animation/VideoExportOptionsDialog.cpp:310
-#, fuzzy, kde-format
-#| msgid "Grayscale (without transparency)"
+#, kde-format
 msgctxt "ProRes codec name"
 msgid "ProRes 4444 (with transparency)"
-msgstr "Sivinsko (brez prosojnosti)"
+msgstr "ProRes 4444 (s prosojnostjo)"
 
 #: libs/ui/animation/VideoExportOptionsDialog.cpp:313
 #, kde-format
@@ -26361,8 +26350,8 @@ msgstr "Uvoz video animacije"
 #. i18n: ectx: attribute (title), widget (QWidget, general)
 #: libs/ui/animation/VideoImportDialog.ui:34
 #: libs/ui/animation/wdg_animationrenderer.ui:24
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2737
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2739
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2768
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2770
 #: libs/ui/forms/wdgcolorsettings.ui:40 libs/ui/forms/wdggeneralsettings.ui:311
 #: libs/ui/forms/wdgperformancesettings.ui:49 libs/ui/KoDocumentInfoDlg.cpp:91
 #: libs/ui/KoDocumentInfoDlg.cpp:92
@@ -26544,7 +26533,7 @@ msgstr "Dokument"
 #: plugins/python/documenttools/tools/scaletool/scaletool.py:44
 #: plugins/tools/karbonplugins/tools/CalligraphyTool/KarbonCalligraphyOptionWidget.cpp:80
 #: plugins/tools/tool_crop/wdg_tool_crop.ui:329
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:960
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:909
 #, kde-format
 msgid "Width:"
 msgstr "Širina:"
@@ -26582,7 +26571,7 @@ msgstr "Širina:"
 #: plugins/python/documenttools/tools/canvassizetool/canvassizetool.py:39
 #: plugins/python/documenttools/tools/scaletool/scaletool.py:45
 #: plugins/tools/tool_crop/wdg_tool_crop.ui:231
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1020
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:969
 #, kde-format
 msgid "Height:"
 msgstr "Višina:"
@@ -27292,13 +27281,13 @@ msgstr "Lastnosti plasti"
 #: libs/ui/dialogs/kis_dlg_layer_style.cpp:1487
 #: libs/ui/dialogs/kis_dlg_layer_style.cpp:1490
 #: libs/ui/dialogs/kis_dlg_layer_style.cpp:1493
-#: libs/ui/dialogs/kis_dlg_preferences.cc:349
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1958
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1962
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1966
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2051
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2520
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2578 libs/ui/kis_paintop_box.cc:280
+#: libs/ui/dialogs/kis_dlg_preferences.cc:355
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1989
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1993
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1997
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2082
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2551
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2609 libs/ui/kis_paintop_box.cc:280
 #: libs/ui/kis_paintop_box.cc:281
 #: libs/ui/widgets/kis_custom_image_widget.cc:105
 #: libs/ui/widgets/KisAutoLevelsWidget.cpp:19
@@ -27453,77 +27442,77 @@ msgctxt "@title:window"
 msgid "Multiple Paste Sources Detected"
 msgstr "Zaznanih več virov lepljenja"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:257
+#: libs/ui/dialogs/kis_dlg_preferences.cc:263
 #, kde-format
 msgid "No Cursor"
 msgstr "Brez kazalca"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:258
+#: libs/ui/dialogs/kis_dlg_preferences.cc:264
 #, kde-format
 msgid "Tool Icon"
 msgstr "Ikona orodja"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:259
+#: libs/ui/dialogs/kis_dlg_preferences.cc:265
 #, kde-format
 msgid "Arrow"
 msgstr "Puščica"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:260
+#: libs/ui/dialogs/kis_dlg_preferences.cc:266
 #, kde-format
 msgid "Small Circle"
 msgstr "Majhen krog"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cmbDecor)
-#: libs/ui/dialogs/kis_dlg_preferences.cc:261
+#: libs/ui/dialogs/kis_dlg_preferences.cc:267
 #: plugins/tools/tool_crop/wdg_tool_crop.ui:467
 #, kde-format
 msgid "Crosshair"
 msgstr "Križec"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:262
+#: libs/ui/dialogs/kis_dlg_preferences.cc:268
 #, kde-format
 msgid "Triangle Righthanded"
 msgstr "Desnoroki trikotnik"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:263
+#: libs/ui/dialogs/kis_dlg_preferences.cc:269
 #, kde-format
 msgid "Triangle Lefthanded"
 msgstr "Levoroki trikotnik"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:264
+#: libs/ui/dialogs/kis_dlg_preferences.cc:270
 #, kde-format
 msgid "Black Pixel"
 msgstr "Črna slikovna točka"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:265
+#: libs/ui/dialogs/kis_dlg_preferences.cc:271
 #, kde-format
 msgid "White Pixel"
 msgstr "Bela slikovna točka"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:268
+#: libs/ui/dialogs/kis_dlg_preferences.cc:274
 #, kde-format
 msgctxt "Display options label to not DISPLAY brush outline"
 msgid "No Outline"
 msgstr "Brez orisa"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:269
+#: libs/ui/dialogs/kis_dlg_preferences.cc:275
 #, kde-format
 msgid "Circle Outline"
 msgstr "Krožni oris"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:270
+#: libs/ui/dialogs/kis_dlg_preferences.cc:276
 #, kde-format
 msgid "Preview Outline"
 msgstr "Predogled orisa"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:271
+#: libs/ui/dialogs/kis_dlg_preferences.cc:277
 #, kde-format
 msgid "Tilt Outline"
 msgstr "Nagnjen oris"
 
 #. i18n: ectx: property (text), widget (QPushButton, bnEraser)
 #. i18n: ectx: property (text), widget (QCheckBox, eraserBox)
-#: libs/ui/dialogs/kis_dlg_preferences.cc:295
+#: libs/ui/dialogs/kis_dlg_preferences.cc:301
 #: plugins/paintops/libpaintop/forms/wdgCompositeOpOption.ui:88
 #: plugins/paintops/mypaint/wdgmypaintoptions.ui:41
 #, kde-format
@@ -27531,105 +27520,105 @@ msgid "Eraser"
 msgstr "Radirka"
 
 #. i18n: ectx: property (text), widget (QCheckBox, boolCenter)
-#: libs/ui/dialogs/kis_dlg_preferences.cc:342
+#: libs/ui/dialogs/kis_dlg_preferences.cc:348
 #: plugins/tools/tool_crop/kis_tool_crop.cc:114
 #: plugins/tools/tool_crop/wdg_tool_crop.ui:69
 #, kde-format
 msgid "Center"
 msgstr "Sredinsko"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:343
+#: libs/ui/dialogs/kis_dlg_preferences.cc:349
 #, kde-format
 msgid "Top"
 msgstr "Zgoraj"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:344
+#: libs/ui/dialogs/kis_dlg_preferences.cc:350
 #, kde-format
 msgid "Top Left"
 msgstr "Levo zgoraj"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:345
+#: libs/ui/dialogs/kis_dlg_preferences.cc:351
 #, kde-format
 msgid "Top Right"
 msgstr "Desno zgoraj"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:416
+#: libs/ui/dialogs/kis_dlg_preferences.cc:422
 #, kde-format
 msgctxt "touch painting"
 msgid "Auto (Disabled)"
 msgstr "Samodejno (onemogočeno)"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:417
+#: libs/ui/dialogs/kis_dlg_preferences.cc:423
 #, kde-format
 msgctxt "touch painting"
 msgid "Auto (Enabled)"
 msgstr "Samodejno (omogočeno)"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:418
+#: libs/ui/dialogs/kis_dlg_preferences.cc:424
 #, kde-format
 msgctxt "touch painting"
 msgid "Enabled"
 msgstr "Omogočeno"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:419
+#: libs/ui/dialogs/kis_dlg_preferences.cc:425
 #, kde-format
 msgctxt "touch painting"
 msgid "Disabled"
 msgstr "Onemogočeno"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:433
+#: libs/ui/dialogs/kis_dlg_preferences.cc:439
 #, kde-format
 msgid "On Touch Drag"
 msgstr "ob dotiku povleci"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:434
+#: libs/ui/dialogs/kis_dlg_preferences.cc:440
 #, kde-format
 msgid "On Click Drag"
 msgstr "ob kliku povleci"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:435
+#: libs/ui/dialogs/kis_dlg_preferences.cc:441
 #, kde-format
 msgid "On Middle-Click Drag"
 msgstr "ob srednjem kliku povleci"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:487
+#: libs/ui/dialogs/kis_dlg_preferences.cc:493
 #, kde-format
 msgid "All Supported Files"
 msgstr "Vse podprte vrste datotek"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:522
+#: libs/ui/dialogs/kis_dlg_preferences.cc:528
 #, kde-format
 msgid "Open default window"
 msgstr "Odpri privzeto okno"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:523
+#: libs/ui/dialogs/kis_dlg_preferences.cc:529
 #, kde-format
 msgid "Load previous session"
 msgstr "Naloži prejšnjo sejo"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:524
+#: libs/ui/dialogs/kis_dlg_preferences.cc:530
 #, kde-format
 msgid "Show session manager"
 msgstr "Pokaži upravitelja sej"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:582
+#: libs/ui/dialogs/kis_dlg_preferences.cc:588
 #: plugins/dockers/layerdocker/NodeToolTip.cpp:48
 #, kde-format
 msgid "Yes"
 msgstr "Da"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:583
+#: libs/ui/dialogs/kis_dlg_preferences.cc:589
 #: plugins/dockers/layerdocker/NodeToolTip.cpp:48
 #, kde-format
 msgid "No"
 msgstr "Ne"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:605
+#: libs/ui/dialogs/kis_dlg_preferences.cc:611
 #, kde-format
 msgid "You will need to Restart Krita for the changes to take an effect."
 msgstr "Za učinkovanje sprememb je Krito potrebno ponovno zagnati."
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:611
+#: libs/ui/dialogs/kis_dlg_preferences.cc:617
 #, kde-format
 msgid ""
 "Saving at a Location picked from the File Picker may slow down the startup!"
@@ -27637,22 +27626,22 @@ msgstr ""
 "Shranjevanje na mestu, ki ste ga izbrali prek izbirnika datotek, lahko "
 "upočasni zagon!"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:643
+#: libs/ui/dialogs/kis_dlg_preferences.cc:649
 #, kde-format
 msgid "Internal Storage"
 msgstr "Notranja shramba"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:645
+#: libs/ui/dialogs/kis_dlg_preferences.cc:651
 #, kde-format
 msgid "SD-Card"
 msgstr "Kartica SD"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:683
+#: libs/ui/dialogs/kis_dlg_preferences.cc:689
 #, kde-format
 msgid "Choose Manually"
 msgstr "Izberite ročno"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:748
+#: libs/ui/dialogs/kis_dlg_preferences.cc:754
 #, kde-format
 msgctxt "@info resource folder"
 msgid ""
@@ -27677,55 +27666,55 @@ msgstr ""
 ">\n"
 "%2</p>"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1186
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1192
 #, kde-format
 msgctxt "Preview option for no color sampler"
 msgid "None"
 msgstr "Brez"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1187
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1193
 #, kde-format
 msgctxt "Preview option for a circular/ring-shaped color sampler"
 msgid "Circle"
 msgstr "Krog"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1188
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1194
 #, kde-format
 msgctxt "Preview option for a rectangular color sampler left of the cursor"
 msgid "Rectangle Left"
 msgstr "Pravokotnik levo"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1189
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1195
 #, kde-format
 msgctxt "Preview option for a rectangular color sampler right of the cursor"
 msgid "Rectangle Right"
 msgstr "Pravokotnik desno"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1190
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1196
 #, kde-format
 msgctxt "Preview option for a rectangular color sampler above the cursor"
 msgid "Rectangle Above"
 msgstr "Pravokotnik zgoraj"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1222
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1228
 #, kde-format
 msgid "Select a Background Image"
 msgstr "Izberi sliko za ozadje"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1234
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1240
 #: libs/ui/KisTemplateCreateDia.cpp:390
 #, kde-format
 msgid "%1 is not a valid image file!"
 msgstr "%1 ni veljavna slikovna datoteka!"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1254
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1260
 #, kde-format
 msgctxt "@info resource folder"
 msgid "<b>Warning:</b> this location is not writable."
 msgstr "<b>Opozorilo:</b> na to mesto ni možno pisati."
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1386
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1696
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1417
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1727
 #, kde-format
 msgctxt ""
 "The number of the screen (ordinal) and shortened 'name' of the screen (model "
@@ -27733,17 +27722,17 @@ msgctxt ""
 msgid "Screen %1 (%2):"
 msgstr "Zaslon %1 (%2):"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1407
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1438
 #, kde-format
 msgid "Display's color space is managed by the operating system"
 msgstr "Barvni prostor zaslona upravlja operacijski sistem"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1414
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1445
 #, kde-format
 msgid "Enable canvas color management"
 msgstr "Omogoči upravljanje barv platna"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1417
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1448
 #, kde-format
 msgid ""
 "<p>Enabling canvas color management automatically creates a separate native "
@@ -27763,37 +27752,37 @@ msgstr ""
 "zaslona«, kar npr. pomeni, da bo beli preskus papirja postal nemogoč.</li></"
 "ol></p>"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1437
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1468
 #, kde-format
 msgid "Canvas surface color space:"
 msgstr "Barvni prostor površine platna:"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1440
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1471
 #, kde-format
 msgid "Preferred by operating system"
 msgstr "Prednostni glede na operacijski sistem"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1441
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1472
 #, kde-format
 msgid "Rec 709 Gamma 2.2"
 msgstr "Rec 709 gama 2,2"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1442
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1473
 #, kde-format
 msgid "Rec 709 Linear"
 msgstr "Rec 709 linearno"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1443
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1474
 #, kde-format
 msgid "Rec 2020 PQ"
 msgstr "Rec 2020 PQ"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1444
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1475
 #, kde-format
 msgid "Unmanaged (testing only)"
 msgstr "Neupravljano (samo za preskušanje)"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1447
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1478
 #, kde-format
 msgid ""
 "<p>Color space of the pixels that are transferred to the window compositor. "
@@ -27802,7 +27791,7 @@ msgstr ""
 "<p>Barvni prostor slikovnih točk, ki se prenesejo v sestavljalnik oken. "
 "Uporabite »prednostni« prostor, razen če veste, kaj počnete</p>"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1454
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1485
 #, kde-format
 msgid "Canvas surface bit depth (needs restart):"
 msgstr "Bitna globina površine platna (zahteva ponoven zagon):"
@@ -27810,7 +27799,7 @@ msgstr "Bitna globina površine platna (zahteva ponoven zagon):"
 #. i18n: ectx: property (text), item, widget (QComboBox, patternValueModeComboBox)
 #. i18n: ectx: property (text), widget (QCheckBox, autoPrecisionCheckBox)
 #. i18n: ectx: property (text), widget (QCheckBox, chkAutoMidPoint)
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1457
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1488
 #: libs/ui/widgets/KisDitherWidget.ui:119
 #: plugins/paintops/libpaintop/forms/wdgbrushchooser.ui:72
 #: plugins/paintops/libpaintop/forms/wdgpredefinedbrushchooser.ui:244
@@ -27818,19 +27807,19 @@ msgstr "Bitna globina površine platna (zahteva ponoven zagon):"
 msgid "Auto"
 msgstr "Samodejno"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1458
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1466
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1489
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1497
 #, kde-format
 msgid "8-bit"
 msgstr "8-bitna"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1459
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1466
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1490
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1497
 #, kde-format
 msgid "10-bit"
 msgstr "10-bitna"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1462
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1493
 #, kde-format
 msgid ""
 "<p>The bit depth of the color that is passed to the window compositor. You "
@@ -27840,12 +27829,12 @@ msgstr ""
 "<p>Bitna globina barve, ki se posreduje sestavljalniku oken. Če želite "
 "uporabljati zmogljivosti zaslona HDR, preklopite v 10-bitni način</p>"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1467
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1498
 #, kde-format
 msgid "Current canvas surface bit depth:"
 msgstr "Trenutna bitna globina površine platna:"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1475
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1506
 #, kde-format
 msgid ""
 "Color space preferred by the operating system:\n"
@@ -27854,48 +27843,48 @@ msgstr ""
 "Barvni prostor, ki ga prednostno uporablja operacijski sistem:\n"
 "%1"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1481
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1512
 #, kde-format
 msgid "Diagram:"
 msgstr "Diagram:"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1484
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1515
 #, kde-format
 msgctxt "@info:radiobutton"
 msgid "Preferred Space"
 msgstr "Prednostna površina"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1486
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1517
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "This is the space preferred by the operating system."
 msgstr "To je površina, ki jo prednostno uporablja operacijski sistem."
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1489
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1520
 #, kde-format
 msgctxt "@info:radiobutton"
 msgid "Current Display"
 msgstr "Trenutni zaslon"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1492
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1523
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "This is the space representing the currently active display."
 msgstr "To je površina, ki prikazuje trenutno aktivni zaslon."
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1589
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1620
 #: libs/ui/widgets/kis_advanced_color_space_selector.cc:799
 #: libs/ui/widgets/kis_color_space_selector.cc:197
 #, kde-format
 msgid "Install Color Profiles"
 msgstr "Namesti barvne profile"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1842
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1873
 #, kde-format
 msgid "Tablet Input API (currently active API: \"%1\")"
 msgstr "API za vnos tabličnega računalnika (trenutno aktivni API: »%1«)"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1856
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1887
 #, kde-format
 msgid ""
 "Use tablet driver timestamps for brush speed (may cause severe artifacts "
@@ -27904,7 +27893,7 @@ msgstr ""
 "Uporabi časovne žige gonilnika tablice za hitrost čopiča (lahko povzroči "
 "opazne artefakte pri uporabi API-ja za tablice WinTab)"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1858
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1889
 #, kde-format
 msgid "Use tablet driver timestamps for brush speed"
 msgstr "Uporabi časovne žige gonilnika tablice za hitrost čopiča"
@@ -27912,7 +27901,7 @@ msgstr "Uporabi časovne žige gonilnika tablice za hitrost čopiča"
 #. i18n: This is meant to be used in a spinbox so keep the {n} in the text
 #. and it will be substituted by the number. The text before will be
 #. used as the prefix and the text after as the suffix
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1898
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1929
 #, kde-format
 msgid "Maximum brush speed: {n} px/ms"
 msgid_plural "Maximum brush speed: {n} px/ms"
@@ -27924,7 +27913,7 @@ msgstr[3] "Največja velikost čopiča: {n} sl.t./ms"
 #. i18n: This is meant to be used in a spinbox so keep the {n} in the text
 #. and it will be substituted by the number. The text before will be
 #. used as the prefix and the text after as the suffix
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1907
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1938
 #, kde-format
 msgid "Brush speed smoothing: {n} sample"
 msgid_plural "Brush speed smoothing: {n} samples"
@@ -27933,19 +27922,19 @@ msgstr[1] "Hitrost glajenja čopiča: {n} vzorec"
 msgstr[2] "Hitrost glajenja čopiča: {n} vzorca"
 msgstr[3] "Hitrost glajenja čopiča: {n} vzorci"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1914
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1945
 #, kde-format
 msgid "Pen tilt direction offset: "
 msgstr "Odmik smeri nagiba peresa: "
 
 #. i18n: ectx: property (suffix), widget (KisIntParseSpinBox, intSwapSize)
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2012
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2043
 #: libs/ui/forms/wdgperformancesettings.ui:214
 #, kde-format
 msgid " GiB"
 msgstr " GiB"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2033
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2064
 #: libs/ui/dialogs/KisDlgConfigureCumulativeUndo.cpp:59
 #: libs/ui/dialogs/KisDlgConfigureCumulativeUndo.cpp:81
 #: libs/ui/dialogs/KisDlgConfigureCumulativeUndo.cpp:93
@@ -27954,78 +27943,78 @@ msgctxt "suffix for \"seconds\""
 msgid " sec"
 msgstr " s"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2036
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2067
 #, kde-format
 msgid " fps"
 msgstr " sl/s"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2275
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2306
 #, kde-format
 msgctxt "canvas renderer"
 msgid "OpenGL"
 msgstr "OpenGL"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2276
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2307
 #, kde-format
 msgctxt "canvas renderer"
 msgid "Software Renderer (very slow)"
 msgstr "Programski izrisovalnik/upodabljalnik (zelo počasi)"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2280
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2311
 #, kde-format
 msgctxt "canvas renderer"
 msgid "Direct3D 11 via ANGLE"
 msgstr "Direct3D 11 prek ANGLE"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2281
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2312
 #, kde-format
 msgctxt "canvas renderer"
 msgid "OpenGL via ANGLE"
 msgstr "OpenGL prek ANGLE"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2283
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2314
 #, kde-format
 msgctxt "canvas renderer"
 msgid "OpenGL ES"
 msgstr "OpenGL ES"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2290
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2321
 #, kde-format
 msgctxt "canvas renderer"
 msgid "Unknown"
 msgstr "Neznano"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2310
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2341
 #, kde-format
 msgctxt "canvas renderer"
 msgid "Auto (%1)"
 msgstr "Samodejno (%1)"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2369
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2400
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "GLX (current)"
 msgstr "GLX (trenutno)"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2370
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2401
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "GLX"
 msgstr "GLX"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2371
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2402
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "EGL (current)"
 msgstr "EGL (trenutno)"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2372
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2403
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "EGL"
 msgstr "EGL"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2378
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2409
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -28035,78 +28024,78 @@ msgstr ""
 "<p>Če uporabljate Krito na X11 ali XWaylandu in opažate upočasnjeno "
 "delovanje, poskusite preklopiti med EGL in GLX</p>"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2418
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2449
 #, kde-format
 msgid "Display Id: %1"
 msgstr "ID zaslona: %1"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2419
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2450
 #, kde-format
 msgid "Display Name: %1 %2"
 msgstr "Ime zaslona: %1 %2"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2420
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2451
 #, kde-format
 msgid "Min Luminance: %1"
 msgstr "Najm. svetilnost: %1"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2421
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2452
 #, kde-format
 msgid "Max Luminance: %1"
 msgstr "Najv. svetilnost: %1"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2422
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2453
 #, kde-format
 msgid "Max Full Frame Luminance: %1"
 msgstr "Največja svetilnost sličice polnega formata: %1"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2423
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2454
 #, kde-format
 msgid "Red Primary: %1, %2"
 msgstr "Primarna rdeča: %1, %2"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2424
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2455
 #, kde-format
 msgid "Green Primary: %1, %2"
 msgstr "Primarna zelena: %1, %2"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2425
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2456
 #, kde-format
 msgid "Blue Primary: %1, %2"
 msgstr "Primarna modra: %1, %2"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2426
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2457
 #, kde-format
 msgid "White Point: %1, %2"
 msgstr "Bela točka: %1, %2"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2607
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2638
 #, kde-format
 msgid "<b>Warning:</b> current display doesn't support HDR rendering"
 msgstr "<b>Opozorilo:</b> trenutni zaslon ne podpira upodabljanja HDR"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2730
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2761
 #, kde-format
 msgid "Configure Krita"
 msgstr "Prilagodi Krito"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2747
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2778
 #, kde-format
 msgid "Keyboard Shortcuts"
 msgstr "Tipke za bližnjice"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2749
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2780
 #: libs/widgetutils/xmlgui/KisShortcutsEditor_p.cpp:282
 #, kde-format
 msgid "Shortcuts"
 msgstr "Tipke za bližnjice"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2759
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2790
 #, kde-format
 msgid "Canvas Input Settings"
 msgstr "Nastavitve vnosa na platno"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2760
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2791
 #, kde-format
 msgid "Canvas Input"
 msgstr "Vnos na platno"
@@ -28114,8 +28103,8 @@ msgstr "Vnos na platno"
 #. i18n: ectx: attribute (title), widget (QWidget, Display)
 #. i18n: ectx: property (windowTitle), widget (QWidget, WdgDisplaySettings)
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_6)
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2767
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2769
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2798
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2800
 #: libs/ui/forms/wdgcolorsettings.ui:172 libs/ui/forms/wdgdisplaysettings.ui:24
 #: plugins/dockers/advancedcolorselector/wdg_color_selector_settings.ui:444
 #: plugins/dockers/svgcollectiondocker/SvgSymbolCollectionDocker.cpp:234
@@ -28123,65 +28112,65 @@ msgstr "Vnos na platno"
 msgid "Display"
 msgstr "Zaslon"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2777
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2808
 #: plugins/dockers/logdocker/LogDockerDock.cpp:324
 #, kde-format
 msgid "Color Management"
 msgstr "Upravljanje z barvami"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2779
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2810
 #, kde-format
 msgctxt "Label of color as in Color Management"
 msgid "Color"
 msgstr "Barva"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2787
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2789
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2818
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2820
 #: plugins/dockers/logdocker/LogDockerDock.cpp:320
 #, kde-format
 msgid "Performance"
 msgstr "Hitrost delovanja"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2797
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2828
 #, kde-format
 msgid "Tablet settings"
 msgstr "Nastavitve tablice"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2799
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2830
 #, kde-format
 msgid "Tablet"
 msgstr "Tablica"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2807
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2838
 #, kde-format
 msgid "Canvas-only settings"
 msgstr "Nastavitve samo za platno"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2809
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2840
 #, kde-format
 msgid "Canvas-only"
 msgstr "Samo za platno"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2817
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2819
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2848
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2850
 #, kde-format
 msgid "Pop-up Palette"
 msgstr "Pojavna paleta"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2827
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2858
 #, kde-format
 msgctxt "@title:tab Author page"
 msgid "Author"
 msgstr "Avtor"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2829
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2860
 #: libs/ui/KoDocumentInfoDlg.cpp:114
 #: plugins/python/comics_project_management_tools/exporters/CPMT_EPUB_exporter.py:234
 #, kde-format
 msgid "Author"
 msgstr "Avtor"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2836
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2867
 #, kde-format
 msgctxt "@action:button"
 msgid "Restore Defaults"
@@ -28744,9 +28733,8 @@ msgstr "Podpri Krito"
 
 #: libs/ui/dialogs/KisSplashSourceDialog.cpp:24
 #, fuzzy, kde-format
-#| msgid "Do not show the splash screen"
 msgid "Become a supporter to change the splash screen."
-msgstr "Ne pokaži zagonskega okna"
+msgstr "Podprite nas in spremenite pojavni zaslon."
 
 #: libs/ui/dialogs/KisSplashSourceDialog.cpp:34
 #, kde-format
@@ -28754,46 +28742,48 @@ msgid ""
 "Changing the splash screen is only available for supporters through the Play "
 "Store."
 msgstr ""
+"Spreminjanje uvodnega zaslona je na voljo le podpornikom prek trgovine Play "
+"Store."
 
 #: libs/ui/dialogs/KisSplashSourceDialog.cpp:37
 #, kde-format
 msgid ""
 "Purchase Krita to change the splash screen and receive automatic updates."
 msgstr ""
+"Kupite program Krita, da boste lahko spremenili uvodni zaslon in prejemali "
+"samodejne posodobitve."
 
 #: libs/ui/dialogs/KisSplashSourceDialog.cpp:40
-#, kde-format
+#, fuzzy, kde-format
 msgid "Get Krita on Steam"
-msgstr ""
+msgstr "Pridobi Krito iz trgovine Steam"
 
 #: libs/ui/dialogs/KisSplashSourceDialog.cpp:42
-#, kde-format
+#, fuzzy, kde-format
 msgid "Get Krita on the Epic Games Store"
-msgstr ""
+msgstr "Pridobi Krito iz trgovine Epic Games Store"
 
 #: libs/ui/dialogs/KisSplashSourceDialog.cpp:43
-#, kde-format
+#, fuzzy, kde-format
 msgid "Get Krita on the Microsoft Store"
-msgstr ""
+msgstr "Pridobi Krito iz trgovine Microsoft Store"
 
 #: libs/ui/dialogs/KisSplashSourceDialog.cpp:46
-#, kde-format
+#, fuzzy, kde-format
 msgid "Get Krita on the App Store"
-msgstr ""
+msgstr "Pridobi Krito iz trgovine App Store"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KisSplashSourceDialog)
 #: libs/ui/dialogs/KisSplashSourceDialog.ui:14
 #, fuzzy, kde-format
-#| msgctxt "(qtundo-format)"
-#| msgid "Change parameter"
 msgid "Change Splash Screen"
-msgstr "Spremeni parameter"
+msgstr "Spremeni pojavni zaslon"
 
 #. i18n: ectx: property (text), widget (QLabel, m_explanationLabel)
 #: libs/ui/dialogs/KisSplashSourceDialog.ui:23
 #, kde-format
 msgid "Explanation goes here."
-msgstr ""
+msgstr "Sem sodi razlaga."
 
 #: libs/ui/flake/kis_shape_controller.cpp:237
 #, kde-format
@@ -29027,19 +29017,19 @@ msgstr ""
 #: libs/ui/forms/KisWelcomePage.ui:1611 libs/ui/KisWelcomePageWidget.cpp:151
 #, kde-format
 msgid "Automatically check for updates"
-msgstr ""
+msgstr "Samodejno preveri obstoj posodobitev"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, checkNowButton)
 #: libs/ui/forms/KisWelcomePage.ui:1631
 #, kde-format
 msgid "Retrieve news and updates from krita.org now."
-msgstr ""
+msgstr "Pridobite novice in posodobitve s krita.org zdaj."
 
 #. i18n: ectx: property (text), widget (QPushButton, checkNowButton)
 #: libs/ui/forms/KisWelcomePage.ui:1634
 #, kde-format
 msgid "Check Now"
-msgstr ""
+msgstr "Preveri zdaj"
 
 #. i18n: ectx: property (text), widget (QLabel, labelSupportText)
 #: libs/ui/forms/KisWelcomePage.ui:1756
@@ -30052,7 +30042,7 @@ msgstr "Barva 2:"
 #: plugins/generators/pattern/wdgpatternoptions.ui:248
 #: plugins/generators/screentone/KisScreentoneConfigWidget.ui:414
 #: plugins/paintops/libpaintop/forms/wdgpredefinedbrushchooser.ui:172
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2010
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1969
 #, kde-format
 msgid "Size:"
 msgstr "Velikost:"
@@ -31369,16 +31359,15 @@ msgstr "Skrij drsnike zloženih oken, če je omogočeno kinetično drsenje"
 
 #. i18n: ectx: property (text), widget (QPushButton, m_btnChangeSplash)
 #: libs/ui/forms/wdggeneralsettings.ui:1856
-#, fuzzy, kde-format
-#| msgid "Channel"
+#, kde-format
 msgid "Change…"
-msgstr "Kanal"
+msgstr "Spremeni …"
 
 #. i18n: ectx: property (text), widget (QLabel, m_lblSplashTitle)
 #: libs/ui/forms/wdggeneralsettings.ui:1878
-#, kde-format
+#, fuzzy, kde-format
 msgid "Splash screen:"
-msgstr ""
+msgstr "Začetni/Pojavni zaslon:"
 
 #. i18n: ectx: property (windowTitle), widget (QWidget, WdgGeometryOptions)
 #: libs/ui/forms/wdggeometryoptions.ui:18
@@ -31480,7 +31469,7 @@ msgstr "Zavrti:"
 #: plugins/paintops/gridbrush/wdggridoptions.ui:75
 #: plugins/paintops/hairy/wdgbristleoptions.ui:134
 #: plugins/paintops/libpaintop/forms/wdgBrushSizeOptions.ui:121
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2164
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2123
 #, kde-format
 msgid "Scale:"
 msgstr "Merilo:"
@@ -31630,8 +31619,8 @@ msgstr "Modra:"
 #. i18n: ectx: property (text), widget (QLabel, label_offsetX)
 #. i18n: ectx: property (text), widget (QLabel, label_shearX)
 #: libs/ui/forms/wdgimageproperties.ui:510
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1088
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1186
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1047
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1145
 #, kde-format
 msgid "x:"
 msgstr "x:"
@@ -31649,8 +31638,8 @@ msgstr "Rdeča:"
 #. i18n: ectx: property (text), widget (QLabel, label_offsetY)
 #. i18n: ectx: property (text), widget (QLabel, label_shearY)
 #: libs/ui/forms/wdgimageproperties.ui:524
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1136
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1227
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1095
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1186
 #, kde-format
 msgid "y:"
 msgstr "y:"
@@ -33551,9 +33540,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkHideTouchAndStylusCursorsWorkaround)
 #: libs/ui/forms/wdgtabletsettings.ui:215
-#, kde-format
+#, fuzzy, kde-format
 msgid "Hide stylus cursor (workaround for Wacom and XP-PEN devices)"
-msgstr ""
+msgstr "Skrij kazalec peresa (rešitev težav na napravah Wacom in XP-PEN)"
 
 #. i18n: ectx: property (toolTip), widget (KisSliderSpinBox, intMaxAllowedBrushSpeed)
 #: libs/ui/forms/wdgtabletsettings.ui:228
@@ -33655,7 +33644,7 @@ msgstr "Orani razmerja"
 #. i18n: ectx: property (title), widget (QGroupBox, grpAngle)
 #: libs/ui/imagesize/wdg_canvassize.ui:148
 #: plugins/extensions/offsetimage/wdg_offsetimage.ui:24
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1908
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1867
 #, kde-format
 msgid "Offset"
 msgstr "Odmik"
@@ -34027,7 +34016,7 @@ msgstr ""
 "orodja, npr. velikost čopiča za orodje čopiča."
 
 #: libs/ui/input/kis_change_primary_setting_action.cpp:28
-#: libs/ui/input/kis_temporary_straight_ruler_action.cpp:62
+#: libs/ui/input/kis_temporary_straight_ruler_action.cpp:65
 #, kde-format
 msgid "Normal"
 msgstr "Navadno"
@@ -34480,12 +34469,12 @@ msgstr "Beleženje dogodkov tablice je omogočeno"
 msgid "Tablet Event Logging Disabled"
 msgstr "Beleženje dogodkov tablice je onemogočeno"
 
-#: libs/ui/input/kis_temporary_straight_ruler_action.cpp:58
+#: libs/ui/input/kis_temporary_straight_ruler_action.cpp:61
 #, kde-format
 msgid "Temporary Straight Ruler"
 msgstr "Začasno ravnilo"
 
-#: libs/ui/input/kis_temporary_straight_ruler_action.cpp:59
+#: libs/ui/input/kis_temporary_straight_ruler_action.cpp:62
 #, kde-format
 msgid ""
 "The <i>Temporary Straight Ruler</i> action creates a transient ruler for "
@@ -34493,7 +34482,7 @@ msgid ""
 msgstr ""
 "Dejanje <i>začasno ravnilo</i> ustvari prehodno ravnilo za omejeno slikanje."
 
-#: libs/ui/input/kis_temporary_straight_ruler_action.cpp:63
+#: libs/ui/input/kis_temporary_straight_ruler_action.cpp:66
 #, kde-format
 msgid "Snapped Angle"
 msgstr "Pripeti kot"
@@ -35476,7 +35465,7 @@ msgstr "Tok: {n} %"
 #: plugins/generators/screentone/KisScreentoneConfigWidget.ui:529
 #: plugins/paintops/libpaintop/forms/wdgpredefinedbrushchooser.ui:165
 #: plugins/tools/basictools/wdgmultihandtool.ui:129
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2099
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2058
 #, kde-format
 msgid "Rotation:"
 msgstr "Sukanje:"
@@ -35502,7 +35491,7 @@ msgstr "Prekrivnost:"
 
 #. i18n: ectx: property (text), widget (QLabel, lblFlow)
 #: libs/ui/kis_paintop_box.cc:275
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2057
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2016
 #, kde-format
 msgid "Flow:"
 msgstr "Tok:"
@@ -35690,22 +35679,16 @@ msgid "Select Opaque"
 msgstr "Izberi prekrivno"
 
 #: libs/ui/kis_splash_screen.cpp:48
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "This is appended to the color profile which is the default for the given "
-#| "colorspace and bit-depth"
-#| msgid "(Default)"
+#, kde-format
 msgctxt "Splash image default"
 msgid "%1 (default)"
-msgstr "(privzeto)"
+msgstr "%1 (privzeto)"
 
 #: libs/ui/kis_splash_screen.cpp:53
-#, fuzzy, kde-format
-#| msgctxt "in-app purchases, a bundle that the user can't acquire"
-#| msgid "Not available."
+#, kde-format
 msgctxt "Splash image unavailable"
 msgid "%1 (not available)"
-msgstr "Ni na voljo."
+msgstr "%1 (ni na voljo)"
 
 #: libs/ui/kis_splash_screen.cpp:62
 #, kde-format
@@ -35717,23 +35700,19 @@ msgstr "Avtor slike: %1"
 #, kde-format
 msgctxt "Splash screen option showing Kiki"
 msgid "Mascot"
-msgstr ""
+msgstr "Maskota"
 
 #: libs/ui/kis_splash_screen.cpp:197
-#, fuzzy, kde-format
-#| msgctxt "Normal splash artist name"
-#| msgid "Tyson Tan"
+#, kde-format
 msgctxt "Splash artist name"
 msgid "Tyson Tan"
 msgstr "Tyson Tan"
 
 #: libs/ui/kis_splash_screen.cpp:203
 #, fuzzy, kde-format
-#| msgctxt "@label:inlistbox"
-#| msgid "Plain Text"
 msgctxt "Splash screen option without Kiki"
 msgid "Plain"
-msgstr "Navadno besedilo"
+msgstr "Navadno/Običajno/Pusto"
 
 #: libs/ui/kis_statusbar.cc:231
 #, kde-format
@@ -37134,12 +37113,12 @@ msgstr ""
 "%1\n"
 "Razlog: %2"
 
-#: libs/ui/KisReferenceImage.cpp:135
+#: libs/ui/KisReferenceImage.cpp:136
 msgctxt "(qtundo-format)"
 msgid "Set saturation"
 msgstr "Določite nasičenost"
 
-#: libs/ui/KisReferenceImage.cpp:197
+#: libs/ui/KisReferenceImage.cpp:198
 #, kde-format
 msgid "Could not load %1."
 msgstr "Ni bilo mogoče naložiti %1."
@@ -38553,8 +38532,8 @@ msgstr "Dejanja izbora"
 #. i18n: ectx: attribute (title), widget (QWidget, tabTransform)
 #: libs/ui/tool/kis_selection_tool_helper.cpp:386
 #: plugins/generators/pattern/wdgpatternoptions.ui:51
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:2271
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:338
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:2252
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:339
 #, kde-format
 msgid "Transform"
 msgstr "Preoblikuj"
@@ -38569,7 +38548,7 @@ msgstr "Ni možnosti"
 msgid "Local selection is locked."
 msgstr "Krajevni izbor je zaklenjen."
 
-#: libs/ui/tool/kis_tool_freehand.cc:335
+#: libs/ui/tool/kis_tool_freehand.cc:327
 #, kde-format
 msgid ""
 "The brush tool cannot paint on this layer.  Please select a paint layer or "
@@ -38578,7 +38557,7 @@ msgstr ""
 "Orodje za čopič ne more slikati po tej plasti. Izberite plast slikanja ali "
 "masko."
 
-#: libs/ui/tool/kis_tool_freehand.cc:340
+#: libs/ui/tool/kis_tool_freehand.cc:332
 #: libs/ui/tool/kis_tool_polyline_base.cpp:122
 #: libs/ui/tool/kis_tool_rectangle_base.cpp:164
 #: libs/ui/tool/KisToolOutlineBase.cpp:169
@@ -38710,11 +38689,9 @@ msgid "Toolbox"
 msgstr "Orodjarna"
 
 #: libs/ui/toolbox/KoToolBoxDocker.cpp:190
-#, fuzzy, kde-format
-#| msgctxt "Set the gradient chooser to show custom size items"
-#| msgid "Custom size items"
+#, kde-format
 msgid "Customize Disabled Tools"
-msgstr "Predmeti velikosti po meri"
+msgstr "Prilagodi onemogočena orodja"
 
 #: libs/ui/toolbox/KoToolBoxDocker.cpp:194
 #, kde-format
@@ -38779,23 +38756,19 @@ msgid "&Vertical"
 msgstr "&Navpično"
 
 #: libs/ui/toolbox/KoToolBoxDocker.cpp:344
-#, fuzzy, kde-format
-#| msgid "Custom color"
+#, kde-format
 msgid "Customize Toolbox"
-msgstr "Barva po meri"
+msgstr "Prilagodi orodjarno"
 
 #: libs/ui/toolbox/KoToolBoxDocker.cpp:345
-#, fuzzy, kde-format
-#| msgid "Enabled: false"
+#, kde-format
 msgid "Enabled tools"
-msgstr "Omogočeno: false (ni res)"
+msgstr "Omogočena orodja"
 
 #: libs/ui/toolbox/KoToolBoxDocker.cpp:346
-#, fuzzy, kde-format
-#| msgctxt "touch painting"
-#| msgid "Disabled"
+#, kde-format
 msgid "Disabled tools"
-msgstr "Onemogočeno"
+msgstr "Onemogočena orodja"
 
 #: libs/ui/utils/KisAppimageUpdater.cpp:171
 #, kde-format
@@ -40141,17 +40114,14 @@ msgstr "Sličice"
 
 #: libs/ui/widgets/kis_paintop_presets_chooser_popup.cpp:55
 #: libs/ui/widgets/kis_paintop_presets_editor.cpp:165
-#, fuzzy, kde-format
-#| msgctxt "Draws a line around an area"
-#| msgid "Stroke"
+#, kde-format
 msgid "Strokes"
-msgstr "Poteza"
+msgstr "Poteze"
 
 #: libs/ui/widgets/kis_paintop_presets_chooser_popup.cpp:60
-#, fuzzy, kde-format
-#| msgid "Large Thumbnail"
+#, kde-format
 msgid "Strokes and Thumbnails"
-msgstr "Velika ogledna sličica"
+msgstr "Poteze in ogledne sličice"
 
 #: libs/ui/widgets/kis_paintop_presets_editor.cpp:103
 #: plugins/generators/seexpr/kis_wdg_seexpr.cpp:47
@@ -40180,10 +40150,9 @@ msgid "Rename the brush preset"
 msgstr "Preimenuj prednastavitev čopiča"
 
 #: libs/ui/widgets/kis_paintop_presets_editor.cpp:173
-#, fuzzy, kde-format
-#| msgid "Thumbnail Size"
+#, kde-format
 msgid "Thumbnails and Strokes"
-msgstr "Velikost sličice za predogled"
+msgstr "Ogledne sličice in poteze"
 
 #: libs/ui/widgets/kis_paintop_presets_editor.cpp:218
 #, kde-format
@@ -40597,10 +40566,9 @@ msgid "Amount:"
 msgstr "Količina:"
 
 #: libs/ui/widgets/KisBrushStrokePreviewCache.cpp:325
-#, fuzzy, kde-format
-#| msgid "Loading Pages..."
+#, kde-format
 msgid "Loading..."
-msgstr "Nalaganje strani ..."
+msgstr "Nalaganje ..."
 
 #: libs/ui/widgets/KisDitherWidget.cpp:45
 #, kde-format
@@ -40905,7 +40873,7 @@ msgstr "Potisni gumb"
 #: plugins/dockers/widegamutcolorselector/WdgWGSelectorSettings.ui:646
 #: plugins/dockers/widegamutcolorselector/WdgWGSelectorSettings.ui:824
 #: plugins/extensions/clonesarray/wdg_clonesarray.ui:219
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2411
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2370
 #, kde-format
 msgid "Rows:"
 msgstr "Vrstice:"
@@ -40920,7 +40888,7 @@ msgstr "Vrstice:"
 #: plugins/dockers/advancedcolorselector/wdg_color_selector_settings.ui:986
 #: plugins/dockers/storyboarddocker/wdgexportstoryboard.ui:296
 #: plugins/extensions/clonesarray/wdg_clonesarray.ui:122
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2401
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2360
 #, kde-format
 msgid "Columns:"
 msgstr "Stolpci:"
@@ -42779,6 +42747,9 @@ msgid ""
 "follow (eg for the \"Perspective\" brush sensor), this will be used. "
 "Priority is like counting, lower number comes first."
 msgstr ""
+"Ko se čopič nahaja nad pomožnimi elementi perspektive in se mora odločiti, "
+"kateremu naj sledi (npr. za tipalo čopiča »Perspektiva«), se uporabi ta "
+"nastavitev. Prednost deluje kot pri štetju: nižja številka ima prednost."
 
 #: plugins/assistants/Assistants/kis_assistant_tool.cc:1797
 #: plugins/assistants/Assistants/kis_assistant_tool.cc:1803
@@ -43699,7 +43670,6 @@ msgid "Zoom vertically"
 msgstr "Navpična povečava"
 
 #: plugins/dockers/animation/KisAnimCurvesDocker.cpp:171
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:148
 #, kde-format
 msgid "Onion skins menu"
 msgstr "Meni Folije"
@@ -43710,25 +43680,24 @@ msgid "Audio menu"
 msgstr "Zvočni meni"
 
 #: plugins/dockers/animation/KisAnimCurvesDocker.cpp:187
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:201
 #, kde-format
 msgid "Animation settings menu"
 msgstr "Meni nastavitev animacije"
 
 #: plugins/dockers/animation/KisAnimCurvesDocker.cpp:199
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:213
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:259
 #, kde-format
 msgid "Clip Start: "
 msgstr "Začetek posnetka: "
 
 #: plugins/dockers/animation/KisAnimCurvesDocker.cpp:203
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:217
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:263
 #, kde-format
 msgid "Clip End: "
 msgstr "Konec posnetka: "
 
 #: plugins/dockers/animation/KisAnimCurvesDocker.cpp:208
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:222
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:268
 #, kde-format
 msgid "Frame Rate: "
 msgstr "Hitrost v sličicah: "
@@ -43796,67 +43765,87 @@ msgstr[2] "Prilagodi %1 ključni sličici"
 msgstr[3] "Prilagodi %1 ključne sličice"
 
 #: plugins/dockers/animation/KisAnimTimelineDocker.cpp:62
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:315
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:326
 #, kde-format
 msgid "Animation Timeline"
 msgstr "Časovnica animacije"
 
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:156
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:148
+#, fuzzy, kde-format
+msgid "Show Onion skins docker"
+msgstr "Pokaži sidrišče folij"
+
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:154
+#, fuzzy, kde-format
+msgid "AutoKey"
+msgstr "Samodejne ključne sličice"
+
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:157
+#, kde-format
+msgid "AutoKey Blank"
+msgstr "Prazna samodejna ključna sličica"
+
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:159
+#, kde-format
+msgid "AutoKey Duplicate"
+msgstr "Podvoji prazno samodejno ključno sličico"
+
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:189
+#, fuzzy, kde-format
+msgid "auto key menu"
+msgstr "Meni samodejnih ključnih sličic"
+
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:202
 #, kde-format
 msgctxt "@item:inmenu Load audio file into Krita from disk."
 msgid "Import Audio..."
 msgstr "Uvozi zvok ..."
 
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:158
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:204
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Remove audio"
 msgstr "Odstrani zvok"
 
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:160
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:206
 #, kde-format
 msgctxt "@item:inmenu Mute audio playback."
 msgid "Mute"
 msgstr "Nemo"
 
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:167
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:213
 #, kde-format
 msgctxt ""
 "@item:inmenu Volume slider; {n} is the number value, % is the percent sign"
 msgid "Volume: {n}%"
 msgstr "Glasnost: {n} %"
 
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:187
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:233
 #, kde-format
 msgid "Animation audio menu"
 msgstr "Meni zvoka animacije"
 
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:230
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:247
 #, kde-format
-msgid "AutoKey Blank"
-msgstr "Prazna samodejna ključna sličica"
+msgid "duration and timing menu"
+msgstr "Meni trajanja in časovne usklajenosti"
 
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:232
-#, kde-format
-msgid "AutoKey Duplicate"
-msgstr "Podvoji prazno samodejno ključno sličico"
-
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:641
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:652
 #, kde-format
 msgid "Enable to preserve playback timing."
 msgstr "Omogočite, da ohranite isto dolžino predvajanja."
 
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:651
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:662
 #, kde-format
 msgid "Effective FPS:\t%1"
 msgstr "Dejanske sl/s:\t%1"
 
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:652
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:663
 #, kde-format
 msgid "Real FPS:\t%1"
 msgstr "Realne sl/s:\t%1"
 
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:653
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:664
 #, kde-format
 msgid "Frames dropped:\t%1%"
 msgstr "Izpuščene sličice:\t%1%"
@@ -44707,6 +44696,11 @@ msgstr "Preklopi logaritemski histogram."
 msgid "Undo History"
 msgstr "Zgodovina razveljavitev"
 
+#: plugins/dockers/historydocker/KisUndoModel.cpp:57
+#, kde-format
+msgid "<empty>"
+msgstr "<prazno>"
+
 #: plugins/dockers/layerdocker/LayerBox.cpp:161
 #: plugins/python/comics_project_management_tools/comics_export_dialog.py:254
 #, kde-format
@@ -45226,11 +45220,10 @@ msgid "Pin navigation controls"
 msgstr "Pripni kontrolnike za krmarjenje"
 
 #: plugins/dockers/overview/overviewdocker_page.cpp:178
-#, fuzzy, kde-format
-#| msgid "RGB Grayscale levels"
+#, kde-format
 msgctxt "Show the overview docker preview in shades of gray"
 msgid "Grayscale preview"
-msgstr "Sivinske ravni RGB"
+msgstr "Sivinski predogled"
 
 #. i18n: ectx: property (text), widget (QLabel, paletteLabel)
 #: plugins/dockers/palettedocker/palettedocker_dock.cpp:57
@@ -46616,7 +46609,7 @@ msgstr "Datoteka predloge:"
 
 #. i18n: ectx: property (title), widget (QGroupBox, textGroupBox)
 #: plugins/dockers/storyboarddocker/wdgexportstoryboard.ui:341
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:2317
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:2298
 #, kde-format
 msgid "Text"
 msgstr "Besedilo"
@@ -51471,7 +51464,7 @@ msgstr "Ali želite prepisati obstoječi sveženj?"
 
 #: plugins/extensions/resourcemanager/dlg_create_bundle.cpp:359
 #: plugins/extensions/resourcemanager/dlg_create_bundle.cpp:375
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:251
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:252
 #, kde-format
 msgid "Could not open '%1' for saving."
 msgstr "Ni bilo mogoče odpreti »%1« za shranjevanje."
@@ -53478,7 +53471,7 @@ msgstr "Neodvisni kanali"
 #. i18n: ectx: property (text), widget (QLabel, labelMode)
 #: plugins/filters/halftone/KisHalftoneConfigWidget.ui:50
 #: plugins/python/highpass/highpass.py:67
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1991
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1950
 #, kde-format
 msgid "Mode:"
 msgstr "Način:"
@@ -54359,13 +54352,16 @@ msgid "Minimum Delta E"
 msgstr "Najnižja delta E"
 
 #: plugins/filters/tonegamutmap/KisToneGamutMapFilter.cpp:165
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@info:tooltip"
 msgid ""
 "Use a chroma-lightness cusp map for a faster, if more inaccurate gamut "
 "mapping. Only works for RGB and CMYK profiles, will fall back on Minimum "
 "Delta E."
 msgstr ""
+"Uporabite zemljevid vrhov barvne sile in svetlosti za hitrejše, čeprav manj "
+"natančno preslikavanje barvnega prostora. Deluje le za profile RGB in CMYK, "
+"v nasprotnem primeru se bo uporabilo najmanjše Delta E."
 
 #: plugins/filters/tonegamutmap/KisToneGamutMapFilter.cpp:168
 #, kde-format
@@ -54374,6 +54370,9 @@ msgid ""
 "Will use the Minimum Delta E method, where colors are brought into gamut "
 "until they minimally different from the transformed color. Slow but accurate."
 msgstr ""
+"Uporabili boste metodo Najmanjša delta E, pri kateri se barve prilagajajo "
+"barvnemu obsegu, dokler se ne razlikujejo le minimalno od preoblikovane "
+"barve. Postopek je počasen, a natančen."
 
 #: plugins/filters/tonegamutmap/KisToneGamutMapFilter.cpp:289
 #: plugins/filters/tonegamutmap/KisToneGamutMapFilter.cpp:306
@@ -54969,7 +54968,7 @@ msgstr "Prag glajenja:"
 #. i18n: ectx: property (text), widget (QLabel, label)
 #. i18n: ectx: property (text), widget (QLabel, labelReverse)
 #: plugins/generators/gradient/KisGradientGeneratorConfigWidget.ui:139
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2092
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2051
 #, kde-format
 msgid "Reverse:"
 msgstr "V nasprotno smer:"
@@ -54977,8 +54976,8 @@ msgstr "V nasprotno smer:"
 #. i18n: ectx: property (title), widget (QGroupBox, moveGroup)
 #. i18n: ectx: attribute (title), widget (QWidget, tabPosition)
 #: plugins/generators/gradient/KisGradientGeneratorConfigWidget.ui:169
-#: plugins/tools/basictools/wdgmovetool.ui:200
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1056
+#: plugins/tools/basictools/wdgmovetool.ui:149
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1015
 #, kde-format
 msgid "Position"
 msgstr "Položaj"
@@ -55230,7 +55229,7 @@ msgstr "Nagni:"
 #. i18n: ectx: property (text), widget (QLabel, label_4)
 #: plugins/generators/pattern/wdgpatternoptions.ui:269
 #: plugins/paintops/libpaintop/KisStandardOptionData.h:60
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:750
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:699
 #, kde-format
 msgid "Rotation"
 msgstr "Vrtenje"
@@ -55667,8 +55666,8 @@ msgstr "Naraščajoče"
 #. i18n: ectx: property (text), widget (QToolButton, liquifySizePressureBox)
 #: plugins/impex/brush/KisWdgOptionsBrush.h:46
 #: plugins/paintops/mypaint/MyPaintSensorPack.h:17
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2017
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2339
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1976
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2298
 #, kde-format
 msgid "Pressure"
 msgstr "Pritisk"
@@ -55699,7 +55698,7 @@ msgstr "Rang"
 #: plugins/paintops/libpaintop/forms/wdgpredefinedbrushchooser.ui:206
 #: plugins/paintops/libpaintop/forms/wdgtextbrush.ui:152
 #: plugins/paintops/roundmarker/kis_roundmarker_option.ui:36
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2367
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2326
 #, kde-format
 msgid "Spacing:"
 msgstr "Razmik:"
@@ -56994,7 +56993,7 @@ msgstr "Premaknite kazalec miške na to besedilo za informativni opis orodja"
 #. i18n: ectx: property (whatsThis), widget (QFrame, liquifyOptionsLayout)
 #. i18n: ectx: property (toolTip), widget (QTabWidget, advancedParameters)
 #: plugins/impex/jxl/kis_wdg_options_jpegxl.ui:364
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1809
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1768
 #, kde-format
 msgid "<html><head/><body><p><br/></p></body></html>"
 msgstr "<html><head/><body><p><br/></p></body></html>"
@@ -60624,7 +60623,7 @@ msgstr "Vrtinči nasprotno SUK"
 #: plugins/paintops/deform/kis_deform_paintop_settings.cpp:143
 #: plugins/paintops/deform/wdgdeformoptions.ui:79
 #: plugins/tools/basictools/wdgmultihandtool.ui:173
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1839
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1798
 #, kde-format
 msgid "Move"
 msgstr "Premakni"
@@ -61558,17 +61557,20 @@ msgstr "Stopnjevanje"
 
 #. i18n: ectx: property (text), widget (QLabel, lblBuildup)
 #: plugins/paintops/libpaintop/forms/wdgincremental.ui:52
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Applies strokes directly, building up opacity on the layer unless you use a "
 "blend mode that prevents it, such as Marker or Greater. Not available with "
 "masked brushes."
 msgstr ""
+"Črte se nanašajo neposredno, pri čemer se na plasti povečuje pokritost, "
+"razen če uporabite način mešanja, ki to preprečuje, na primer »Marker« ali "
+"»Greater«. Ta funkcija ni na voljo pri maskiranih čopičih."
 
 #. i18n: ectx: property (text), widget (QRadioButton, radioWash)
 #. i18n: ectx: property (text), item, widget (QComboBox, buildupModeComboBox)
 #: plugins/paintops/libpaintop/forms/wdgincremental.ui:62
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2328
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2287
 #, kde-format
 msgid "Wash"
 msgstr "Izpiraj"
@@ -61578,21 +61580,24 @@ msgstr "Izpiraj"
 #, kde-format
 msgid ""
 "Maintains uniform opacity within each stroke, even when it overlaps itself."
-msgstr ""
+msgstr "Ohranja enakomerno prekrivnost v vsaki potezi, tudi ko se prekrivajo."
 
 #. i18n: ectx: property (text), widget (QRadioButton, radioClamp)
 #: plugins/paintops/libpaintop/forms/wdgincremental.ui:82
 #, kde-format
 msgid "Clamp"
-msgstr ""
+msgstr "Spni"
 
 #. i18n: ectx: property (text), widget (QLabel, lblClamp)
 #: plugins/paintops/libpaintop/forms/wdgincremental.ui:89
-#, kde-format
+#, fuzzy, kde-format
 msgid ""
 "Prevents opacity from building up at all during a stroke, keeping edges soft "
 "and not compounding textures. Also known as \"Soft\" in other software."
 msgstr ""
+"Preprečuje, da bi prekrivnost naraščala med samo potezo, tako da ostajajo "
+"robovi mehki in ne compoundajo tekstur. Znano tudi kot »Mehko« (ang. soft) v "
+"drugih programih."
 
 #. i18n: ectx: property (text), widget (QPushButton, customButton)
 #: plugins/paintops/libpaintop/forms/wdgpredefinedbrushchooser.ui:81
@@ -64033,10 +64038,8 @@ msgid "Export not Possible"
 msgstr "Izvoz ni možen"
 
 #: plugins/python/comics_project_management_tools/comics_exporter.py:119
-#, fuzzy
-#| msgid "No frames to export."
 msgid "No pages to export."
-msgstr "Ni sličic za izvoz."
+msgstr "Ni strani za izvoz."
 
 #: plugins/python/comics_project_management_tools/comics_exporter.py:144
 msgid "Preparing export."
@@ -65168,7 +65171,7 @@ msgstr "Vstavek za upravljanje lastnosti izbranih dokumentov."
 
 #. i18n: ectx: property (text), widget (QToolButton, liquifyRotate)
 #: plugins/python/documenttools/tools/rotatetool/rotatetool.py:15
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1864
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1823
 #, kde-format
 msgid "Rotate"
 msgstr "Zavrti"
@@ -65184,8 +65187,8 @@ msgstr "Stopinj:"
 #. i18n: ectx: property (title), widget (QGroupBox, scaleGroup)
 #. i18n: ectx: property (text), widget (QToolButton, liquifyScale)
 #: plugins/python/documenttools/tools/scaletool/scaletool.py:16
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:926
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1886
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:875
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1845
 #, kde-format
 msgid "Scale"
 msgstr "Spremeni velikost"
@@ -66286,7 +66289,7 @@ msgid "Multibrush Tool"
 msgstr "Orodje Več čopičev"
 
 #: plugins/python/workflow_buttons/buttons_settings_dialog.py:41
-#: plugins/tools/tool_transform2/kis_tool_transform.h:371
+#: plugins/tools/tool_transform2/kis_tool_transform.h:374
 #, kde-format
 msgid "Transform Tool"
 msgstr "Orodje Preoblikovanje"
@@ -66299,8 +66302,8 @@ msgid "Move Tool"
 msgstr "Orodje Premakni"
 
 #: plugins/python/workflow_buttons/buttons_settings_dialog.py:43
-#: plugins/tools/tool_crop/kis_tool_crop.h:221
-#: plugins/tools/tool_crop/kis_tool_crop.h:222
+#: plugins/tools/tool_crop/kis_tool_crop.h:226
+#: plugins/tools/tool_crop/kis_tool_crop.h:227
 #, kde-format
 msgid "Crop Tool"
 msgstr "Orodje Obreži"
@@ -66342,8 +66345,8 @@ msgid "Measurement Tool"
 msgstr "Orodje za merjenje"
 
 #: plugins/python/workflow_buttons/buttons_settings_dialog.py:52
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.h:96
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.h:97
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.h:98
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.h:99
 #, kde-format
 msgid "Reference Images Tool"
 msgstr "Orodje Referenčne slike"
@@ -67177,6 +67180,34 @@ msgctxt "floating message in move tool"
 msgid "Selected area has no pixels"
 msgstr "Izbrano območje nima slikovnih točk"
 
+#: plugins/tools/basictools/kis_tool_movetooloptionswidget.cpp:33
+#, kde-format
+msgid ""
+"Move the layer that you have currently selected in the layerbox with its "
+"masks. Shortcut: ctrl-click."
+msgstr ""
+"Premaknite plast, ki ste jo trenutno izbrali v polju plasti z njenimi "
+"maskami. Bližnjica: krmilka+klik."
+
+#: plugins/tools/basictools/kis_tool_movetooloptionswidget.cpp:35
+#, kde-format
+msgid "Move the first layer with visible content at the place where you click."
+msgstr "Premaknite prvo plast z vidno vsebino na mesto, kamor kliknete."
+
+#: plugins/tools/basictools/kis_tool_movetooloptionswidget.cpp:37
+#, kde-format
+msgid ""
+"Move the group containing the first layer that contains visible content. "
+"Shortcut: ctrl-click."
+msgstr ""
+"Premaknite skupino, ki vsebuje prvo plast, ki vsebuje vidno vsebino. "
+"Bližnjica: krmilka-klik."
+
+#: plugins/tools/basictools/kis_tool_movetooloptionswidget.cpp:41
+#, kde-format
+msgid "Selection Mode"
+msgstr "Način izbiranja"
+
 #: plugins/tools/basictools/kis_tool_multihand.cpp:49
 msgctxt "(qtundo-format)"
 msgid "Multibrush Stroke"
@@ -67403,64 +67434,14 @@ msgstr "Posodobi barvo"
 msgid "Style for the on-canvas popup to comparing sampled colors"
 msgstr "Slog pojavnega okna na platnu za primerjavo vzorčenih barv"
 
-#. i18n: ectx: property (title), widget (QGroupBox, grpSelectionMethod)
-#: plugins/tools/basictools/wdgmovetool.ui:42
-#, kde-format
-msgid "Selection Mode"
-msgstr "Način izbiranja"
-
-#. i18n: ectx: property (toolTip), widget (QRadioButton, radioSelectedLayer)
-#: plugins/tools/basictools/wdgmovetool.ui:48
-#, kde-format
-msgid ""
-"Move the layer that you have currently selected in the layerbox with its "
-"masks. Shortcut: ctrl-click."
-msgstr ""
-"Premaknite plast, ki ste jo trenutno izbrali v polju plasti z njenimi "
-"maskami. Bližnjica: krmilka+klik."
-
-#. i18n: ectx: property (text), widget (QRadioButton, radioSelectedLayer)
-#: plugins/tools/basictools/wdgmovetool.ui:51
-#, kde-format
-msgid "&Move current layer"
-msgstr "&Premakni trenutno plast"
-
-#. i18n: ectx: property (toolTip), widget (QRadioButton, radioFirstLayer)
-#: plugins/tools/basictools/wdgmovetool.ui:61
-#, kde-format
-msgid "Move the first layer with visible content at the place where you click."
-msgstr "Premaknite prvo plast z vidno vsebino na mesto, kamor kliknete."
-
-#. i18n: ectx: property (text), widget (QRadioButton, radioFirstLayer)
-#: plugins/tools/basictools/wdgmovetool.ui:64
-#, kde-format
-msgid "Mo&ve layer with content"
-msgstr "Prema&kni plast z vsebino"
-
-#. i18n: ectx: property (toolTip), widget (QRadioButton, radioGroup)
-#: plugins/tools/basictools/wdgmovetool.ui:74
-#, kde-format
-msgid ""
-"Move the group containing the first layer that contains visible content. "
-"Shortcut: ctrl-click."
-msgstr ""
-"Premaknite skupino, ki vsebuje prvo plast, ki vsebuje vidno vsebino. "
-"Bližnjica: krmilka-klik."
-
-#. i18n: ectx: property (text), widget (QRadioButton, radioGroup)
-#: plugins/tools/basictools/wdgmovetool.ui:77
-#, kde-format
-msgid "Move &the whole group"
-msgstr "Premakni &celo skupino"
-
 #. i18n: ectx: property (title), widget (QGroupBox, grpMoveStep)
-#: plugins/tools/basictools/wdgmovetool.ui:93
+#: plugins/tools/basictools/wdgmovetool.ui:42
 #, kde-format
 msgid "Move Shortcut"
 msgstr "Premakni tipke za bližnjico"
 
 #. i18n: ectx: property (toolTip), widget (KisDoubleParseSpinBox, spinMoveScale)
-#: plugins/tools/basictools/wdgmovetool.ui:105
+#: plugins/tools/basictools/wdgmovetool.ui:54
 #, kde-format
 msgid "When holding shift, move keyboard shortcuts scale up by this amount."
 msgstr ""
@@ -67468,70 +67449,70 @@ msgstr ""
 "mest navzgor."
 
 #. i18n: ectx: property (text), widget (QLabel, scaleLabel)
-#: plugins/tools/basictools/wdgmovetool.ui:127
+#: plugins/tools/basictools/wdgmovetool.ui:76
 #, kde-format
 msgid "Multiplier:"
 msgstr "Multiplikator:"
 
 #. i18n: ectx: property (toolTip), widget (KisDoubleParseSpinBox, spinMoveStep)
-#: plugins/tools/basictools/wdgmovetool.ui:143
+#: plugins/tools/basictools/wdgmovetool.ui:92
 #, kde-format
 msgid "Number of units to move after move shortcut keypress."
 msgstr "Število enot premika po pritisku tipk za bližnjico."
 
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: plugins/tools/basictools/wdgmovetool.ui:165
+#: plugins/tools/basictools/wdgmovetool.ui:114
 #, kde-format
 msgctxt "Amount of shortcut key movement for Move Tool"
 msgid "Amount:"
 msgstr "Količina:"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
-#: plugins/tools/basictools/wdgmovetool.ui:178
+#: plugins/tools/basictools/wdgmovetool.ui:127
 #, kde-format
 msgid "Unit:"
 msgstr "Enota:"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label_offsetX)
 #. i18n: ectx: property (toolTip), widget (KisIntParseSpinBox, translateXBox)
-#: plugins/tools/basictools/wdgmovetool.ui:250
-#: plugins/tools/basictools/wdgmovetool.ui:272
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1082
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1104
+#: plugins/tools/basictools/wdgmovetool.ui:199
+#: plugins/tools/basictools/wdgmovetool.ui:221
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1041
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1063
 #, kde-format
 msgid "Horizontal Translation"
 msgstr "Vodoravni premik"
 
 #. i18n: ectx: property (text), widget (QLabel, label_offsetX)
 #. i18n: ectx: property (text), widget (QLabel, label_rotateX)
-#: plugins/tools/basictools/wdgmovetool.ui:256
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:783
+#: plugins/tools/basictools/wdgmovetool.ui:205
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:732
 #, kde-format
 msgid "&x:"
 msgstr "&x:"
 
 #. i18n: ectx: property (toolTip), widget (KisIntParseSpinBox, translateYBox)
 #. i18n: ectx: property (toolTip), widget (QLabel, label_offsetY)
-#: plugins/tools/basictools/wdgmovetool.ui:288
-#: plugins/tools/basictools/wdgmovetool.ui:301
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1120
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1133
+#: plugins/tools/basictools/wdgmovetool.ui:237
+#: plugins/tools/basictools/wdgmovetool.ui:250
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1079
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1092
 #, kde-format
 msgid "Vertical Translation"
 msgstr "Navpični premik"
 
 #. i18n: ectx: property (text), widget (QLabel, label_offsetY)
 #. i18n: ectx: property (text), widget (QLabel, label_rotateY)
-#: plugins/tools/basictools/wdgmovetool.ui:304
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:818
+#: plugins/tools/basictools/wdgmovetool.ui:253
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:767
 #, kde-format
 msgid "&y:"
 msgstr "&y:"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, chkShowCoordinates)
 #. i18n: ectx: property (text), widget (QCheckBox, chkShowCoordinates)
-#: plugins/tools/basictools/wdgmovetool.ui:319
-#: plugins/tools/basictools/wdgmovetool.ui:322
+#: plugins/tools/basictools/wdgmovetool.ui:268
+#: plugins/tools/basictools/wdgmovetool.ui:271
 #, kde-format
 msgid "Show coordinates on canvas"
 msgstr "Pokaži koordinate na platnu"
@@ -67604,74 +67585,74 @@ msgstr "Interval X:"
 msgid "Interval Y:"
 msgstr "Interval Y:"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:589
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:566
 msgctxt "(qtundo-format)"
 msgid "Add shapes to text flow."
 msgstr "Dodajte like v potek besedila."
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:631
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:608
 msgctxt "(qtundo-format)"
 msgid "Put Text On Path"
 msgstr "Postavi besedilo na pot"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:691
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:668
 msgctxt "(qtundo-format)"
 msgid "Subtract shapes from text flow."
 msgstr "Odštejte like od toka besedila."
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:724
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:701
 msgctxt "(qtundo-format)"
 msgid "Remove shapes from text flow."
 msgstr "Odstranite like iz poteka besedila."
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:745
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:722
 msgctxt "(qtundo-format)"
 msgid "Toggle Flow Shape Type"
 msgstr "Preklopi vrsto lika poteka"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:771
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:748
 msgctxt "(qtundo-format)"
 msgid "Set Flow Shape as First"
 msgstr "Lik poteka nastavi kot prvega"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:773
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:750
 msgctxt "(qtundo-format)"
 msgid "Decrease Flow Shape Index"
 msgstr "Zmanjšaj indeks lika poteka"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:775
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:752
 msgctxt "(qtundo-format)"
 msgid "Increase Flow Shape Index"
 msgstr "Povečaj indeks lika poteka"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:777
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:754
 msgctxt "(qtundo-format)"
 msgid "Set Flow Shape as Last"
 msgstr "Lik poteka nastavi kot zadnjega"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1048
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1025
 #, kde-format
 msgid ""
 "Left click rotates around center, right click around highlighted position."
 msgstr ""
 "Levi klik se vrti okoli središča, desni klik okoli označenega položaja."
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1051
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1028
 #, kde-format
 msgid "Click and drag to shear selection."
 msgstr "Kliknite in povlecite za striženje oz. nagib."
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1056
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1033
 #, kde-format
 msgid "Click and drag to resize selection."
 msgstr "Kliknite in povlecite da spremenite velikost izbire."
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1091
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1068
 #, kde-format
 msgid "Click and drag to move selection."
 msgstr "Kliknite in povlecite da premaknete izbiro."
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1095
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1072
 #, kde-format
 msgid ""
 "Click and drag to resize selection. Middle click to set highlighted position."
@@ -67679,69 +67660,69 @@ msgstr ""
 "Kliknite in povlecite da spremenite velikost izbire. Kliknite s srednjo "
 "tipko da nastavite položaj poudarka."
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1171
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1148
 #, kde-format
 msgid "This tool only works on vector layers. You probably want the move tool."
 msgstr ""
 "To orodje deluje samo na vektorskih plasteh. Verjetno želite orodje za "
 "premikanje."
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1673
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1650
 msgctxt "(qtundo-format)"
 msgid "Rotate Object 90° CW"
 msgstr "Zavrti predmet za 90° v SUK"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1677
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1654
 msgctxt "(qtundo-format)"
 msgid "Rotate Object 90° CCW"
 msgstr "Zasukaj predmet za 90° nasprotno SUK"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1681
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1658
 msgctxt "(qtundo-format)"
 msgid "Rotate Object 180°"
 msgstr "Zavrti predmet za 180°"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1685
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1662
 msgctxt "(qtundo-format)"
 msgid "Mirror Object Horizontally"
 msgstr "Zrcali predmet vodoravno"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1689
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1666
 msgctxt "(qtundo-format)"
 msgid "Mirror Object Vertically"
 msgstr "Zrcali predmet navpično"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1693
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1670
 msgctxt "(qtundo-format)"
 msgid "Reset Object Transformations"
 msgstr "Ponastavi preoblikovanja predmetov"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1767
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1744
 msgctxt "(qtundo-format)"
 msgid "Unite Shapes"
 msgstr "Združi like"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1781
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1758
 msgctxt "(qtundo-format)"
 msgid "Intersect Shapes"
 msgstr "Presekaj like"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1791
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1768
 msgctxt "(qtundo-format)"
 msgid "Subtract Shapes"
 msgstr "Odštej like"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1836
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:1813
 msgctxt "(qtundo-format)"
 msgid "Split Shapes"
 msgstr "Razdeli like"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:2268
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:2249
 #, kde-format
 msgid "Vector Shape Actions"
 msgstr "Dejanja vektorskega lika"
 
-#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:2287
+#: plugins/tools/defaulttool/defaulttool/DefaultTool.cpp:2268
 #, kde-format
 msgid "Logical Operations"
 msgstr "Logične operacije"
@@ -67884,42 +67865,47 @@ msgstr ""
 "Naslednjih referenčnih slik ni bilo mogoče naložiti:\n"
 "%1"
 
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:105
+#: plugins/tools/defaulttool/referenceimagestool/ReferenceImageCropCommand.cpp:31
+msgctxt "(qtundo-format)"
+msgid "Crop Reference Image"
+msgstr "Obreži referenčno sliko"
+
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:106
 #, kde-format
 msgid "Select a Reference Image"
 msgstr "Izberite referenčno sliko"
 
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:152
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:153
 #, kde-format
 msgid "Could not load reference image from clipboard"
 msgstr "Referenčne slike z odložišča ni mogoče naložiti."
 
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:182
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:183
 #, kde-format
 msgid "Load Reference Images"
 msgstr "Naloži referenčne slike"
 
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:195
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:196
 #, kde-format
 msgid "Could not open '%1'."
 msgstr "Ni mogoče odpreti »%1«."
 
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:216
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:217
 #, kde-format
 msgid "Could not load reference images from '%1'."
 msgstr "Referenčnih slik iz »%1« ni mogoče naložiti."
 
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:234
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:235
 #, kde-format
 msgid "Save Reference Images"
 msgstr "Shrani referenčne slike"
 
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:260
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:261
 #, kde-format
 msgid "Failed to save reference images."
 msgstr "Shranjevanje referenčnih slik ni uspelo."
 
-#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:335
+#: plugins/tools/defaulttool/referenceimagestool/ToolReferenceImages.cpp:336
 #, kde-format
 msgid "Reference Image Actions"
 msgstr "Dejanja referenčnih slik"
@@ -69242,19 +69228,19 @@ msgstr "Krita - urejanje besedila"
 msgid "SVG Text Tool"
 msgstr "Orodje za besedilo SVG"
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:67
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:64
 #, kde-format
 msgctxt "@label:group"
 msgid "Create New Texts with..."
 msgstr "Ustvari nova besedila z ..."
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:73
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:70
 #, kde-format
 msgctxt "@option:check"
 msgid "Current Text Properties"
 msgstr "Trenutne lastnosti besedila"
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:82
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:79
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -69263,19 +69249,19 @@ msgstr ""
 "Uporabite trenutne lastnosti v zloženem oknu lastnosti besedila, da "
 "ustvarite nova besedila."
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:92
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:89
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Select Style Preset"
 msgstr "Izberite prednastavitev sloga"
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:117
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:114
 #, kde-format
 msgctxt "@label:button"
 msgid "Open Text Properties"
 msgstr "Odpri lastnosti besedila"
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:129
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:126
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -69284,73 +69270,73 @@ msgstr ""
 "Odprite zloženo okno Lastnosti besedila, da uredite lastnosti, kot sta "
 "velikost in slog pisave."
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:139
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:136
 #, kde-format
 msgctxt "@label:group"
 msgid "Options"
 msgstr "Možnosti"
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:145
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:142
 #, kde-format
 msgctxt "@option:check"
 msgid "Use Visual Cursor"
 msgstr "Uporabi vizualni kazalec"
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:152
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:149
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Use the visual order for bidirectional text."
 msgstr "Uporabite vizualno zaporedje za dvosmerno besedilo."
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:161
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:158
 #, kde-format
 msgctxt "@option:check"
 msgid "Paste Rich Text by Default"
 msgstr "Privzeto prilepi obogateno besedilo"
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:168
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:165
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Always paste rich text when using paste action."
 msgstr "Ko uporabite dejanje lepljenja, vedno prilepi obogateno besedilo."
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:181
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:178
 #, kde-format
 msgctxt "@label:button"
 msgid "Type Setting Mode"
 msgstr "Tipografski načinn"
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:191
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:188
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Enable type setting mode."
 msgstr "Omogoči tipografski način."
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:202
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:199
 #, kde-format
 msgctxt "@label:group"
 msgid "Dialogs"
 msgstr "Pogovorna okna"
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:207
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:204
 #, kde-format
 msgctxt "@label:button"
 msgid "Edit SVG Source"
 msgstr "Uredi vir SVG"
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:215
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:212
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Edit the currently selected text as SVG XML."
 msgstr "Uredi trenutno izbrano besedilo kot SVG XML."
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:221
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:218
 #, kde-format
 msgctxt "@label:button"
 msgid "Glyph Palette"
 msgstr "Paleta glifov"
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:229
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:226
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -69360,19 +69346,19 @@ msgstr ""
 "Odprite Paleto glifov, ki omogoča dostop do alternativnih različic glifov "
 "OpenType ali Unicode ter rezpredelnice znakov."
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:240
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:237
 #, kde-format
 msgctxt "@label:group"
 msgid "Convert Type..."
 msgstr "Pretvori vrsto ..."
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:267
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:249
 #, kde-format
 msgctxt "@label:button"
 msgid "Preformatted"
 msgstr "Predoblikovano"
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:274
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:264
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -69382,13 +69368,13 @@ msgstr ""
 "Besedilo se ne prelomi in ohrani presledke in nove vrstice. Prelom vrstice "
 "je vstavljen tako, da vrstice z ovijanjem ali umeščanjem ostanejo ločene."
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:284
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:274
 #, kde-format
 msgctxt "@label:button"
 msgid "Inline Wrapped"
 msgstr "Znotrajvrstično prelomljeno"
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:292
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:290
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -69398,13 +69384,13 @@ msgstr ""
 "Besedilo se prelomi znotraj fiksne dolžine, presledki in nove vrstice se "
 "ohranijo. Nove vrstice niso odstranjene."
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:299
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:297
 #, kde-format
 msgctxt "@label:button"
 msgid "Pre-positioned"
 msgstr "Vnaprej umeščeno"
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:307
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:313
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -69415,19 +69401,19 @@ msgstr ""
 "Presledki in nove vrstice so strnjene. To je za povratno združljivost z SVG "
 "1.1."
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:319
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:325
 #, kde-format
 msgctxt "@label:group"
 msgid "Debug"
 msgstr "Razhrošči"
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:325
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:331
 #, kde-format
 msgctxt "@option:check"
 msgid "Show Char Bounding Boxes"
 msgstr "Pokaži mejne okvire znakov"
 
-#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:335
+#: plugins/tools/svgtexttool/SvgTextToolOptions.qml:341
 #, kde-format
 msgctxt "@option:check"
 msgid "Show Line Boxes"
@@ -69511,7 +69497,7 @@ msgstr "Zakleni razmerje stranic"
 msgid "Crop Tool Actions"
 msgstr "Dejanja orodja Obreži"
 
-#: plugins/tools/tool_crop/kis_tool_crop.cc:747
+#: plugins/tools/tool_crop/kis_tool_crop.cc:787
 #, kde-format
 msgid ""
 "X: %1\n"
@@ -69520,7 +69506,7 @@ msgstr ""
 "X: %1\n"
 "Y: %2"
 
-#: plugins/tools/tool_crop/kis_tool_crop.cc:752
+#: plugins/tools/tool_crop/kis_tool_crop.cc:792
 #, kde-format
 msgid ""
 "Width: %1\n"
@@ -70263,102 +70249,102 @@ msgstr ""
 "podporo za knjižnico GNU Scientific Library ali pa uporabite možnosti "
 "gradnika za urejanje vrednosti spremembe merila ročno."
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:123
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:124
 #, kde-format
 msgctxt "Warp Transform Tab Label"
 msgid "Warp"
 msgstr "Ukrivi"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:124
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:125
 #, kde-format
 msgctxt "Liquify Transform Tab Label"
 msgid "Liquify"
 msgstr "Utekočini"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:125
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:126
 #, kde-format
 msgctxt "Mesh Transform Tab Label"
 msgid "Mesh"
 msgstr "Mreževina"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:126
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:127
 #, kde-format
 msgctxt "Cage Transform Tab Label"
 msgid "Cage"
 msgstr "Kletka"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:127
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:128
 #, kde-format
 msgctxt "Free Transform Tab Label"
 msgid "Free"
 msgstr "Prosto"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:128
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:129
 #, kde-format
 msgctxt "Perspective Transform Tab Label"
 msgid "Perspective"
 msgstr "Perspektiva"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:131
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:132
 #, kde-format
 msgid "Mirror Horizontal"
 msgstr "Zrcali vodoravno"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:132
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:133
 #, kde-format
 msgid "Mirror Vertical"
 msgstr "Zrcali navpično"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:133
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:134
 #, kde-format
 msgid "Rotate 90 degrees Clockwise"
 msgstr "Zasukaj za 90° v SUK"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:134
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:135
 #, kde-format
 msgid "Rotate 90 degrees CounterClockwise"
 msgstr "Zasukaj za 90° v obratni SUK"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:136
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:137
 #, kde-format
 msgid "Keep Aspect Ratio"
 msgstr "Ohrani razmerje velikosti"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:140
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:141
 #, kde-format
 msgid "Apply"
 msgstr "Uporabi"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:427
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:429
 #, kde-format
 msgid "Transform Tool Actions"
 msgstr "Dejanja orodja Preoblikovanje"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:938
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:986
 #, kde-format
 msgctxt "floating message in transformation tool"
 msgid "Cannot transform locked layers"
 msgstr "Zaklenjenih plasti ni možno preoblikovati"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:944
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:992
 #, kde-format
 msgctxt "floating message in transformation tool"
 msgid "Cannot transform hidden layers"
 msgstr "Skritih plasti ni možno preoblikovati"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:950
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:998
 #, kde-format
 msgctxt "floating message in transformation tool"
 msgid "Cannot use transform tool on this set of layers"
 msgstr "Orodja za preoblikovanje ni možno uporabiti na tem naboru plasti"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:966
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:1014
 #, kde-format
 msgctxt "floating message in transformation tool"
 msgid "Layer type cannot use the transform tool"
 msgstr "Vrsta plasti ne more uporabiti orodja za preoblikovanje"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:973
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:1021
 #, kde-format
 msgctxt "floating message in transformation tool"
 msgid "Layer type cannot use the transform tool. Use transform mask instead."
@@ -70366,7 +70352,7 @@ msgstr ""
 "Vrsta plasti ne more uporabiti orodja za preoblikovanje. Namesto tega "
 "uporabite masko za preoblikovanje."
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:992
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:1040
 #, kde-format
 msgctxt "floating message in transformation tool"
 msgid ""
@@ -70376,20 +70362,20 @@ msgstr ""
 "Plast ima z maskami preoblikovanja izvedene (hčerinske) plasti. Pred "
 "preoblikovanjem jih onemogočite."
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:1005
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:1053
 #, kde-format
 msgctxt "floating message in transformation tool"
 msgid "Selections are not used when editing transform masks "
 msgstr "Izbori se ne uporabijo pri urejanju mask transformacije "
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:1090
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:1129
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:1138
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:1177
 #, kde-format
 msgctxt "floating message in transformation tool"
 msgid "Cannot transform empty layer "
 msgstr "Prazne plasti ni mogoče preoblikovati"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:1116
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:1164
 #, kde-format
 msgctxt "floating message in transformation tool"
 msgid ""
@@ -70399,7 +70385,7 @@ msgstr ""
 "Preoblikovale se bodo tudi nevidne podplasti. Zaklenite plasti, če ne "
 "želite, da se preoblikujejo "
 
-#: plugins/tools/tool_transform2/kis_tool_transform.h:370
+#: plugins/tools/tool_transform2/kis_tool_transform.h:373
 #, kde-format
 msgid "Transform a layer or a selection"
 msgstr "Preoblikuj plast ali izbor"
@@ -70554,26 +70540,26 @@ msgstr ""
 "Ohranite preprosto raztezanje ali stiskanje, hkrati pa odpravite striženju "
 "podobno popačenje"
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:737
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:734
 #, kde-format
 msgid "Switch between editing and deforming cage"
 msgstr "Preklopi med urejanjem in deformacijo kletke"
 
 #. i18n: ectx: property (text), widget (QPushButton, lockUnlockPointsButton)
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:801
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1629
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:798
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1588
 #, kde-format
 msgid "Lock Points"
 msgstr "Zakleni točke"
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:803
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:800
 #, kde-format
 msgid "Unlock Points"
 msgstr "Odkleni točke"
 
 #. i18n: ectx: property (text), widget (QLabel, cageTransformDirections)
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:880
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1682
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:877
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1641
 #, kde-format
 msgid "Create 3 points on the canvas to begin"
 msgstr "Ustvarite tri točke na platnu za začetek"
@@ -70703,235 +70689,245 @@ msgid "Mesh"
 msgstr "Mreževina"
 
 #. i18n: ectx: property (text), widget (QLabel, label_10)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:370
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:345
 #, kde-format
 msgid "&Filter:"
 msgstr "&Filter:"
 
-#. i18n: ectx: property (toolTip), widget (QToolButton, btnTransformAroundPivotPoint)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:389
-#, kde-format
-msgid "Transform around pivot point (Alt)"
-msgstr "Preoblikuj okoli vrtilne točke (izmenjalka)"
-
 #. i18n: ectx: property (text), widget (QRadioButton, freeMoveRadioButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:642
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:601
 #, kde-format
 msgctxt "@option:radio Type of transformation"
 msgid "Position"
 msgstr "Položaj"
 
 #. i18n: ectx: property (text), widget (QRadioButton, freeRotationRadioButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:655
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:611
 #, kde-format
 msgctxt "@option:radio Type of transformation"
 msgid "Rotate"
 msgstr "Zavrti"
 
 #. i18n: ectx: property (text), widget (QRadioButton, freeScaleRadioButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:665
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:618
 #, kde-format
 msgctxt "@option:radio Type of transformation"
 msgid "Scale"
 msgstr "Spremeni velikost"
 
 #. i18n: ectx: property (text), widget (QRadioButton, freeShearRadioButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:675
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:625
 #, kde-format
 msgctxt "@option:radio Type of transformation"
 msgid "Shear"
 msgstr "Ostriži"
 
 #. i18n: ectx: property (text), widget (QLabel, tooBigLabelWidget)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:711
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:658
 #, kde-format
 msgid "off canvas"
 msgstr "izven platna"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label_rotateX)
 #. i18n: ectx: property (toolTip), widget (KisAngleSelector, aXBox)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:777
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:793
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:726
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:742
 #, kde-format
 msgid "Rotate around X-Axis"
 msgstr "Zavrti okoli osi X"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label_rotateY)
 #. i18n: ectx: property (toolTip), widget (KisAngleSelector, aYBox)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:812
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:828
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:761
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:777
 #, kde-format
 msgid "Rotate around Y-Axis"
 msgstr "Zavrti okoli osi Y"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label_rotateZ)
 #. i18n: ectx: property (toolTip), widget (KisAngleSelector, aZBox)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:847
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:872
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:796
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:821
 #, kde-format
 msgid "Rotate around Z-Axis"
 msgstr "Zavrti okoli osi Z"
 
 #. i18n: ectx: property (text), widget (QLabel, label_rotateZ)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:853
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:802
 #, kde-format
 msgid "&z:"
 msgstr "&z:"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, lblCameraHeight)
 #. i18n: ectx: property (toolTip), widget (KisDoubleSliderSpinBox, cameraHeightBox)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:891
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:916
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:840
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:865
 #, kde-format
 msgid "Z-coordinate of the camera position over the scene"
 msgstr "Z-koordinata položaja kamere nad prizoriščem"
 
 #. i18n: ectx: property (text), widget (QLabel, lblCameraHeight)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:897
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:846
 #, kde-format
 msgid "Camera height:"
 msgstr "Višina kamere:"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label_width)
 #. i18n: ectx: property (toolTip), widget (KisIntParseSpinBox, scaleXBox)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:957
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:979
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:906
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:928
 #, kde-format
 msgid "Horizontal Scale"
 msgstr "Vodoravno prilagajanje velikosti"
 
 #. i18n: ectx: property (suffix), widget (KisIntParseSpinBox, scaleXBox)
 #. i18n: ectx: property (suffix), widget (KisIntParseSpinBox, scaleYBox)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:982
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:998
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:931
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:947
 #, no-c-format, kde-format
 msgid " %"
 msgstr " %"
 
 #. i18n: ectx: property (toolTip), widget (KisIntParseSpinBox, scaleYBox)
 #. i18n: ectx: property (toolTip), widget (QLabel, label_height)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:995
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1017
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:944
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:966
 #, kde-format
 msgid "Vertical Scale"
 msgstr "Navpično prilagajanje velikosti"
 
+#. i18n: ectx: property (toolTip), widget (QCheckBox, chkScaleAroundAnchor)
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1002
+#, fuzzy, kde-format
+msgid ""
+"Use pivot point when scaling using handles on the canvas as well. Press Alt "
+"key to override the current choice."
+msgstr ""
+"Uporabite vrtišče tudi pri spreminjanju velikosti z ročicami na platnu. "
+"Pritisnite izmenjalko, da preglasite trenutno izbiro."
+
+#. i18n: ectx: property (text), widget (QCheckBox, chkScaleAroundAnchor)
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1005
+#, fuzzy, kde-format
+msgid "Mouse actions scale around the pivot point"
+msgstr "Dejanja miške spreminjajo velikost okoli točke vrtišča"
+
 #. i18n: ectx: property (title), widget (QGroupBox, shearGroup)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1154
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1113
 #, kde-format
 msgid "Shear"
 msgstr "Nagni"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label_shearX)
 #. i18n: ectx: property (toolTip), widget (KisDoubleSliderSpinBox, shearXBox)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1183
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1246
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1142
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1205
 #, kde-format
 msgid "Horizontal Shear"
 msgstr "Vodoravno striženje"
 
 #. i18n: ectx: property (toolTip), widget (KisDoubleSliderSpinBox, shearYBox)
 #. i18n: ectx: property (toolTip), widget (QLabel, label_shearY)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1205
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1224
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1164
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1183
 #, kde-format
 msgid "Vertical Shear"
 msgstr "Navpično striženje"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, flipXButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1279
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1238
 #, kde-format
 msgid "Flip selection horizontally"
 msgstr "Prevrni izbor vodoravno"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, flipYButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1304
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1263
 #, kde-format
 msgid "Flip selection vertically"
 msgstr "Prevrni izbor navpično"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, rotateCCWButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1345
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1304
 #, kde-format
 msgid "Rotate selection counter-clockwise 90 degrees"
 msgstr "Zasukaj izbor za 90° v obratni smeri urinega kazalca"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, rotateCWButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1370
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1329
 #, kde-format
 msgid "Rotate the selection clockwise 90 degrees"
 msgstr "Zasukaj izbor za 90° v smeri urinega kazalca"
 
 #. i18n: ectx: property (text), widget (QLabel, flexibilityLabel)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1449
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1408
 #, kde-format
 msgid "Fle&xibility:"
 msgstr "Prila&godljivost:"
 
 #. i18n: ectx: property (text), widget (QLabel, warpTypeLabel)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1478
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1437
 #, kde-format
 msgid "Anc&hor Strength:"
 msgstr "Moč si&dra:"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1496
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1455
 #, kde-format
 msgid "Anchor Points"
 msgstr "Sidrne točke"
 
 #. i18n: ectx: property (text), widget (QRadioButton, defaultRadioButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1531
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1490
 #, kde-format
 msgid "Subdi&vide"
 msgstr "Pod&razdeli"
 
 #. i18n: ectx: property (text), widget (QRadioButton, customRadioButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1588
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1547
 #, kde-format
 msgid "Draw"
 msgstr "Riši"
 
 #. i18n: ectx: property (text), widget (QPushButton, resetPointsButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1622
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1581
 #, kde-format
 msgid "Clear Points"
 msgstr "Počisti točke"
 
 #. i18n: ectx: property (text), widget (QRadioButton, cageAddEditRadio)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1689
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1648
 #, kde-format
 msgid "Add/Ed&it Anchor Points"
 msgstr "Dodaj/ured&i točke sidranja"
 
 #. i18n: ectx: property (text), widget (QRadioButton, cageDeformRadio)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1705
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1664
 #, kde-format
 msgid "Defor&m Selection"
 msgstr "Defor&miraj izbor"
 
 #. i18n: ectx: property (text), widget (QLabel, adjustGranularity)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1736
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1695
 #, kde-format
 msgid "Adjust Granularity :"
 msgstr "Prilagodi zrnatost:"
 
 #. i18n: ectx: property (text), widget (QLabel, previewGranularity)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1745
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1704
 #, kde-format
 msgctxt "The Granularity value for Cage Transformation Preview"
 msgid "Preview"
 msgstr "Predogled"
 
 #. i18n: ectx: property (text), widget (QLabel, realGranularity)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1762
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1721
 #, kde-format
 msgctxt "The Granularity value for Cage Transformation Result"
 msgid "Real"
 msgstr "Realna"
 
 #. i18n: ectx: property (text), widget (QToolButton, liquifyRestoreShape)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1952
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1911
 #, kde-format
 msgid "Restore Shape"
 msgstr "Obnovi obliko"
@@ -70939,9 +70935,9 @@ msgstr "Obnovi obliko"
 #. i18n: ectx: property (text), widget (QToolButton, liquifyRestoreShapeRotationOriginal)
 #. i18n: ectx: property (text), widget (QToolButton, liquifyRestoreShapeScaleOriginal)
 #. i18n: ectx: property (text), widget (QToolButton, liquifyRestoreShapeStretchOriginal)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2117
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2182
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2247
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2076
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2141
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2206
 #, kde-format
 msgid "To original"
 msgstr "V izvirnik"
@@ -70949,52 +70945,52 @@ msgstr "V izvirnik"
 #. i18n: ectx: property (text), widget (QToolButton, liquifyRestoreShapeRotationPreserve)
 #. i18n: ectx: property (text), widget (QToolButton, liquifyRestoreShapeScalePreserve)
 #. i18n: ectx: property (text), widget (QToolButton, liquifyRestoreShapeStretchPreserve)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2136
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2201
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2266
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2095
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2160
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2225
 #, kde-format
 msgid "Preserve"
 msgstr "Ohrani"
 
 #. i18n: ectx: property (text), widget (QLabel, lblLiquifyShapeStretch)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2229
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2188
 #, kde-format
 msgid "Stretch:"
 msgstr "Raztegni:"
 
 #. i18n: ectx: property (text), widget (QLabel, lblAmount)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2306
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2265
 #, kde-format
 msgctxt "Amount of transformation"
 msgid "Amount:"
 msgstr "Količina:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, buildupModeComboBox)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2323
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2282
 #, kde-format
 msgid "Build Up"
 msgstr "Stopnjevanje"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_2)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2395
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2354
 #, kde-format
 msgid "Mesh size"
 msgstr "Velikost mreževine"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkShowControlPoints)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2424
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2383
 #, kde-format
 msgid "Show handles"
 msgstr "Pokaži ročice"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkSymmetricalHandles)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2431
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2390
 #, kde-format
 msgid "Lock handles symmetrically"
 msgstr "Simetrično zakleni ročice"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkScaleHandles)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2438
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2397
 #, kde-format
 msgid "Scale handles proportionally"
 msgstr "Sorazmerno spremeni velikost ročic"
@@ -71348,41 +71344,3 @@ msgstr ""
 "Preklopite med polnim obsegom in podobsegom.\n"
 "Celoten obseg: [%1, %2]\n"
 "Podobseg: [%3, %4]"
-
-#~ msgid "&Docker Box"
-#~ msgstr "Polje &zloženega okna"
-
-#~ msgid ""
-#~ "<html>\n"
-#~ "<p><b>Note:</b> this is the same thing as the \"incremental\" option in "
-#~ "the Krita 1.6 freehand tool options.</p></html>"
-#~ msgstr ""
-#~ "<html>\n"
-#~ "<p><b>Opomba:</b> to je ista zadeva kot možnost »postopno« v možnostih "
-#~ "prostoročnega orodja v Kriti 1.6.</p></html>"
-
-#~ msgid ""
-#~ "<html>\n"
-#~ "<p><b>Painting mode</b>: Krita offers a choice between two painting "
-#~ "modes: <i>buildup</i> and <i>wash</i>. The first choice builds up color "
-#~ "while painting in one stroke, the second choices gives you an even color "
-#~ "in one stroke even if you go over the same place again and again.</p></"
-#~ "html>"
-#~ msgstr ""
-#~ "<html>\n"
-#~ "<p><b>Način slikanja</b>: Krita ponuja izbor med dvema načinoma slikanja: "
-#~ "<i>stopnjevanje</i> in <i>izpiranje</i>. Prva izbira gradi barvo med "
-#~ "slikanjem v eni potezi, druga izbira vam daje enakomerno barvo v eni "
-#~ "potezi, tudi če greste vedno znova čez isto mesto.</p></html>"
-
-#~ msgid ""
-#~ "You can <a href=\"ignored\" style=\"color: COLOR_PLACEHOLDER; text-"
-#~ "decoration: underline;\">enable news</a> from krita.org in various "
-#~ "languages with the menu above"
-#~ msgstr ""
-#~ "Z zgornjim menijem lahko <a href=\"ignored\" style=\"color: "
-#~ "COLOR_PLACEHOLDER; text-decoration: underline;\">omogočite novice</a> iz "
-#~ "krita.org v različnih jezikih"
-
-#~ msgid "Enable news and check for new releases"
-#~ msgstr "Omogoči novice in preveri obstoj novih izdaj"

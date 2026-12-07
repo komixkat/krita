@@ -495,6 +495,10 @@ include(GenerateExportHeader)
 include(ECMMarkAsTest)
 include(ECMInstallIcons)
 
+if(${ECM_VERSION} VERSION_GREATER_EQUAL 6.11)
+    include(ECMGenerateQDoc)
+endif()
+
 include(CMakePackageConfigHelpers)
 include(WriteBasicConfigVersionFile)
 include(CheckFunctionExists)

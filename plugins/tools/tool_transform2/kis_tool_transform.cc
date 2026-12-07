@@ -76,6 +76,7 @@
 
 #include "krita_container_utils.h"
 #include "kis_layer_utils.h"
+#include "kis_node_manager.h"
 #include <KisDelayedUpdateNodeInterface.h>
 #include "kis_config_notifier.h"
 
@@ -207,6 +208,7 @@ void KisToolTransform::slotGlobalConfigChanged()
     KConfigGroup group = KSharedConfig::openConfig()->group(toolId());
     m_preferOverlayPreviewStyle = group.readEntry("useOverlayPreviewStyle", false);
     m_forceLodMode = group.readEntry("forceLodMode", true);
+    m_restartOnLayerChange = group.readEntry("restartOnLayerChange", true);
 }
 
 void KisToolTransform::resetRotationCenterButtonsRequested()
@@ -847,6 +849,12 @@ void KisToolTransform::activate(const QSet<KoShape*> &shapes)
                                       this,
                                       SLOT(slotDecreaseBrushSize()));
 
+    m_actionConnections.addUniqueConnection(
+        m_canvas->viewManager()->nodeManager(),
+        SIGNAL(sigUiNeedChangeSelectedNodes(KisNodeList)),
+        this,
+        SLOT(slotSelectedNodesChanged(KisNodeList)));
+
     if (currentNode()) {
         m_transaction = TransformTransactionProperties(QRectF(), &m_currentArgs, KisNodeList(), {});
     }
@@ -886,6 +894,46 @@ void KisToolTransform::requestRedoDuringStroke()
 void KisToolTransform::requestStrokeEnd()
 {
     endStroke();
+}
+
+void KisToolTransform::slotSelectedNodesChanged(const KisNodeList &nodes)
+{
+    /**
+     * We restart the trasnformation unconditionally, even m_strokeId was null
+     */
+    if (!isActive()) return;
+
+    // the user opted-out from this behavior
+    if (!m_restartOnLayerChange) return;
+
+    KisNodeList newRoots = nodes;
+    ToolTransformArgs::TransformMode mode = m_currentArgs.mode();
+    KisLayerUtils::filterMergeableNodes(newRoots, true);
+
+    if (KritaUtils::compareListsUnordered(newRoots, m_transaction.rootNodes())) return;
+
+    QTimer::singleShot(0, this, [this, oldRoots = m_transaction.rootNodes(), mode] () {
+        this->restartStrokeAfterNodeSelectionChange(oldRoots, mode);
+    });
+}
+
+void KisToolTransform::restartStrokeAfterNodeSelectionChange(const KisNodeList &oldRoots, ToolTransformArgs::TransformMode oldMode)
+{
+    KisNodeList roots = selectedNodes();
+    KisLayerUtils::filterMergeableNodes(roots, true);
+
+    const bool targetChanged = !KritaUtils::compareListsUnordered(roots, oldRoots);
+
+    if (!isActive()) return;
+
+    if (m_strokeId) {
+        if (!targetChanged) return;
+        endStroke();
+    }
+
+    if (!roots.isEmpty()) {
+        startStroke(oldMode, false);
+    }
 }
 
 void KisToolTransform::requestStrokeCancellation()
