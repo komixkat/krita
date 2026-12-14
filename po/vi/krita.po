@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krita VERSION\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:03+0000\n"
+"POT-Creation-Date: 2026-12-14 01:05+0000\n"
 "PO-Revision-Date: 2022-05-31 11:18+0200\n"
 "Last-Translator: Phu Hung Nguyen <phu.nguyen@kdemail.net>\n"
 "Language-Team: Vietnamese <kde-l10n-vi@kde.org>\n"
@@ -16555,31 +16555,31 @@ msgid "Change Interface Scale"
 msgstr "Thêm kí tự vào kí hiệu"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, KisRecoverNamedAutosaveDialog)
-#: krita/main.cc:724 libs/ui/dialogs/KisRecoverNamedAutosaveDialog.ui:21
+#: krita/main.cc:737 libs/ui/dialogs/KisRecoverNamedAutosaveDialog.ui:21
 #: libs/ui/kis_splash_screen.cpp:70
 #, kde-format
 msgid "Krita"
 msgstr "Krita"
 
-#: krita/main.cc:726
+#: krita/main.cc:739
 #, kde-format
 msgid "Krita is the full-featured digital art studio"
 msgstr ""
 
-#: krita/main.cc:728
+#: krita/main.cc:741
 #, kde-format
 msgctxt "@info:credit"
 msgid "© 1999–2026 The Krita Developers"
 msgstr ""
 
-#: krita/main.cc:825 libs/ui/KisApplication.cpp:506
+#: krita/main.cc:838 libs/ui/KisApplication.cpp:506
 #: libs/ui/KisApplication.cpp:855
 #, fuzzy, kde-format
 msgctxt "@title:window"
 msgid "Krita: Warning"
 msgstr "Cảnh báo!"
 
-#: krita/main.cc:826
+#: krita/main.cc:839
 #, kde-format
 msgid ""
 "You are running an unsupported version of Windows: %1.\n"
@@ -16710,7 +16710,7 @@ msgstr "&Tháo gỡ View"
 #. i18n: ectx: property (text), widget (QToolButton, liquifyUndo)
 #: libs/command/kundo2stack.cpp:1416 libs/ui/input/KisTouchGestureAction.cpp:21
 #: libs/widgetutils/xmlgui/kundoactions.cpp:50
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1889
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1899
 #, fuzzy, kde-format
 msgid "Undo"
 msgstr "&Tháo gỡ View"
@@ -21073,6 +21073,233 @@ msgstr ""
 msgid "Don't ask this again"
 msgstr "Không thể thêm lớp vào ảnh."
 
+#: libs/global/KisMimeDatabase.cpp:169
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Gimp Brush"
+msgstr "Chổi nhoè"
+
+#: libs/global/KisMimeDatabase.cpp:174
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Gimp Image Hose Brush"
+msgstr "Chổi nhoè"
+
+#: libs/global/KisMimeDatabase.cpp:179
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Adobe Brush Library"
+msgstr "Không có tuỳ chọn nào."
+
+#: libs/global/KisMimeDatabase.cpp:184
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Krita Brush Preset"
+msgstr "Định sẵn:"
+
+#: libs/global/KisMimeDatabase.cpp:189
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "MyPaint Brush"
+msgstr "Gradient"
+
+#: libs/global/KisMimeDatabase.cpp:194
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Krita Assistant"
+msgstr "Khoảng cách:"
+
+#: libs/global/KisMimeDatabase.cpp:199
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "R32 Heightmap"
+msgstr "Chiều cao:"
+
+#: libs/global/KisMimeDatabase.cpp:204
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "R16 Heightmap"
+msgstr "Chiều cao:"
+
+#: libs/global/KisMimeDatabase.cpp:209
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "R8 Heightmap"
+msgstr "Chiều cao:"
+
+#: libs/global/KisMimeDatabase.cpp:214
+#, kde-format
+msgctxt "description of a file type"
+msgid "Spriter SCML"
+msgstr ""
+
+#: libs/global/KisMimeDatabase.cpp:219
+#, fuzzy, kde-format
+#| msgid "edit presets"
+msgctxt "description of a file type"
+msgid "Starview Metafile"
+msgstr "sửa định sẵn"
+
+#: libs/global/KisMimeDatabase.cpp:224
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "OpenRaster Image"
+msgstr "Ảnh"
+
+#: libs/global/KisMimeDatabase.cpp:229
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Photoshop Layer Style Library"
+msgstr "Không có tuỳ chọn nào."
+
+#: libs/global/KisMimeDatabase.cpp:234
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Color Palette"
+msgstr "Thêm Màu vào Bảng màu"
+
+#: libs/global/KisMimeDatabase.cpp:239
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Krita Color Palette"
+msgstr "Thêm Màu vào Bảng màu"
+
+#: libs/global/KisMimeDatabase.cpp:244
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "OpenColorIO Configuration"
+msgstr "Không có tuỳ chọn nào."
+
+#: libs/global/KisMimeDatabase.cpp:249
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "GIMP Gradients"
+msgstr "Các đổ dốc màu"
+
+#: libs/global/KisMimeDatabase.cpp:254
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "GIMP Patterns"
+msgstr "Các bảng màu"
+
+#: libs/global/KisMimeDatabase.cpp:259
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Krita Resource Bundle"
+msgstr "Gỡ bỏ Layer"
+
+#: libs/global/KisMimeDatabase.cpp:264
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Krita Workspace"
+msgstr "Không gian màu"
+
+#: libs/global/KisMimeDatabase.cpp:269
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Krita Window Layout"
+msgstr "Bố cục cửa sổ của Krita"
+
+#: libs/global/KisMimeDatabase.cpp:274
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Krita Session"
+msgstr "Krita %1"
+
+#: libs/global/KisMimeDatabase.cpp:279
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Krita Taskset"
+msgstr "Krita %1"
+
+#: libs/global/KisMimeDatabase.cpp:284
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Krita Reference Image Collection"
+msgstr "Ảnh tham chiếu:"
+
+#: libs/global/KisMimeDatabase.cpp:289
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Krita Gamut Mask"
+msgstr "Xoay ảnh"
+
+#: libs/global/KisMimeDatabase.cpp:294
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Krita Shortcut Scheme"
+msgstr "Tên màu:"
+
+#: libs/global/KisMimeDatabase.cpp:299
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Camera Raw Files"
+msgstr "Trả lời của máy ảnh:"
+
+#: libs/global/KisMimeDatabase.cpp:304
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "OpenEXR (Extended)"
+msgstr "OpenEXR (Mở rộng)"
+
+#: libs/global/KisMimeDatabase.cpp:309
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "Photoshop Image (Large)"
+msgstr "Không có tuỳ chọn nào."
+
+#: libs/global/KisMimeDatabase.cpp:314
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "HEIC/HEIF Image"
+msgstr "Ảnh HEIC/HEIF"
+
+#: libs/global/KisMimeDatabase.cpp:319
+#, fuzzy, kde-format
+#| msgid "Image"
+msgctxt "description of a file type"
+msgid "AVIF Image"
+msgstr "Ảnh AVIF"
+
+#: libs/global/KisMimeDatabase.cpp:329
+#, fuzzy, kde-format
+msgctxt "description of a file type"
+msgid "SeExpr script package"
+msgstr "Công cụ &bút vẽ"
+
+#: libs/global/KisMimeDatabase.cpp:334
+#, kde-format
+msgctxt "description of a file type"
+msgid "Krita Archival Image Format"
+msgstr ""
+
+#: libs/global/KisMimeDatabase.cpp:339
+#, fuzzy, kde-format
+#| msgid "Action program"
+msgctxt "description of a file type"
+msgid "Animated PNG Image"
+msgstr "Chương trình hành động"
+
+#: libs/global/KisMimeDatabase.cpp:344
+#, fuzzy, kde-format
+#| msgid "Image"
+msgctxt "description of a file type"
+msgid "JPEG-XL Image"
+msgstr "Ảnh"
+
+#: libs/global/KisMimeDatabase.cpp:349
+#, fuzzy, kde-format
+#| msgid "Document"
+msgctxt "description of a file type"
+msgid "CSV Document"
+msgstr "Tài liệu"
+
+#: libs/global/KisMimeDatabase.cpp:354
+#, kde-format
+msgctxt "description of a file type"
+msgid "Radiance RGBE Image"
+msgstr ""
+
 #: libs/global/KoUnit.cpp:36
 #, kde-format
 msgid "Millimeters (mm)"
@@ -21180,8 +21407,8 @@ msgstr "Cỡ"
 #: libs/ui/dialogs/kis_dlg_layer_style.cpp:1417
 #: libs/ui/dialogs/kis_dlg_layer_style.cpp:1420
 #: libs/ui/dialogs/kis_dlg_layer_style.cpp:1483
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2076
-#: libs/ui/forms/wdgdisplaysettings.ui:379
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2103
+#: libs/ui/forms/wdgdisplaysettings.ui:414
 #: libs/ui/forms/wdggeneralsettings.ui:361
 #: libs/ui/forms/wdgrectangleconstraints.ui:59
 #: libs/ui/forms/wdgrectangleconstraints.ui:98
@@ -22663,235 +22890,8 @@ msgid ""
 "converted to sRGB."
 msgstr ""
 
-#: libs/koplugin/KisMimeDatabase.cpp:169
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Gimp Brush"
-msgstr "Chổi nhoè"
-
-#: libs/koplugin/KisMimeDatabase.cpp:174
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Gimp Image Hose Brush"
-msgstr "Chổi nhoè"
-
-#: libs/koplugin/KisMimeDatabase.cpp:179
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Adobe Brush Library"
-msgstr "Không có tuỳ chọn nào."
-
-#: libs/koplugin/KisMimeDatabase.cpp:184
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Krita Brush Preset"
-msgstr "Định sẵn:"
-
-#: libs/koplugin/KisMimeDatabase.cpp:189
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "MyPaint Brush"
-msgstr "Gradient"
-
-#: libs/koplugin/KisMimeDatabase.cpp:194
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Krita Assistant"
-msgstr "Khoảng cách:"
-
-#: libs/koplugin/KisMimeDatabase.cpp:199
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "R32 Heightmap"
-msgstr "Chiều cao:"
-
-#: libs/koplugin/KisMimeDatabase.cpp:204
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "R16 Heightmap"
-msgstr "Chiều cao:"
-
-#: libs/koplugin/KisMimeDatabase.cpp:209
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "R8 Heightmap"
-msgstr "Chiều cao:"
-
-#: libs/koplugin/KisMimeDatabase.cpp:214
-#, kde-format
-msgctxt "description of a file type"
-msgid "Spriter SCML"
-msgstr ""
-
-#: libs/koplugin/KisMimeDatabase.cpp:219
-#, fuzzy, kde-format
-#| msgid "edit presets"
-msgctxt "description of a file type"
-msgid "Starview Metafile"
-msgstr "sửa định sẵn"
-
-#: libs/koplugin/KisMimeDatabase.cpp:224
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "OpenRaster Image"
-msgstr "Ảnh"
-
-#: libs/koplugin/KisMimeDatabase.cpp:229
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Photoshop Layer Style Library"
-msgstr "Không có tuỳ chọn nào."
-
-#: libs/koplugin/KisMimeDatabase.cpp:234
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Color Palette"
-msgstr "Thêm Màu vào Bảng màu"
-
-#: libs/koplugin/KisMimeDatabase.cpp:239
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Krita Color Palette"
-msgstr "Thêm Màu vào Bảng màu"
-
-#: libs/koplugin/KisMimeDatabase.cpp:244
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "OpenColorIO Configuration"
-msgstr "Không có tuỳ chọn nào."
-
-#: libs/koplugin/KisMimeDatabase.cpp:249
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "GIMP Gradients"
-msgstr "Các đổ dốc màu"
-
-#: libs/koplugin/KisMimeDatabase.cpp:254
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "GIMP Patterns"
-msgstr "Các bảng màu"
-
-#: libs/koplugin/KisMimeDatabase.cpp:259
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Krita Resource Bundle"
-msgstr "Gỡ bỏ Layer"
-
-#: libs/koplugin/KisMimeDatabase.cpp:264
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Krita Workspace"
-msgstr "Không gian màu"
-
-#: libs/koplugin/KisMimeDatabase.cpp:269
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Krita Window Layout"
-msgstr "Bố cục cửa sổ của Krita"
-
-#: libs/koplugin/KisMimeDatabase.cpp:274
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Krita Session"
-msgstr "Krita %1"
-
-#: libs/koplugin/KisMimeDatabase.cpp:279
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Krita Taskset"
-msgstr "Krita %1"
-
-#: libs/koplugin/KisMimeDatabase.cpp:284
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Krita Reference Image Collection"
-msgstr "Ảnh tham chiếu:"
-
-#: libs/koplugin/KisMimeDatabase.cpp:289
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Krita Gamut Mask"
-msgstr "Xoay ảnh"
-
-#: libs/koplugin/KisMimeDatabase.cpp:294
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Krita Shortcut Scheme"
-msgstr "Tên màu:"
-
-#: libs/koplugin/KisMimeDatabase.cpp:299
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Camera Raw Files"
-msgstr "Trả lời của máy ảnh:"
-
-#: libs/koplugin/KisMimeDatabase.cpp:304
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "OpenEXR (Extended)"
-msgstr "OpenEXR (Mở rộng)"
-
-#: libs/koplugin/KisMimeDatabase.cpp:309
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "Photoshop Image (Large)"
-msgstr "Không có tuỳ chọn nào."
-
-#: libs/koplugin/KisMimeDatabase.cpp:314
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "HEIC/HEIF Image"
-msgstr "Ảnh HEIC/HEIF"
-
-#: libs/koplugin/KisMimeDatabase.cpp:319
-#, fuzzy, kde-format
-#| msgid "Image"
-msgctxt "description of a file type"
-msgid "AVIF Image"
-msgstr "Ảnh AVIF"
-
-#: libs/koplugin/KisMimeDatabase.cpp:329
-#, fuzzy, kde-format
-msgctxt "description of a file type"
-msgid "SeExpr script package"
-msgstr "Công cụ &bút vẽ"
-
-#: libs/koplugin/KisMimeDatabase.cpp:334
-#, kde-format
-msgctxt "description of a file type"
-msgid "Krita Archival Image Format"
-msgstr ""
-
-#: libs/koplugin/KisMimeDatabase.cpp:339
-#, fuzzy, kde-format
-#| msgid "Action program"
-msgctxt "description of a file type"
-msgid "Animated PNG Image"
-msgstr "Chương trình hành động"
-
-#: libs/koplugin/KisMimeDatabase.cpp:344
-#, fuzzy, kde-format
-#| msgid "Image"
-msgctxt "description of a file type"
-msgid "JPEG-XL Image"
-msgstr "Ảnh"
-
-#: libs/koplugin/KisMimeDatabase.cpp:349
-#, fuzzy, kde-format
-#| msgid "Document"
-msgctxt "description of a file type"
-msgid "CSV Document"
-msgstr "Tài liệu"
-
-#: libs/koplugin/KisMimeDatabase.cpp:354
-#, kde-format
-msgctxt "description of a file type"
-msgid "Radiance RGBE Image"
-msgstr ""
-
-#: libs/libkis/Document.cpp:986 libs/ui/KisMainWindow.cpp:2307
-#: libs/ui/KisMainWindow.cpp:2388
+#: libs/libkis/Document.cpp:986 libs/ui/KisMainWindow.cpp:2301
+#: libs/ui/KisMainWindow.cpp:2382
 #, fuzzy, kde-format
 msgid "Import frames"
 msgstr "Nhập ảnh"
@@ -24321,9 +24321,9 @@ msgstr "Gỡ bỏ Layer"
 #: libs/ui/KisDocument.cpp:2085 libs/ui/KisDocument.cpp:2096
 #: libs/ui/KisMainWindow.cpp:1109 libs/ui/KisMainWindow.cpp:1179
 #: libs/ui/KisMainWindow.cpp:1323 libs/ui/KisMainWindow.cpp:1420
-#: libs/ui/KisMainWindow.cpp:2167 libs/ui/KisMainWindow.cpp:2176
-#: libs/ui/KisMainWindow.cpp:2315 libs/ui/KisMainWindow.cpp:2376
-#: libs/ui/KisMainWindow.cpp:2395 libs/ui/KisMainWindow.cpp:3038
+#: libs/ui/KisMainWindow.cpp:2163 libs/ui/KisMainWindow.cpp:2172
+#: libs/ui/KisMainWindow.cpp:2309 libs/ui/KisMainWindow.cpp:2370
+#: libs/ui/KisMainWindow.cpp:2389 libs/ui/KisMainWindow.cpp:3036
 #: libs/ui/KisPart.cpp:554 libs/ui/KisPart.cpp:557
 #: libs/ui/KisReferenceImage.cpp:198 libs/ui/KisRemoteFileFetcher.cpp:40
 #: libs/ui/KisRemoteFileFetcher.cpp:64 libs/ui/KisRemoteFileFetcher.cpp:91
@@ -24332,7 +24332,7 @@ msgstr "Gỡ bỏ Layer"
 #: libs/ui/KisWelcomePageWidget.cpp:726 libs/ui/KisWindowLayoutResource.cpp:390
 #: libs/ui/opengl/KisOpenGLCanvasRenderer.cpp:335
 #: libs/ui/widgets/kis_custom_image_widget.cc:298
-#: libs/ui/widgets/kis_custom_image_widget.cc:456
+#: libs/ui/widgets/kis_custom_image_widget.cc:455
 #: plugins/assistants/Assistants/kis_assistant_tool.cc:1606
 #: plugins/assistants/Assistants/kis_assistant_tool.cc:1609
 #: plugins/dockers/gamutmask/gamutmask_dock.cpp:293
@@ -24605,11 +24605,9 @@ msgid "Some resources are missing:"
 msgstr ""
 
 #. i18n: ectx: attribute (title), widget (QWidget, tab_hsx)
-#. i18n: ectx: property (text), widget (QLabel, lblCurrentRenderer)
 #: libs/resources/KisResourceStorage.h:117
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2463
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2467
-#: libs/ui/forms/wdgdisplaysettings.ui:77 libs/ui/KoDocumentInfo.cpp:37
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2553
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2557 libs/ui/KoDocumentInfo.cpp:37
 #: libs/widgets/KisDlgInternalColorSelector.cpp:336
 #: libs/widgets/WdgDlgInternalColorSelector.ui:89
 #: plugins/python/channels2layers/channels2layers.py:879
@@ -24887,7 +24885,7 @@ msgid "Delete resource"
 msgstr "Xoá"
 
 #: libs/resourcewidgets/KisResourceItemChooser.cpp:338
-#: libs/ui/KisMainWindow.cpp:2831
+#: libs/ui/KisMainWindow.cpp:2829
 #: plugins/paintops/libpaintop/kis_predefined_brush_chooser.cpp:369
 #: qmlmodules/components/TagFilterProxyModelQmlWrapper.cpp:347
 #, fuzzy, kde-format
@@ -25390,7 +25388,7 @@ msgid "Failed to render animation frames! Output files are incomplete."
 msgstr "Tạo layer mới"
 
 #: libs/ui/animation/KisDlgAnimationRenderer.cpp:65
-#: libs/ui/KisMainWindow.cpp:2418
+#: libs/ui/KisMainWindow.cpp:2412
 #, fuzzy, kde-format
 msgid "Render Animation"
 msgstr "Định hướng"
@@ -25469,7 +25467,7 @@ msgid "Dimensions larger than 1920 pixels are not widely supported."
 msgstr ""
 
 #: libs/ui/animation/KisDlgAnimationRenderer.cpp:721
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2500
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2590
 #, fuzzy, kde-format
 #| msgid "Warning"
 msgid "Warning:"
@@ -26015,7 +26013,7 @@ msgstr ""
 #: plugins/filters/colorsfilters/wdg_hsv_adjustment.ui:337
 #: plugins/filters/colorsfilters/wdg_perchannel.ui:346
 #: plugins/tools/basictools/wdgmultihandtool.ui:192
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:142
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:146
 #, kde-format
 msgid "Reset"
 msgstr "Đặt lại"
@@ -26453,8 +26451,8 @@ msgstr "Định hướng"
 #. i18n: ectx: attribute (title), widget (QWidget, general)
 #: libs/ui/animation/VideoImportDialog.ui:34
 #: libs/ui/animation/wdg_animationrenderer.ui:24
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2768
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2770
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2876
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2878
 #: libs/ui/forms/wdgcolorsettings.ui:40 libs/ui/forms/wdggeneralsettings.ui:311
 #: libs/ui/forms/wdgperformancesettings.ui:49 libs/ui/KoDocumentInfoDlg.cpp:91
 #: libs/ui/KoDocumentInfoDlg.cpp:92
@@ -26928,7 +26926,7 @@ msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cmbFilterMode)
 #: libs/ui/canvas/kis_canvas_controller.cpp:420
-#: libs/ui/forms/wdgdisplaysettings.ui:147
+#: libs/ui/forms/wdgdisplaysettings.ui:182
 #, kde-format
 msgid "Nearest Neighbour"
 msgstr ""
@@ -27323,12 +27321,12 @@ msgstr "Tính chất Lớp"
 #: libs/ui/dialogs/kis_dlg_layer_style.cpp:1490
 #: libs/ui/dialogs/kis_dlg_layer_style.cpp:1493
 #: libs/ui/dialogs/kis_dlg_preferences.cc:355
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1989
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1993
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1997
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2082
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2551
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2609 libs/ui/kis_paintop_box.cc:280
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2016
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2020
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2024
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2109
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2641
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2699 libs/ui/kis_paintop_box.cc:280
 #: libs/ui/kis_paintop_box.cc:281
 #: libs/ui/widgets/kis_custom_image_widget.cc:105
 #: libs/ui/widgets/KisAutoLevelsWidget.cpp:19
@@ -27403,7 +27401,7 @@ msgctxt "@title:window"
 msgid "Enter new style name"
 msgstr "Nhập tên nhóm:"
 
-#: libs/ui/dialogs/kis_dlg_layer_style.cpp:319 libs/ui/KisMainWindow.cpp:2843
+#: libs/ui/dialogs/kis_dlg_layer_style.cpp:319 libs/ui/KisMainWindow.cpp:2841
 #, fuzzy, kde-format
 msgctxt "@label:textbox"
 msgid "Name:"
@@ -27753,8 +27751,8 @@ msgctxt "@info resource folder"
 msgid "<b>Warning:</b> this location is not writable."
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1417
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1727
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1433
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1754
 #, fuzzy, kde-format
 msgctxt ""
 "The number of the screen (ordinal) and shortened 'name' of the screen (model "
@@ -27762,18 +27760,18 @@ msgctxt ""
 msgid "Screen %1 (%2):"
 msgstr "&Cỡ Màn hình"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1438
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1454
 #, kde-format
 msgid "Display's color space is managed by the operating system"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1445
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1461
 #, fuzzy, kde-format
 #| msgid "Color Management"
 msgid "Enable canvas color management"
 msgstr "Quản lí màu"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1448
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1464
 #, kde-format
 msgid ""
 "<p>Enabling canvas color management automatically creates a separate native "
@@ -27785,45 +27783,45 @@ msgid ""
 "\",         i.e. paper white proofing will become impossible</li></ol></p>"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1468
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1484
 #, fuzzy, kde-format
 msgid "Canvas surface color space:"
 msgstr "Không gian màu đí&ch:"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1471
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1487
 #, kde-format
 msgid "Preferred by operating system"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1472
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1488
 #, kde-format
 msgid "Rec 709 Gamma 2.2"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1473
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1489
 #, kde-format
 msgid "Rec 709 Linear"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1474
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1490
 #, fuzzy, kde-format
 #| msgid "Rec. 2100 PQ"
 msgid "Rec 2020 PQ"
 msgstr "Rec. 2100 PQ"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1475
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1491
 #, kde-format
 msgid "Unmanaged (testing only)"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1478
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1494
 #, kde-format
 msgid ""
 "<p>Color space of the pixels that are transferred to the window compositor. "
 "Use \"preferred\" space unless you know what you are doing</p>"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1485
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1501
 #, fuzzy, kde-format
 msgid "Canvas surface bit depth (needs restart):"
 msgstr "Krita"
@@ -27831,7 +27829,7 @@ msgstr "Krita"
 #. i18n: ectx: property (text), item, widget (QComboBox, patternValueModeComboBox)
 #. i18n: ectx: property (text), widget (QCheckBox, autoPrecisionCheckBox)
 #. i18n: ectx: property (text), widget (QCheckBox, chkAutoMidPoint)
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1488
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1504
 #: libs/ui/widgets/KisDitherWidget.ui:119
 #: plugins/paintops/libpaintop/forms/wdgbrushchooser.ui:72
 #: plugins/paintops/libpaintop/forms/wdgpredefinedbrushchooser.ui:244
@@ -27839,19 +27837,19 @@ msgstr "Krita"
 msgid "Auto"
 msgstr "Tự động"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1489
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1497
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1505
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1513
 #, kde-format
 msgid "8-bit"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1490
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1497
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1506
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1513
 #, kde-format
 msgid "10-bit"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1493
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1509
 #, kde-format
 msgid ""
 "<p>The bit depth of the color that is passed to the window compositor. You "
@@ -27859,68 +27857,68 @@ msgid ""
 "display</p>"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1498
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1514
 #, fuzzy, kde-format
 msgid "Current canvas surface bit depth:"
 msgstr "Không gian màu đí&ch:"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1506
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1522
 #, kde-format
 msgid ""
 "Color space preferred by the operating system:\n"
 "%1"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1512
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1528
 #, fuzzy, kde-format
 msgid "Diagram:"
 msgstr "Ngang:"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1515
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1531
 #, fuzzy, kde-format
 msgctxt "@info:radiobutton"
 msgid "Preferred Space"
 msgstr "sửa định sẵn"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1517
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1533
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "This is the space preferred by the operating system."
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1520
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1536
 #, fuzzy, kde-format
 #| msgid "Current layer"
 msgctxt "@info:radiobutton"
 msgid "Current Display"
 msgstr "Lớp hiện tại"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1523
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1539
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "This is the space representing the currently active display."
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1620
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1636
 #: libs/ui/widgets/kis_advanced_color_space_selector.cc:799
 #: libs/ui/widgets/kis_color_space_selector.cc:197
 #, fuzzy, kde-format
 msgid "Install Color Profiles"
 msgstr "Khoảng màu"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1873
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1900
 #, kde-format
 msgid "Tablet Input API (currently active API: \"%1\")"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1887
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1914
 #, kde-format
 msgid ""
 "Use tablet driver timestamps for brush speed (may cause severe artifacts "
 "when using WinTab tablet API)"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1889
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1916
 #, kde-format
 msgid "Use tablet driver timestamps for brush speed"
 msgstr ""
@@ -27928,7 +27926,7 @@ msgstr ""
 #. i18n: This is meant to be used in a spinbox so keep the {n} in the text
 #. and it will be substituted by the number. The text before will be
 #. used as the prefix and the text after as the suffix
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1929
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1956
 #, fuzzy, kde-format
 #| msgid "Brush size"
 msgid "Maximum brush speed: {n} px/ms"
@@ -27938,25 +27936,25 @@ msgstr[0] "Cỡ chổi"
 #. i18n: This is meant to be used in a spinbox so keep the {n} in the text
 #. and it will be substituted by the number. The text before will be
 #. used as the prefix and the text after as the suffix
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1938
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1965
 #, fuzzy, kde-format
 msgid "Brush speed smoothing: {n} sample"
 msgid_plural "Brush speed smoothing: {n} samples"
 msgstr[0] "Thiết lập"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:1945
+#: libs/ui/dialogs/kis_dlg_preferences.cc:1972
 #, fuzzy, kde-format
 msgid "Pen tilt direction offset: "
 msgstr "Trình chọn &màu"
 
 #. i18n: ectx: property (suffix), widget (KisIntParseSpinBox, intSwapSize)
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2043
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2070
 #: libs/ui/forms/wdgperformancesettings.ui:214
 #, kde-format
 msgid " GiB"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2064
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2091
 #: libs/ui/dialogs/KisDlgConfigureCumulativeUndo.cpp:59
 #: libs/ui/dialogs/KisDlgConfigureCumulativeUndo.cpp:81
 #: libs/ui/dialogs/KisDlgConfigureCumulativeUndo.cpp:93
@@ -27965,31 +27963,79 @@ msgctxt "suffix for \"seconds\""
 msgid " sec"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2067
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2094
 #, kde-format
 msgid " fps"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2306
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2335
+#, fuzzy, kde-format
+#| msgid "Default"
+msgctxt "@item:inlistbox"
+msgid "Default"
+msgstr "Mặc định"
+
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2336
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "X11 (stable)"
+msgstr ""
+
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2339
+#, kde-format
+msgctxt "@item:tooltip"
+msgid ""
+"Stable, has proper tablet support, but may lack color management when "
+"working on a Wayland desktop via XWayland compatibility layer."
+msgstr ""
+
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2342
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Wayland (experimental)"
+msgstr ""
+
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2345
+#, kde-format
+msgctxt "@item:tooltip"
+msgid ""
+"Experimental, may have issues with tablet support, has correct color "
+"management on Wayland desktop, required for HDR support."
+msgstr ""
+
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2369
+#, fuzzy, kde-format
+#| msgid "Unknown"
+msgctxt "display protocol"
+msgid "Unknown"
+msgstr "Không rõ"
+
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2380
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "<p>Selects a preferred display protocol. Needs restart.</p>"
+msgstr ""
+
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2396
 #, fuzzy, kde-format
 #| msgid "OpenGL"
 msgctxt "canvas renderer"
 msgid "OpenGL"
 msgstr "OpenGL"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2307
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2397
 #, kde-format
 msgctxt "canvas renderer"
 msgid "Software Renderer (very slow)"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2311
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2401
 #, kde-format
 msgctxt "canvas renderer"
 msgid "Direct3D 11 via ANGLE"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2312
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2402
 #, fuzzy, kde-format
 #| msgctxt "canvas renderer"
 #| msgid "OpenGL ES"
@@ -27997,51 +28043,51 @@ msgctxt "canvas renderer"
 msgid "OpenGL via ANGLE"
 msgstr "OpenGL ES"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2314
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2404
 #, kde-format
 msgctxt "canvas renderer"
 msgid "OpenGL ES"
 msgstr "OpenGL ES"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2321
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2411
 #, fuzzy, kde-format
 #| msgid "Unknown"
 msgctxt "canvas renderer"
 msgid "Unknown"
 msgstr "Không rõ"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2341
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2431
 #, fuzzy, kde-format
 #| msgid "Auto"
 msgctxt "canvas renderer"
 msgid "Auto (%1)"
 msgstr "Tự động"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2400
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2490
 #, fuzzy, kde-format
 msgctxt "@item:inlistbox"
 msgid "GLX (current)"
 msgstr "Laurent Montel"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2401
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2491
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "GLX"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2402
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2492
 #, fuzzy, kde-format
 msgctxt "@item:inlistbox"
 msgid "EGL (current)"
 msgstr "Laurent Montel"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2403
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2493
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "EGL"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2409
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2499
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -28049,78 +28095,78 @@ msgid ""
 "switching between EGL and GLX</p>"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2449
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2539
 #, fuzzy, kde-format
 msgid "Display Id: %1"
 msgstr "Hiển thị"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2450
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2540
 #, kde-format
 msgid "Display Name: %1 %2"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2451
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2541
 #, fuzzy, kde-format
 msgid "Min Luminance: %1"
 msgstr "Khoảng cách:"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2452
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2542
 #, fuzzy, kde-format
 msgid "Max Luminance: %1"
 msgstr "Khoảng cách:"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2453
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2543
 #, kde-format
 msgid "Max Full Frame Luminance: %1"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2454
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2544
 #, kde-format
 msgid "Red Primary: %1, %2"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2455
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2545
 #, kde-format
 msgid "Green Primary: %1, %2"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2456
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2546
 #, kde-format
 msgid "Blue Primary: %1, %2"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2457
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2547
 #, fuzzy, kde-format
 msgid "White Point: %1, %2"
 msgstr "tuỳ chọn"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2638
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2746
 #, kde-format
 msgid "<b>Warning:</b> current display doesn't support HDR rendering"
 msgstr ""
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2761
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2869
 #, fuzzy, kde-format
 msgid "Configure Krita"
 msgstr "Cấu hình %1"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2778
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2886
 #, fuzzy, kde-format
 msgid "Keyboard Shortcuts"
 msgstr "Xuất Tài liệu Ra"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2780
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2888
 #: libs/widgetutils/xmlgui/KisShortcutsEditor_p.cpp:282
 #, fuzzy, kde-format
 msgid "Shortcuts"
 msgstr "Gắn vào Lưới"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2790
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2898
 #, fuzzy, kde-format
 msgid "Canvas Input Settings"
 msgstr "Thiết lập Màu"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2791
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2899
 #, fuzzy, kde-format
 msgid "Canvas Input"
 msgstr "Tải lại Canvas"
@@ -28128,76 +28174,76 @@ msgstr "Tải lại Canvas"
 #. i18n: ectx: attribute (title), widget (QWidget, Display)
 #. i18n: ectx: property (windowTitle), widget (QWidget, WdgDisplaySettings)
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_6)
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2798
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2800
-#: libs/ui/forms/wdgcolorsettings.ui:172 libs/ui/forms/wdgdisplaysettings.ui:24
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2906
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2908
+#: libs/ui/forms/wdgcolorsettings.ui:195 libs/ui/forms/wdgdisplaysettings.ui:24
 #: plugins/dockers/advancedcolorselector/wdg_color_selector_settings.ui:444
 #: plugins/dockers/svgcollectiondocker/SvgSymbolCollectionDocker.cpp:234
 #, kde-format
 msgid "Display"
 msgstr "Hiển thị"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2808
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2916
 #: plugins/dockers/logdocker/LogDockerDock.cpp:324
 #, kde-format
 msgid "Color Management"
 msgstr "Quản lí màu"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2810
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2918
 #, fuzzy, kde-format
 #| msgid "Color"
 msgctxt "Label of color as in Color Management"
 msgid "Color"
 msgstr "Màu"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2818
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2820
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2926
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2928
 #: plugins/dockers/logdocker/LogDockerDock.cpp:320
 #, fuzzy, kde-format
 msgid "Performance"
 msgstr "Tốc độ"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2828
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2936
 #, fuzzy, kde-format
 msgid "Tablet settings"
 msgstr "Thiết lập Màu"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2830
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2938
 #, fuzzy, kde-format
 msgid "Tablet"
 msgstr "Kích hoạt"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2838
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2946
 #, fuzzy, kde-format
 msgid "Canvas-only settings"
 msgstr "Thiết lập Màu"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2840
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2948
 #, fuzzy, kde-format
 msgid "Canvas-only"
 msgstr "Màu giấy:"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2848
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2850
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2956
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2958
 #, fuzzy, kde-format
 #| msgid "Open palette"
 msgid "Pop-up Palette"
 msgstr "Mở bảng màu"
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2858
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2966
 #, fuzzy, kde-format
 msgctxt "@title:tab Author page"
 msgid "Author"
 msgstr "Tác giả "
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2860
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2968
 #: libs/ui/KoDocumentInfoDlg.cpp:114
 #: plugins/python/comics_project_management_tools/exporters/CPMT_EPUB_exporter.py:234
 #, kde-format
 msgid "Author"
 msgstr "Tác giả "
 
-#: libs/ui/dialogs/kis_dlg_preferences.cc:2867
+#: libs/ui/dialogs/kis_dlg_preferences.cc:2975
 #, fuzzy, kde-format
 msgctxt "@action:button"
 msgid "Restore Defaults"
@@ -29351,7 +29397,7 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QRadioButton, radioPerceptual)
 #. i18n: ectx: property (text), item, widget (KComboBox, cmbMonitorIntent)
-#: libs/ui/forms/wdgapplyprofile.ui:100 libs/ui/forms/wdgcolorsettings.ui:198
+#: libs/ui/forms/wdgapplyprofile.ui:100 libs/ui/forms/wdgcolorsettings.ui:221
 #: libs/ui/forms/wdgconvertcolorspace.ui:55
 #: libs/ui/widgets/kis_advanced_color_space_selector.cc:491
 #, kde-format
@@ -29402,7 +29448,7 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QRadioButton, radioSaturation)
 #. i18n: ectx: property (text), item, widget (KComboBox, cmbMonitorIntent)
-#: libs/ui/forms/wdgapplyprofile.ui:120 libs/ui/forms/wdgcolorsettings.ui:208
+#: libs/ui/forms/wdgapplyprofile.ui:120 libs/ui/forms/wdgcolorsettings.ui:231
 #: libs/ui/forms/wdgconvertcolorspace.ui:99
 #: libs/ui/widgets/kis_advanced_color_space_selector.cc:500
 #, fuzzy, kde-format
@@ -29476,11 +29522,11 @@ msgstr "Thiết lập Màu"
 msgid "Use Default color model for new images"
 msgstr "Mô hình màu mặc định cho ảnh mới:"
 
-#. i18n: ectx: property (title), widget (QGroupBox, grpPasteFrom)
 #. i18n: ectx: property (title), widget (QGroupBox, grpPasteBehaviour)
-#: libs/ui/forms/wdgcolorsettings.ui:77 libs/ui/forms/wdggeneralsettings.ui:250
-#, kde-format
-msgid "When Pasting Into Krita From Other Applications"
+#: libs/ui/forms/wdgcolorsettings.ui:77
+#, fuzzy, kde-format
+#| msgid "When Pasting Into Krita From Other Applications"
+msgid "When pasting into Krita from other applications"
 msgstr "Khi dán từ các ứng dụng khác vào Krita"
 
 #. i18n: ectx: property (text), widget (QRadioButton, radioPasteWeb)
@@ -29537,34 +29583,53 @@ msgstr ""
 msgid "Color profile for imported EXR files:"
 msgstr ""
 
+#. i18n: ectx: property (title), widget (QGroupBox, grpPickedColorColorSpace)
+#: libs/ui/forms/wdgcolorsettings.ui:171
+#, fuzzy, kde-format
+#| msgid "When Pasting Into Krita From Other Applications"
+msgid "When picking color from other applications"
+msgstr "Khi dán từ các ứng dụng khác vào Krita"
+
+#. i18n: ectx: property (text), widget (QRadioButton, radioAssumeSRgb)
+#: libs/ui/forms/wdgcolorsettings.ui:177
+#, kde-format
+msgid "Assume sRGB (recommended)"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QRadioButton, radioAssumeRec709G22)
+#: libs/ui/forms/wdgcolorsettings.ui:184
+#, kde-format
+msgid "Assume Rec 709 with gamma 2.2 (may be necessary for some desktops)"
+msgstr ""
+
 #. i18n: ectx: property (toolTip), widget (QLabel, lblRenderingIntent)
-#: libs/ui/forms/wdgcolorsettings.ui:178
+#: libs/ui/forms/wdgcolorsettings.ui:201
 #, kde-format
 msgid "The icm profile for your calibrated monitor"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, lblRenderingIntent)
-#: libs/ui/forms/wdgcolorsettings.ui:181
+#: libs/ui/forms/wdgcolorsettings.ui:204
 #, fuzzy, kde-format
 msgid "&Rendering intent:"
 msgstr "Ý định &vẽ:"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, cmbMonitorIntent)
-#: libs/ui/forms/wdgcolorsettings.ui:203
+#: libs/ui/forms/wdgcolorsettings.ui:226
 #: libs/ui/widgets/kis_advanced_color_space_selector.cc:494
 #, kde-format
 msgid "Relative Colorimetric"
 msgstr "Đo màu tương đối"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, cmbMonitorIntent)
-#: libs/ui/forms/wdgcolorsettings.ui:213
+#: libs/ui/forms/wdgcolorsettings.ui:236
 #: libs/ui/widgets/kis_advanced_color_space_selector.cc:497
 #, kde-format
 msgid "Absolute Colorimetric"
 msgstr "Đo màu tuyệt đối"
 
 #. i18n: ectx: property (text), widget (QPushButton, bnAddColorProfile)
-#: libs/ui/forms/wdgcolorsettings.ui:237
+#: libs/ui/forms/wdgcolorsettings.ui:260
 #: libs/ui/widgets/kis_advanced_color_space_selector.cc:67
 #: libs/ui/widgets/kis_color_space_selector.cc:55
 #, fuzzy, kde-format
@@ -29572,14 +29637,14 @@ msgid "Import profile"
 msgstr "Xoá điểm"
 
 #. i18n: ectx: attribute (title), widget (QWidget, SoftProofing)
-#: libs/ui/forms/wdgcolorsettings.ui:258
+#: libs/ui/forms/wdgcolorsettings.ui:281
 #, fuzzy, kde-format
 #| msgid "Postprocessing"
 msgid "Soft Proofing"
 msgstr "Hậu xử lí"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: libs/ui/forms/wdgcolorsettings.ui:264
+#: libs/ui/forms/wdgcolorsettings.ui:287
 #, kde-format
 msgid "Note: these are the default proofing settings for new images."
 msgstr ""
@@ -29842,27 +29907,40 @@ msgstr "Thêm vào Các chổi được định sẵn"
 msgid "Canvas Acceleration"
 msgstr "Điền toàn bộ phần chọn"
 
+#. i18n: ectx: property (text), widget (QLabel, lblPreferredDisplayProtocol)
+#: libs/ui/forms/wdgdisplaysettings.ui:54
+#, fuzzy, kde-format
+msgid "Preferred display protocol:"
+msgstr "sửa định sẵn"
+
+#. i18n: ectx: property (text), widget (QLabel, lblCurrentDisplayProtocol)
+#: libs/ui/forms/wdgdisplaysettings.ui:71
+#, fuzzy, kde-format
+#| msgid "Current layer"
+msgid "Current display protocol:"
+msgstr "Lớp hiện tại"
+
 #. i18n: ectx: property (title), widget (QGroupBox, grpOpenGL)
-#: libs/ui/forms/wdgdisplaysettings.ui:58
+#: libs/ui/forms/wdgdisplaysettings.ui:93
 #, fuzzy, kde-format
 #| msgid "Fill entire selection"
 msgid "Canvas &Graphics Acceleration"
 msgstr "Điền toàn bộ phần chọn"
 
 #. i18n: ectx: property (text), widget (QLabel, label_6)
-#: libs/ui/forms/wdgdisplaysettings.ui:67
+#: libs/ui/forms/wdgdisplaysettings.ui:102
 #, fuzzy, kde-format
 msgid "Current Renderer:"
 msgstr "sửa định sẵn"
 
 #. i18n: ectx: property (text), widget (QLabel, lblPreferredRenderer)
-#: libs/ui/forms/wdgdisplaysettings.ui:90
+#: libs/ui/forms/wdgdisplaysettings.ui:125
 #, fuzzy, kde-format
 msgid "Preferred Renderer (needs restart):"
 msgstr "Krita"
 
 #. i18n: ectx: property (text), widget (QLabel, lblPreferredXcbGlApi)
-#: libs/ui/forms/wdgdisplaysettings.ui:111
+#: libs/ui/forms/wdgdisplaysettings.ui:146
 #, fuzzy, kde-format
 msgid ""
 "Preferred openGL interface\n"
@@ -29870,37 +29948,37 @@ msgid ""
 msgstr "Krita"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: libs/ui/forms/wdgdisplaysettings.ui:127
+#: libs/ui/forms/wdgdisplaysettings.ui:162
 #, fuzzy, kde-format
 msgid "Scaling Mode:"
 msgstr "Chế độ chân dung"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cmbFilterMode)
-#: libs/ui/forms/wdgdisplaysettings.ui:152
+#: libs/ui/forms/wdgdisplaysettings.ui:187
 #, fuzzy, kde-format
 msgid "Bilinear Filtering"
 msgstr "Độ phân giải:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cmbFilterMode)
-#: libs/ui/forms/wdgdisplaysettings.ui:157
+#: libs/ui/forms/wdgdisplaysettings.ui:192
 #, fuzzy, kde-format
 msgid "Trilinear Filtering"
 msgstr "Cảm biến liên tiếp khu vực màu"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cmbFilterMode)
-#: libs/ui/forms/wdgdisplaysettings.ui:162
+#: libs/ui/forms/wdgdisplaysettings.ui:197
 #, fuzzy, kde-format
 msgid "High Quality Filtering"
 msgstr "Độ phân giải:"
 
 #. i18n: ectx: property (text), widget (QLabel, lblAssistantsDrawMode)
-#: libs/ui/forms/wdgdisplaysettings.ui:176
+#: libs/ui/forms/wdgdisplaysettings.ui:211
 #, fuzzy, kde-format
 msgid "Assistants Mode:"
 msgstr "Khoảng cách:"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, cmbAssistantsDrawMode)
-#: libs/ui/forms/wdgdisplaysettings.ui:193
+#: libs/ui/forms/wdgdisplaysettings.ui:228
 #, kde-format
 msgid ""
 "<html><head/><body><p>Can be used to troubleshoot performance or artifacting "
@@ -29910,25 +29988,25 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cmbAssistantsDrawMode)
-#: libs/ui/forms/wdgdisplaysettings.ui:200
+#: libs/ui/forms/wdgdisplaysettings.ui:235
 #, kde-format
 msgid "Direct (Recommended)"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cmbAssistantsDrawMode)
-#: libs/ui/forms/wdgdisplaysettings.ui:205
+#: libs/ui/forms/wdgdisplaysettings.ui:240
 #, fuzzy, kde-format
 msgid "Pixmap Cache"
 msgstr "Layer"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, cmbAssistantsDrawMode)
-#: libs/ui/forms/wdgdisplaysettings.ui:210
+#: libs/ui/forms/wdgdisplaysettings.ui:245
 #, kde-format
 msgid "Large Pixmap Cache"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, chkUseTextureBuffer)
-#: libs/ui/forms/wdgdisplaysettings.ui:224
+#: libs/ui/forms/wdgdisplaysettings.ui:259
 #, kde-format
 msgid ""
 "<html><head/><body><p>Use Texture Buffering. This can be faster on some GPU/"
@@ -29937,71 +30015,71 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkUseTextureBuffer)
-#: libs/ui/forms/wdgdisplaysettings.ui:227
+#: libs/ui/forms/wdgdisplaysettings.ui:262
 #, kde-format
 msgid "Use texture buffer"
 msgstr ""
 
 #. i18n: ectx: attribute (title), widget (QWidget, HDR)
-#: libs/ui/forms/wdgdisplaysettings.ui:261
+#: libs/ui/forms/wdgdisplaysettings.ui:296
 #, fuzzy, kde-format
 #| msgid "Settings"
 msgid "HDR Settings"
 msgstr "Thiết lập"
 
 #. i18n: ectx: property (text), widget (QLabel, lblCurrentDisplayFormat)
-#: libs/ui/forms/wdgdisplaysettings.ui:267
+#: libs/ui/forms/wdgdisplaysettings.ui:302
 #, fuzzy, kde-format
 #| msgid "Current layer"
 msgid "Current Display Format"
 msgstr "Lớp hiện tại"
 
 #. i18n: ectx: property (text), widget (QLabel, label_7)
-#: libs/ui/forms/wdgdisplaysettings.ui:274
+#: libs/ui/forms/wdgdisplaysettings.ui:309
 #, fuzzy, kde-format
 msgid "Display Format:"
 msgstr "Hiển thị"
 
 #. i18n: ectx: property (text), widget (QLabel, lblCurrentRootSurfaceFormat)
-#: libs/ui/forms/wdgdisplaysettings.ui:281
+#: libs/ui/forms/wdgdisplaysettings.ui:316
 #, fuzzy, kde-format
 msgid "Current Surface Value"
 msgstr "sửa định sẵn"
 
 #. i18n: ectx: property (text), widget (QLabel, label_5)
-#: libs/ui/forms/wdgdisplaysettings.ui:288
+#: libs/ui/forms/wdgdisplaysettings.ui:323
 #, fuzzy, kde-format
 msgid "Current Output Format:"
 msgstr "sửa định sẵn"
 
 #. i18n: ectx: property (text), widget (QLabel, label_9)
-#: libs/ui/forms/wdgdisplaysettings.ui:298
+#: libs/ui/forms/wdgdisplaysettings.ui:333
 #, fuzzy, kde-format
 msgid "Preferred Output Format:"
 msgstr "sửa định sẵn"
 
 #. i18n: ectx: attribute (title), widget (QWidget, CanvasDecoration)
-#: libs/ui/forms/wdgdisplaysettings.ui:326
+#: libs/ui/forms/wdgdisplaysettings.ui:361
 #, fuzzy, kde-format
 #| msgid "Fill entire selection"
 msgid "Canvas Decorations"
 msgstr "Điền toàn bộ phần chọn"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
-#: libs/ui/forms/wdgdisplaysettings.ui:332
+#: libs/ui/forms/wdgdisplaysettings.ui:367
 #, fuzzy, kde-format
 msgid "Transparency Checkerboard:"
 msgstr "Kiểm tra trong suốt"
 
 #. i18n: ectx: property (text), widget (QLabel, label_4)
-#: libs/ui/forms/wdgdisplaysettings.ui:338
+#: libs/ui/forms/wdgdisplaysettings.ui:373
 #, fuzzy, kde-format
 #| msgid "Color"
 msgid "Color 1:"
 msgstr "Màu"
 
 #. i18n: ectx: property (text), widget (QLabel, label_10)
-#: libs/ui/forms/wdgdisplaysettings.ui:365
+#: libs/ui/forms/wdgdisplaysettings.ui:400
 #, fuzzy, kde-format
 #| msgid "Color:"
 msgid "Color 2:"
@@ -30013,25 +30091,25 @@ msgstr "Màu:"
 #. i18n: ectx: property (text), widget (QLabel, pageSizeLabel)
 #. i18n: ectx: property (text), widget (QLabel, labelSize)
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: libs/ui/forms/wdgdisplaysettings.ui:372 libs/ui/kis_paintop_box.cc:269
+#: libs/ui/forms/wdgdisplaysettings.ui:407 libs/ui/kis_paintop_box.cc:269
 #: libs/ui/kis_paintop_box.cc:276
 #: plugins/dockers/storyboarddocker/wdgexportstoryboard.ui:50
 #: plugins/generators/pattern/wdgpatternoptions.ui:248
 #: plugins/generators/screentone/KisScreentoneConfigWidget.ui:414
 #: plugins/paintops/libpaintop/forms/wdgpredefinedbrushchooser.ui:172
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1969
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1979
 #, fuzzy, kde-format
 msgid "Size:"
 msgstr "kết nối"
 
 #. i18n: ectx: property (text), widget (QLabel, lblCanvasBorderColor)
-#: libs/ui/forms/wdgdisplaysettings.ui:395
+#: libs/ui/forms/wdgdisplaysettings.ui:430
 #, fuzzy, kde-format
 msgid "Canvas Border Color:"
 msgstr "Màu giấy:"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_2)
-#: libs/ui/forms/wdgdisplaysettings.ui:415
+#: libs/ui/forms/wdgdisplaysettings.ui:450
 #, fuzzy, kde-format
 #| msgid "Pixel width"
 msgid "Pixel Grid:"
@@ -30047,7 +30125,7 @@ msgstr "Chiều rộng điểm ảnh"
 #. i18n: ectx: property (text), widget (QLabel, label_15)
 #. i18n: ectx: property (text), widget (QLabel, textLabel1)
 #. i18n: ectx: property (text), widget (QLabel, label_20)
-#: libs/ui/forms/wdgdisplaysettings.ui:421 libs/ui/layerstyles/WdgStroke.ui:163
+#: libs/ui/forms/wdgdisplaysettings.ui:456 libs/ui/layerstyles/WdgStroke.ui:163
 #: libs/ui/widgets/KoFillConfigWidget.ui:176
 #: plugins/dockers/advancedcolorselector/wdg_color_selector_settings.ui:220
 #: plugins/filters/colors/wdgcolortoalphabase.ui:44
@@ -30061,7 +30139,7 @@ msgid "Color:"
 msgstr "Màu:"
 
 #. i18n: ectx: property (text), widget (QLabel, gridThresholdLabel)
-#: libs/ui/forms/wdgdisplaysettings.ui:438
+#: libs/ui/forms/wdgdisplaysettings.ui:473
 #, fuzzy, kde-format
 msgid "Start showing at:"
 msgstr "Bắt đầu ghi macro"
@@ -30084,7 +30162,7 @@ msgstr "Bắt đầu ghi macro"
 #. i18n: ectx: property (suffix), widget (KisSliderSpinBox, modularMATreeLearningPercent)
 #. i18n: ectx: property (suffix), widget (KisDoubleSliderSpinBox, spbScaleWidth)
 #. i18n: ectx: property (suffix), widget (KisDoubleSliderSpinBox, spbScaleHeight)
-#: libs/ui/forms/wdgdisplaysettings.ui:445
+#: libs/ui/forms/wdgdisplaysettings.ui:480
 #: libs/ui/layerstyles/wdgInnerGlow.ui:220
 #: libs/ui/layerstyles/wdgInnerGlow.ui:322
 #: libs/ui/layerstyles/wdgInnerGlow.ui:351
@@ -30125,74 +30203,74 @@ msgid "%"
 msgstr "%"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_3)
-#: libs/ui/forms/wdgdisplaysettings.ui:458
+#: libs/ui/forms/wdgdisplaysettings.ui:493
 #, fuzzy, kde-format
 msgid "Selection Overlay:"
 msgstr "Phần chọn"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
-#: libs/ui/forms/wdgdisplaysettings.ui:470
+#: libs/ui/forms/wdgdisplaysettings.ui:505
 #, fuzzy, kde-format
 msgid "Outline opacity:"
 msgstr "Phần chọn"
 
 #. i18n: ectx: property (text), widget (QLabel, label_12)
-#: libs/ui/forms/wdgdisplaysettings.ui:483
+#: libs/ui/forms/wdgdisplaysettings.ui:518
 #, fuzzy, kde-format
 msgid "Overlay color:"
 msgstr "Phủ"
 
 #. i18n: ectx: property (text), widget (QLabel, label_3)
-#: libs/ui/forms/wdgdisplaysettings.ui:503
+#: libs/ui/forms/wdgdisplaysettings.ui:538
 #, fuzzy, kde-format
 msgid "Overlay opacity:"
 msgstr "Độ đậm đặc của hình xem trước:"
 
 #. i18n: ectx: attribute (title), widget (QWidget, Miscellaneous)
-#: libs/ui/forms/wdgdisplaysettings.ui:524
+#: libs/ui/forms/wdgdisplaysettings.ui:559
 #: libs/ui/forms/wdggeneralsettings.ui:1364
 #, kde-format
 msgid "Miscellaneous"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, hideScrollbars)
-#: libs/ui/forms/wdgdisplaysettings.ui:543
+#: libs/ui/forms/wdgdisplaysettings.ui:578
 #, fuzzy, kde-format
 msgid "Hide Canvas Scrollbars"
 msgstr "&Công cụ"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkCurveAntialiasing)
-#: libs/ui/forms/wdgdisplaysettings.ui:553
+#: libs/ui/forms/wdgdisplaysettings.ui:588
 #, fuzzy, kde-format
 msgid "Enable curve anti-aliasing"
 msgstr "Khử răng cưa"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkHidePopups)
-#: libs/ui/forms/wdgdisplaysettings.ui:560
+#: libs/ui/forms/wdgdisplaysettings.ui:595
 #, kde-format
 msgid "Hide layer thumbnail popup"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkChannelsAsColor)
-#: libs/ui/forms/wdgdisplaysettings.ui:567
+#: libs/ui/forms/wdgdisplaysettings.ui:602
 #, fuzzy, kde-format
 msgid "Color channels in color"
 msgstr "Trình chọn &màu"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkSelectionOutlineAntialiasing)
-#: libs/ui/forms/wdgdisplaysettings.ui:577
+#: libs/ui/forms/wdgdisplaysettings.ui:612
 #, fuzzy, kde-format
 msgid "Enable selection outline anti-aliasing"
 msgstr "Khử răng cưa"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, chkMoving)
-#: libs/ui/forms/wdgdisplaysettings.ui:584
+#: libs/ui/forms/wdgdisplaysettings.ui:619
 #, kde-format
 msgid "If checked, the checkers will move when scrolling the canvas."
 msgstr ""
 
 #. i18n: ectx: property (whatsThis), widget (QCheckBox, chkMoving)
-#: libs/ui/forms/wdgdisplaysettings.ui:587
+#: libs/ui/forms/wdgdisplaysettings.ui:622
 #, kde-format
 msgid ""
 "Determines whether the checks will stay put or whether they will scroll "
@@ -30200,7 +30278,7 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkMoving)
-#: libs/ui/forms/wdgdisplaysettings.ui:590
+#: libs/ui/forms/wdgdisplaysettings.ui:625
 #, kde-format
 msgid "&Move checkers when scrolling"
 msgstr ""
@@ -30556,6 +30634,12 @@ msgstr "Mẫu mặc định:"
 #, fuzzy, kde-format
 msgid "Pasting"
 msgstr "In ấn"
+
+#. i18n: ectx: property (title), widget (QGroupBox, grpPasteFrom)
+#: libs/ui/forms/wdggeneralsettings.ui:250
+#, kde-format
+msgid "When Pasting Into Krita From Other Applications"
+msgstr "Khi dán từ các ứng dụng khác vào Krita"
 
 #. i18n: ectx: property (text), widget (QRadioButton, btnDownload)
 #: libs/ui/forms/wdggeneralsettings.ui:256
@@ -31402,7 +31486,7 @@ msgstr "&Xoay"
 #: plugins/paintops/gridbrush/wdggridoptions.ui:75
 #: plugins/paintops/hairy/wdgbristleoptions.ui:134
 #: plugins/paintops/libpaintop/forms/wdgBrushSizeOptions.ui:121
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2123
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2133
 #, fuzzy, kde-format
 msgid "Scale:"
 msgstr "&Phóng"
@@ -31554,7 +31638,7 @@ msgstr "Xanh nước biển:"
 #. i18n: ectx: property (text), widget (QLabel, label_shearX)
 #: libs/ui/forms/wdgimageproperties.ui:510
 #: plugins/tools/tool_transform2/wdg_tool_transform.ui:1047
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1145
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1155
 #, fuzzy, kde-format
 #| msgid "Fax:"
 msgid "x:"
@@ -31574,7 +31658,7 @@ msgstr "Đỏ:"
 #. i18n: ectx: property (text), widget (QLabel, label_shearY)
 #: libs/ui/forms/wdgimageproperties.ui:524
 #: plugins/tools/tool_transform2/wdg_tool_transform.ui:1095
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1186
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1196
 #, fuzzy, kde-format
 msgid "y:"
 msgstr "Khoá:"
@@ -33489,7 +33573,7 @@ msgstr "&Bó buộc tỉ lệ"
 #. i18n: ectx: property (title), widget (QGroupBox, grpAngle)
 #: libs/ui/imagesize/wdg_canvassize.ui:148
 #: plugins/extensions/offsetimage/wdg_offsetimage.ui:24
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1867
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1877
 #, fuzzy, kde-format
 msgid "Offset"
 msgstr "Khoảng cách"
@@ -35333,7 +35417,7 @@ msgstr "&Hiện"
 #: plugins/generators/screentone/KisScreentoneConfigWidget.ui:529
 #: plugins/paintops/libpaintop/forms/wdgpredefinedbrushchooser.ui:165
 #: plugins/tools/basictools/wdgmultihandtool.ui:129
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2058
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2068
 #, fuzzy, kde-format
 msgid "Rotation:"
 msgstr "Xoay"
@@ -35359,7 +35443,7 @@ msgstr "Độ đậm đặc:"
 
 #. i18n: ectx: property (text), widget (QLabel, lblFlow)
 #: libs/ui/kis_paintop_box.cc:275
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2016
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2026
 #, fuzzy, kde-format
 msgid "Flow:"
 msgstr "&Hiện"
@@ -36677,19 +36761,19 @@ msgstr "Xuất"
 msgid "Saving As"
 msgstr "Định dạng trang"
 
-#: libs/ui/KisMainWindow.cpp:2136
+#: libs/ui/KisMainWindow.cpp:2132
 #, fuzzy, kde-format
 msgid "Layers/Masks"
 msgstr "Lưu lớp thành ảnh..."
 
-#: libs/ui/KisMainWindow.cpp:2162
+#: libs/ui/KisMainWindow.cpp:2158
 #: plugins/extensions/resourcemanager/dlg_bundle_manager.cpp:201
 #: plugins/extensions/resourcemanager/dlg_bundle_manager.cpp:365
 #, kde-format
 msgid "You don't have any resource bundles enabled."
 msgstr ""
 
-#: libs/ui/KisMainWindow.cpp:2166
+#: libs/ui/KisMainWindow.cpp:2162
 #, kde-format
 msgid ""
 "\n"
@@ -36697,7 +36781,7 @@ msgid ""
 "presets before continuing.\n"
 msgstr ""
 
-#: libs/ui/KisMainWindow.cpp:2176
+#: libs/ui/KisMainWindow.cpp:2172
 #: plugins/extensions/resourcemanager/dlg_bundle_manager.cpp:211
 #: plugins/extensions/resourcemanager/dlg_bundle_manager.cpp:377
 #, kde-format
@@ -36706,7 +36790,7 @@ msgid ""
 "Only your local resources are available."
 msgstr ""
 
-#: libs/ui/KisMainWindow.cpp:2315 libs/ui/KisMainWindow.cpp:2395
+#: libs/ui/KisMainWindow.cpp:2309 libs/ui/KisMainWindow.cpp:2389
 #, fuzzy, kde-format
 msgid ""
 "Could not finish import animation:\n"
@@ -36715,59 +36799,59 @@ msgstr ""
 "Không thể mở\n"
 "%1"
 
-#: libs/ui/KisMainWindow.cpp:2376
+#: libs/ui/KisMainWindow.cpp:2370
 #, fuzzy, kde-format
 msgid "Failed to create new document. Animation import aborted."
 msgstr "Tạo layer mới"
 
-#: libs/ui/KisMainWindow.cpp:2822
+#: libs/ui/KisMainWindow.cpp:2820
 #, fuzzy, kde-format
 msgctxt "@action:inmenu"
 msgid "&Import Workspace..."
 msgstr "Không gian màu"
 
-#: libs/ui/KisMainWindow.cpp:2837
+#: libs/ui/KisMainWindow.cpp:2835
 #, fuzzy, kde-format
 msgctxt "@action:inmenu"
 msgid "&New Workspace..."
 msgstr "Không gian màu"
 
-#: libs/ui/KisMainWindow.cpp:2842
+#: libs/ui/KisMainWindow.cpp:2840
 #, fuzzy, kde-format
 msgctxt "@title:window"
 msgid "New Workspace..."
 msgstr "Không gian màu"
 
-#: libs/ui/KisMainWindow.cpp:2886
+#: libs/ui/KisMainWindow.cpp:2884
 #, fuzzy, kde-format
 msgid "&%1 %2"
 msgstr "%1%"
 
-#: libs/ui/KisMainWindow.cpp:2889
+#: libs/ui/KisMainWindow.cpp:2887
 #, fuzzy, kde-format
 msgid "%1 %2"
 msgstr "%1%"
 
-#: libs/ui/KisMainWindow.cpp:3061
+#: libs/ui/KisMainWindow.cpp:3059
 #, kde-format
 msgid ""
 "The Krita LittleCMS color management plugin is not installed. Krita will "
 "quit now."
 msgstr ""
 
-#: libs/ui/KisMainWindow.cpp:3077
+#: libs/ui/KisMainWindow.cpp:3075
 #, fuzzy, kde-format
 msgctxt "@title:window"
 msgid "Installation error"
 msgstr "Lỗi khi tạo lớp"
 
-#: libs/ui/KisMainWindow.cpp:3190
+#: libs/ui/KisMainWindow.cpp:3188
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Themes"
 msgstr ""
 
-#: libs/ui/KisMainWindow.cpp:3276
+#: libs/ui/KisMainWindow.cpp:3273
 #, fuzzy, kde-format
 msgid "Expanding Spacer"
 msgstr "Đổ dốc màu tự chọn"
@@ -39518,7 +39602,7 @@ msgid ""
 "to return to the settings dialog."
 msgstr ""
 
-#: libs/ui/widgets/kis_custom_image_widget.cc:457
+#: libs/ui/widgets/kis_custom_image_widget.cc:456
 #: plugins/dockers/logdocker/LogDockerDock.cpp:228
 #, fuzzy, kde-format
 msgid ""
@@ -39526,7 +39610,7 @@ msgid ""
 "Reason: %2."
 msgstr "Chọn véctơ"
 
-#: libs/ui/widgets/kis_custom_image_widget.cc:559
+#: libs/ui/widgets/kis_custom_image_widget.cc:558
 #, kde-format
 msgctxt ""
 "arg1: width. arg2: height. arg3: colorspace name. arg4: size of a channel in "
@@ -40444,7 +40528,7 @@ msgstr "Nút ấn"
 #: plugins/dockers/widegamutcolorselector/WdgWGSelectorSettings.ui:646
 #: plugins/dockers/widegamutcolorselector/WdgWGSelectorSettings.ui:824
 #: plugins/extensions/clonesarray/wdg_clonesarray.ui:219
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2370
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2380
 #, kde-format
 msgid "Rows:"
 msgstr ""
@@ -40459,7 +40543,7 @@ msgstr ""
 #: plugins/dockers/advancedcolorselector/wdg_color_selector_settings.ui:986
 #: plugins/dockers/storyboarddocker/wdgexportstoryboard.ui:296
 #: plugins/extensions/clonesarray/wdg_clonesarray.ui:122
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2360
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2370
 #, fuzzy, kde-format
 msgid "Columns:"
 msgstr "Giá trị"
@@ -40554,39 +40638,39 @@ msgstr "%1:"
 msgid "Color name:"
 msgstr "Không gian màu:"
 
-#: libs/widgets/kis_color_input.cpp:429
+#: libs/widgets/kis_color_input.cpp:424
 #, fuzzy, kde-format
 msgctxt "@label:slider Abbreviation for 'Hue'"
 msgid "H:"
 msgstr "Sắc:"
 
-#: libs/widgets/kis_color_input.cpp:430
+#: libs/widgets/kis_color_input.cpp:425
 #, fuzzy, kde-format
 #| msgid "FPS:"
 msgctxt "@label:slider Abbreviation for 'Saturation'"
 msgid "S:"
 msgstr "FPS:"
 
-#: libs/widgets/kis_color_input.cpp:509
+#: libs/widgets/kis_color_input.cpp:504
 #, kde-format
 msgctxt "@label:slider Abbreviation for 'Lightness' of HSL color model"
 msgid "L:"
 msgstr ""
 
-#: libs/widgets/kis_color_input.cpp:512
+#: libs/widgets/kis_color_input.cpp:507
 #, fuzzy, kde-format
 #| msgid "Y:"
 msgctxt "@label:slider Abbreviation for 'Luma' of HSY color model"
 msgid "Y:"
 msgstr "Y:"
 
-#: libs/widgets/kis_color_input.cpp:515
+#: libs/widgets/kis_color_input.cpp:510
 #, kde-format
 msgctxt "@label:slider Abbreviation for 'Intensity' of HSI color model"
 msgid "I:"
 msgstr ""
 
-#: libs/widgets/kis_color_input.cpp:519
+#: libs/widgets/kis_color_input.cpp:514
 #, kde-format
 msgctxt "@label:slider Abbreviation for 'Value' of HSV color model"
 msgid "V:"
@@ -43158,8 +43242,9 @@ msgid "Zoom vertically"
 msgstr "Phần chọn"
 
 #: plugins/dockers/animation/KisAnimCurvesDocker.cpp:171
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:148
 #, fuzzy, kde-format
-msgid "Onion skins menu"
+msgid "Show Onion skins docker"
 msgstr "&Bó buộc tỉ lệ"
 
 #: plugins/dockers/animation/KisAnimCurvesDocker.cpp:179
@@ -43168,8 +43253,9 @@ msgid "Audio menu"
 msgstr "Đèn sợi đốt chuẩn ISO cho xưởng phim"
 
 #: plugins/dockers/animation/KisAnimCurvesDocker.cpp:187
+#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:247
 #, fuzzy, kde-format
-msgid "Animation settings menu"
+msgid "Duration and timing menu"
 msgstr "Hoạt cảnh"
 
 #: plugins/dockers/animation/KisAnimCurvesDocker.cpp:199
@@ -43261,11 +43347,6 @@ msgstr[0] "Tên lớp:"
 msgid "Animation Timeline"
 msgstr "Hoạt cảnh"
 
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:148
-#, fuzzy, kde-format
-msgid "Show Onion skins docker"
-msgstr "&Bó buộc tỉ lệ"
-
 #: plugins/dockers/animation/KisAnimTimelineDocker.cpp:154
 #, fuzzy, kde-format
 #| msgid "Auto"
@@ -43317,11 +43398,6 @@ msgstr "Giá trị"
 #: plugins/dockers/animation/KisAnimTimelineDocker.cpp:233
 #, fuzzy, kde-format
 msgid "Animation audio menu"
-msgstr "Hoạt cảnh"
-
-#: plugins/dockers/animation/KisAnimTimelineDocker.cpp:247
-#, fuzzy, kde-format
-msgid "duration and timing menu"
 msgstr "Hoạt cảnh"
 
 #: plugins/dockers/animation/KisAnimTimelineDocker.cpp:652
@@ -52927,7 +53003,7 @@ msgstr "Độc lập"
 #. i18n: ectx: property (text), widget (QLabel, labelMode)
 #: plugins/filters/halftone/KisHalftoneConfigWidget.ui:50
 #: plugins/python/highpass/highpass.py:67
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1950
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1960
 #, kde-format
 msgid "Mode:"
 msgstr "Chế độ:"
@@ -54439,7 +54515,7 @@ msgstr "Ngưỡng khử răng cưa:"
 #. i18n: ectx: property (text), widget (QLabel, label)
 #. i18n: ectx: property (text), widget (QLabel, labelReverse)
 #: plugins/generators/gradient/KisGradientGeneratorConfigWidget.ui:139
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2051
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2061
 #, fuzzy, kde-format
 msgid "Reverse:"
 msgstr "Lật ngược"
@@ -55155,8 +55231,8 @@ msgstr "Tăng dần"
 #. i18n: ectx: property (text), widget (QToolButton, liquifySizePressureBox)
 #: plugins/impex/brush/KisWdgOptionsBrush.h:46
 #: plugins/paintops/mypaint/MyPaintSensorPack.h:17
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1976
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2298
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1986
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2308
 #, kde-format
 msgid "Pressure"
 msgstr "Áp lực"
@@ -55187,7 +55263,7 @@ msgstr ""
 #: plugins/paintops/libpaintop/forms/wdgpredefinedbrushchooser.ui:206
 #: plugins/paintops/libpaintop/forms/wdgtextbrush.ui:152
 #: plugins/paintops/roundmarker/kis_roundmarker_option.ui:36
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2326
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2336
 #, fuzzy, kde-format
 msgid "Spacing:"
 msgstr "Để cách:"
@@ -56394,7 +56470,7 @@ msgstr ""
 #. i18n: ectx: property (whatsThis), widget (QFrame, liquifyOptionsLayout)
 #. i18n: ectx: property (toolTip), widget (QTabWidget, advancedParameters)
 #: plugins/impex/jxl/kis_wdg_options_jpegxl.ui:364
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1768
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1778
 #, kde-format
 msgid "<html><head/><body><p><br/></p></body></html>"
 msgstr ""
@@ -59672,7 +59748,7 @@ msgstr "HSV ngược chiều kim đồng hồ"
 #: plugins/paintops/deform/kis_deform_paintop_settings.cpp:143
 #: plugins/paintops/deform/wdgdeformoptions.ui:79
 #: plugins/tools/basictools/wdgmultihandtool.ui:173
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1798
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1808
 #, fuzzy, kde-format
 msgid "Move"
 msgstr "Phương thức"
@@ -60607,7 +60683,7 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QRadioButton, radioWash)
 #. i18n: ectx: property (text), item, widget (QComboBox, buildupModeComboBox)
 #: plugins/paintops/libpaintop/forms/wdgincremental.ui:62
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2287
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2297
 #, fuzzy, kde-format
 msgid "Wash"
 msgstr "Chớp"
@@ -64361,7 +64437,7 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QToolButton, liquifyRotate)
 #: plugins/python/documenttools/tools/rotatetool/rotatetool.py:15
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1823
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1833
 #, fuzzy, kde-format
 msgid "Rotate"
 msgstr "&Xoay"
@@ -64380,7 +64456,7 @@ msgstr "Xoá"
 #. i18n: ectx: property (text), widget (QToolButton, liquifyScale)
 #: plugins/python/documenttools/tools/scaletool/scaletool.py:16
 #: plugins/tools/tool_transform2/wdg_tool_transform.ui:875
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1845
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1855
 #, fuzzy, kde-format
 msgid "Scale"
 msgstr "&Phóng"
@@ -65553,7 +65629,7 @@ msgid "Multibrush Tool"
 msgstr "Công cụ &chổi"
 
 #: plugins/python/workflow_buttons/buttons_settings_dialog.py:41
-#: plugins/tools/tool_transform2/kis_tool_transform.h:374
+#: plugins/tools/tool_transform2/kis_tool_transform.h:375
 #, fuzzy, kde-format
 msgid "Transform Tool"
 msgstr "Biến hình"
@@ -69635,47 +69711,56 @@ msgstr "Đổi tên ảnh"
 msgid "Keep Aspect Ratio"
 msgstr "Lưu Tỉ lệ ngang/dọc"
 
+#. i18n: ectx: property (toolTip), widget (QCheckBox, chkConstrainMovement)
+#. i18n: ectx: property (text), widget (QCheckBox, chkConstrainMovement)
 #: plugins/tools/tool_transform2/kis_tool_transform.cc:141
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1107
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1110
+#, fuzzy, kde-format
+msgid "Constrain Movement"
+msgstr "Xoá đoạn"
+
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:145
 #, kde-format
 msgid "Apply"
 msgstr "Áp dụng"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:429
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:434
 #, fuzzy, kde-format
 msgid "Transform Tool Actions"
 msgstr "Biến hình"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:986
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:993
 #, fuzzy, kde-format
 msgctxt "floating message in transformation tool"
 msgid "Cannot transform locked layers"
 msgstr "Công cụ &xoá"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:992
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:999
 #, fuzzy, kde-format
 msgctxt "floating message in transformation tool"
 msgid "Cannot transform hidden layers"
 msgstr "Công cụ &xoá"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:998
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:1005
 #, fuzzy, kde-format
 msgctxt "floating message in transformation tool"
 msgid "Cannot use transform tool on this set of layers"
 msgstr "Công cụ &xoá"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:1014
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:1022
 #, fuzzy, kde-format
 msgctxt "floating message in transformation tool"
 msgid "Layer type cannot use the transform tool"
 msgstr "Lớp hiện tại"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:1021
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:1029
 #, fuzzy, kde-format
 msgctxt "floating message in transformation tool"
 msgid "Layer type cannot use the transform tool. Use transform mask instead."
 msgstr "Lớp hiện tại"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:1040
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:1050
 #, kde-format
 msgctxt "floating message in transformation tool"
 msgid ""
@@ -69683,20 +69768,20 @@ msgid ""
 "transformation."
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:1053
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:1065
 #, kde-format
 msgctxt "floating message in transformation tool"
 msgid "Selections are not used when editing transform masks "
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:1138
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:1177
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:1150
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:1189
 #, fuzzy, kde-format
 msgctxt "floating message in transformation tool"
 msgid "Cannot transform empty layer "
 msgstr "Công cụ &xoá"
 
-#: plugins/tools/tool_transform2/kis_tool_transform.cc:1164
+#: plugins/tools/tool_transform2/kis_tool_transform.cc:1176
 #, kde-format
 msgctxt "floating message in transformation tool"
 msgid ""
@@ -69704,7 +69789,7 @@ msgid ""
 "them to be transformed "
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform.h:373
+#: plugins/tools/tool_transform2/kis_tool_transform.h:374
 #, fuzzy, kde-format
 msgid "Transform a layer or a selection"
 msgstr "Biến dạnh một lớp hoặc phần chọn"
@@ -69724,26 +69809,26 @@ msgstr "Đá"
 msgid "Strongest (Similitude)"
 msgstr "Cường độ:"
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:218
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:219
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Size of the deformation brush"
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:225
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:226
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Amount of the deformation you get"
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:232
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:233
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
 "When in non-buildup mode, shows how fast the deformation limit is reached."
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:237
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:238
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -69752,61 +69837,61 @@ msgid ""
 "deforms the piece to the selected deformation level."
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:245
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:246
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Space between two sequential applications of the deformation"
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:250
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:251
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Scale <b>Size</b> value according to current stylus pressure"
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:255
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:256
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Scale <b>Amount</b> value according to current stylus pressure"
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:260
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:261
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Reverse direction of the current deformation tool"
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:278
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:279
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Move: drag the image along the brush stroke"
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:279
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:280
 #, fuzzy, kde-format
 msgctxt "@info:tooltip"
 msgid "Scale: grow/shrink image under cursor"
 msgstr "Thu nhỏ phần được chọn bằng"
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:280
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:281
 #, fuzzy, kde-format
 msgctxt "@info:tooltip"
 msgid "Rotate: twirl image under cursor"
 msgstr "Đổi tên ảnh"
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:281
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:282
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Offset: shift the image to the right of the stroke direction"
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:282
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:283
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Undo: erase actions of other tools"
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:284
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:285
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -69814,62 +69899,62 @@ msgid ""
 "the affected area centered"
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:304
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:305
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Rotate the affected area back toward its original orientation"
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:305
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:306
 #, fuzzy, kde-format
 msgctxt "@info:tooltip"
 msgid "Keep the current rotation of the affected area"
 msgstr "Chế độ chân dung"
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:306
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:307
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Scale the affected area back toward its original size"
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:307
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:308
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Keep the current overall scale of the affected area"
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:308
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:309
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Remove simple stretch or squash from the affected area"
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:309
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:310
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Keep simple stretch or squash while removing shear-like distortion"
 msgstr ""
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:734
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:737
 #, kde-format
 msgid "Switch between editing and deforming cage"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QPushButton, lockUnlockPointsButton)
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:798
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1588
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:801
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1598
 #, fuzzy, kde-format
 msgid "Lock Points"
 msgstr "tuỳ chọn"
 
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:800
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:803
 #, fuzzy, kde-format
 msgid "Unlock Points"
 msgstr "tuỳ chọn"
 
 #. i18n: ectx: property (text), widget (QLabel, cageTransformDirections)
-#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:877
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1641
+#: plugins/tools/tool_transform2/kis_tool_transform_config_widget.cpp:880
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1651
 #, kde-format
 msgid "Create 3 points on the canvas to begin"
 msgstr ""
@@ -70124,122 +70209,122 @@ msgid "Mouse actions scale around the pivot point"
 msgstr ""
 
 #. i18n: ectx: property (title), widget (QGroupBox, shearGroup)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1113
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1123
 #, fuzzy, kde-format
 msgid "Shear"
 msgstr "Méo X:"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, label_shearX)
 #. i18n: ectx: property (toolTip), widget (KisDoubleSliderSpinBox, shearXBox)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1142
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1205
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1152
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1215
 #, fuzzy, kde-format
 msgid "Horizontal Shear"
 msgstr "Sóng Ngang"
 
 #. i18n: ectx: property (toolTip), widget (KisDoubleSliderSpinBox, shearYBox)
 #. i18n: ectx: property (toolTip), widget (QLabel, label_shearY)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1164
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1183
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1174
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1193
 #, fuzzy, kde-format
 msgid "Vertical Shear"
 msgstr "Sóng Dọc"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, flipXButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1238
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1248
 #, fuzzy, kde-format
 msgid "Flip selection horizontally"
 msgstr "Chọn &Elip"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, flipYButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1263
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1273
 #, fuzzy, kde-format
 msgid "Flip selection vertically"
 msgstr "Phần chọn"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, rotateCCWButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1304
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1314
 #, fuzzy, kde-format
 msgid "Rotate selection counter-clockwise 90 degrees"
 msgstr "Đổi tên ảnh"
 
 #. i18n: ectx: property (toolTip), widget (QToolButton, rotateCWButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1329
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1339
 #, kde-format
 msgid "Rotate the selection clockwise 90 degrees"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, flexibilityLabel)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1408
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1418
 #, fuzzy, kde-format
 msgid "Fle&xibility:"
 msgstr "Khả năng trộn"
 
 #. i18n: ectx: property (text), widget (QLabel, warpTypeLabel)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1437
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1447
 #, fuzzy, kde-format
 msgid "Anc&hor Strength:"
 msgstr "Cho layer hiện tại lên trên"
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1455
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1465
 #, fuzzy, kde-format
 msgid "Anchor Points"
 msgstr "tuỳ chọn"
 
 #. i18n: ectx: property (text), widget (QRadioButton, defaultRadioButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1490
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1500
 #, fuzzy, kde-format
 msgid "Subdi&vide"
 msgstr "Chia nhỏ:"
 
 #. i18n: ectx: property (text), widget (QRadioButton, customRadioButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1547
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1557
 #, fuzzy, kde-format
 msgid "Draw"
 msgstr "Đường gạch"
 
 #. i18n: ectx: property (text), widget (QPushButton, resetPointsButton)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1581
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1591
 #, fuzzy, kde-format
 msgid "Clear Points"
 msgstr "tuỳ chọn"
 
 #. i18n: ectx: property (text), widget (QRadioButton, cageAddEditRadio)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1648
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1658
 #, fuzzy, kde-format
 msgid "Add/Ed&it Anchor Points"
 msgstr "tuỳ chọn"
 
 #. i18n: ectx: property (text), widget (QRadioButton, cageDeformRadio)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1664
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1674
 #, fuzzy, kde-format
 #| msgid "Vector Selection"
 msgid "Defor&m Selection"
 msgstr "Chọn véctơ"
 
 #. i18n: ectx: property (text), widget (QLabel, adjustGranularity)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1695
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1705
 #, fuzzy, kde-format
 msgid "Adjust Granularity :"
 msgstr "Phương thức màu"
 
 #. i18n: ectx: property (text), widget (QLabel, previewGranularity)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1704
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1714
 #, kde-format
 msgctxt "The Granularity value for Cage Transformation Preview"
 msgid "Preview"
 msgstr "Xem thử"
 
 #. i18n: ectx: property (text), widget (QLabel, realGranularity)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1721
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1731
 #, fuzzy, kde-format
 msgctxt "The Granularity value for Cage Transformation Result"
 msgid "Real"
 msgstr "Bút chì điểm ảnh"
 
 #. i18n: ectx: property (text), widget (QToolButton, liquifyRestoreShape)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1911
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:1921
 #, fuzzy, kde-format
 msgid "Restore Shape"
 msgstr "Sắp xếp lại các đường"
@@ -70247,9 +70332,9 @@ msgstr "Sắp xếp lại các đường"
 #. i18n: ectx: property (text), widget (QToolButton, liquifyRestoreShapeRotationOriginal)
 #. i18n: ectx: property (text), widget (QToolButton, liquifyRestoreShapeScaleOriginal)
 #. i18n: ectx: property (text), widget (QToolButton, liquifyRestoreShapeStretchOriginal)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2076
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2141
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2206
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2086
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2151
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2216
 #, fuzzy, kde-format
 msgid "To original"
 msgstr "Chéo góc"
@@ -70257,22 +70342,22 @@ msgstr "Chéo góc"
 #. i18n: ectx: property (text), widget (QToolButton, liquifyRestoreShapeRotationPreserve)
 #. i18n: ectx: property (text), widget (QToolButton, liquifyRestoreShapeScalePreserve)
 #. i18n: ectx: property (text), widget (QToolButton, liquifyRestoreShapeStretchPreserve)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2095
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2160
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2225
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2105
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2170
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2235
 #, fuzzy, kde-format
 #| msgid "Pressure"
 msgid "Preserve"
 msgstr "Áp lực"
 
 #. i18n: ectx: property (text), widget (QLabel, lblLiquifyShapeStretch)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2188
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2198
 #, fuzzy, kde-format
 msgid "Stretch:"
 msgstr "Cho layer hiện tại lên trên"
 
 #. i18n: ectx: property (text), widget (QLabel, lblAmount)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2265
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2275
 #, fuzzy, kde-format
 #| msgid "Amount:"
 msgctxt "Amount of transformation"
@@ -70280,32 +70365,32 @@ msgid "Amount:"
 msgstr "Mức độ:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, buildupModeComboBox)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2282
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2292
 #, kde-format
 msgid "Build Up"
 msgstr ""
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox_2)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2354
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2364
 #, fuzzy, kde-format
 #| msgid "Brush size"
 msgid "Mesh size"
 msgstr "Cỡ chổi"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkShowControlPoints)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2383
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2393
 #, fuzzy, kde-format
 msgid "Show handles"
 msgstr "Hiện &Lưới"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkSymmetricalHandles)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2390
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2400
 #, fuzzy, kde-format
 msgid "Lock handles symmetrically"
 msgstr "Hình côníc đối xứng"
 
 #. i18n: ectx: property (text), widget (QCheckBox, chkScaleHandles)
-#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2397
+#: plugins/tools/tool_transform2/wdg_tool_transform.ui:2407
 #, kde-format
 msgid "Scale handles proportionally"
 msgstr ""
@@ -70658,6 +70743,14 @@ msgid ""
 "Full range: [%1, %2]\n"
 "Subrange: [%3, %4]"
 msgstr ""
+
+#, fuzzy
+#~ msgid "Onion skins menu"
+#~ msgstr "&Bó buộc tỉ lệ"
+
+#, fuzzy
+#~ msgid "Animation settings menu"
+#~ msgstr "Hoạt cảnh"
 
 #, fuzzy
 #~ msgid "&Move current layer"

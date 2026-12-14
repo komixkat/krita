@@ -302,6 +302,27 @@ public:
     bool preferXcbEglProvider(bool defaultValue = false) const;
     void setPreferXcbEglProvider(bool value);
 
+#ifdef HAVE_WAYLAND
+    enum DisplayProtocol {
+        DisplayProtocolDefault,
+        DisplayProtocolXcb,
+        DisplayProtocolWayland,
+    };
+
+    static DisplayProtocol preferedDisplayProtocol(const QSettings *settings, bool defaultValue = false);
+    DisplayProtocol preferredDisplayProtocol(bool defaultValue = false) const;
+    void setPreferredDisplayProtocol(DisplayProtocol value);
+
+    enum AssumedPickedColorColorSpace {
+        AssumeSRgb,
+        AssumeRec709G22
+    };
+
+    AssumedPickedColorColorSpace assumedPickedColorColorSpace(bool defaultValue = false) const;
+    void setAssumedPickedColorColorSpace(AssumedPickedColorColorSpace value);
+
+#endif /* HAVE_WAYLAND */
+
     bool forceOpenGLFenceWorkaround(bool defaultValue = false) const;
 
     int numMipmapLevels(bool defaultValue = false) const;
@@ -618,14 +639,17 @@ public:
     int lineSmoothingType(bool defaultValue = false) const;
     void setLineSmoothingType(int value);
 
-    qreal lineSmoothingDistanceMin(bool defaultValue = false) const;
-    void setLineSmoothingDistanceMin(qreal value);
+    qreal lineSmoothingDistanceWeightedMin(bool defaultValue = false) const;
+    void setLineSmoothingDistanceWeightedMin(qreal value);
 
-    qreal lineSmoothingDistanceMax(bool defaultValue = false) const;
-    void setLineSmoothingDistanceMax(qreal value);
+    qreal lineSmoothingDistanceWeightedMax(bool defaultValue = false) const;
+    void setLineSmoothingDistanceWeightedMax(qreal value);
 
-    bool lineSmoothingDistanceKeepAspectRatio(bool defaultValue = false) const;
-    void setLineSmoothingDistanceKeepAspectRatio(bool value);
+    bool lineSmoothingDistanceWeightedKeepAspectRatio(bool defaultValue = false) const;
+    void setLineSmoothingDistanceWeightedKeepAspectRatio(bool value);
+
+    qreal lineSmoothingDistanceStabilizer(bool defaultValue = false) const;
+    void setLineSmoothingDistanceStabilizer(qreal value);
 
     qreal lineSmoothingTailAggressiveness(bool defaultValue = false) const;
     void setLineSmoothingTailAggressiveness(qreal value);

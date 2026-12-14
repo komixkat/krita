@@ -31,10 +31,9 @@ class KisInputProfileMigrator
 public:
     virtual ~KisInputProfileMigrator();
 
-    virtual QList<KisShortcutConfiguration> migrate(const ProfileEntry &profile) = 0;
+    static QList<KisShortcutConfiguration> getShortcutsFromProfile(const QString &profile, KisInputProfileManager *manager);
 
-protected:
-    static QList<KisShortcutConfiguration> getShortcutsFromProfile(QString profile, KisInputProfileManager *manager);
+    virtual QList<KisShortcutConfiguration> migrate(QList<KisShortcutConfiguration> shortcuts) = 0;
 };
 
 /**
@@ -47,7 +46,7 @@ public:
     KisInputProfileMigratorFrom5(KisInputProfileManager *manager);
     ~KisInputProfileMigratorFrom5() override;
 
-    QList<KisShortcutConfiguration> migrate(const ProfileEntry &profile) override;
+    QList<KisShortcutConfiguration> migrate(QList<KisShortcutConfiguration> shortcuts) override;
 
 private:
     QList<KisShortcutConfiguration> defaultTouchShortcuts();
@@ -71,7 +70,23 @@ public:
     KisInputProfileMigratorFrom6(KisInputProfileManager *manager);
     ~KisInputProfileMigratorFrom6() override;
 
-    QList<KisShortcutConfiguration> migrate(const ProfileEntry &profile) override;
+    QList<KisShortcutConfiguration> migrate(QList<KisShortcutConfiguration> shortcuts) override;
+
+private:
+    KisInputProfileManager *m_manager;
+};
+
+/**
+ * Migrates Krita profile from version 7 to version 8:
+ * moves the default V + click from "Line Tool" to "Temporary Straight Ruler".
+ */
+class KisInputProfileMigratorFrom7 : public KisInputProfileMigrator
+{
+public:
+    KisInputProfileMigratorFrom7(KisInputProfileManager *manager);
+    ~KisInputProfileMigratorFrom7() override;
+
+    QList<KisShortcutConfiguration> migrate(QList<KisShortcutConfiguration> shortcuts) override;
 
 private:
     KisInputProfileManager *m_manager;

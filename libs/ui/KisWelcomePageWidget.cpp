@@ -47,6 +47,7 @@
 #include "KisMainWindow.h"
 
 #include <utils/KisUpdaterBase.h>
+#include <KisWebsiteLanguages.h>
 
 #include <QCoreApplication>
 #include <kis_debug.h>
@@ -474,69 +475,9 @@ bool KisWelcomePageWidget::eventFilter(QObject *watched, QEvent *event)
     return QWidget::eventFilter(watched, event);
 }
 
-namespace {
-
-QString getAutoNewsLang()
-{
-    // Get current UI languages:
-    const QStringList uiLangs = KLocalizedString::languages();
-    QString autoNewsLang = uiLangs.first();
-    if (autoNewsLang.isEmpty()) {
-        // If nothing else, use English.
-        autoNewsLang = QString("en");
-    } else if (autoNewsLang == "jp") {
-        return QString("ja");
-    } else if (autoNewsLang == "zh_CN") {
-        return QString("zh-cn");
-    } else if (autoNewsLang == "zh_TW") {
-        return QString("zh-tw");
-    } else if (autoNewsLang == "zh_HK") {
-        return QString("zh-hk");
-    } else if (autoNewsLang == "en" || autoNewsLang == "en_US" || autoNewsLang == "en_GB") {
-        return QString("en");
-    }
-
-    return autoNewsLang;
-}
-
-} /* namespace */
-
 void KisWelcomePageWidget::setupNewsLangSelection(QMenu *newsOptionsMenu)
 {
-    // Hard-coded news language data:
-    // These are languages in which the news items should be regularly
-    // translated into as of 04-09-2024.
-    // The language display names should not be translated. This reflects
-    // the language selection box on the Krita website.
-    struct Lang {
-        const QString siteCode;
-        const QString name;
-    };
-    static const std::array<Lang, 22> newsLangs = {{
-        {QString("en"), QStringLiteral("English")},
-        {QString("ja"), QStringLiteral("日本語")},
-        {QString("zh-cn"), QStringLiteral("中文 (简体)")},
-        {QString("zh-tw"), QStringLiteral("中文 (台灣正體)")},
-        {QString("zh-hk"), QStringLiteral("廣東話 (香港)")},
-        {QString("ca"), QStringLiteral("Català")},
-        {QString("ca@valencia"), QStringLiteral("Català de Valencia")},
-        {QString("cs"), QStringLiteral("Čeština")},
-        {QString("de"), QStringLiteral("Deutsch")},
-        {QString("eo"), QStringLiteral("Esperanto")},
-        {QString("es"), QStringLiteral("Español")},
-        {QString("eu"), QStringLiteral("Euskara")},
-        {QString("fr"), QStringLiteral("Français")},
-        {QString("it"), QStringLiteral("Italiano")},
-        {QString("lt"), QStringLiteral("lietuvių")},
-        {QString("nl"), QStringLiteral("Nederlands")},
-        {QString("pt"), QStringLiteral("Português")},
-        {QString("sk"), QStringLiteral("Slovenský")},
-        {QString("sl"), QStringLiteral("Slovenski")},
-        {QString("sv"), QStringLiteral("Svenska")},
-        {QString("tr"), QStringLiteral("Türkçe")},
-        {QString("uk"), QStringLiteral("Українська")}
-    }};
-
+    QVector<KisWebsiteLanguages::Lang> newsLangs = KisWebsiteLanguages::getKritaOrgLanguages();
     static const QString newsLangConfigName = QStringLiteral("FetchNewsLanguages");
 
     QSharedPointer<QSet<QString>> enabledNewsLangs = QSharedPointer<QSet<QString>>::create();
@@ -549,14 +490,13 @@ void KisWelcomePageWidget::setupNewsLangSelection(QMenu *newsOptionsMenu)
 
     // If no languages are selected in the config, use the automatic selection.
     if (enabledNewsLangs->isEmpty()) {
-        enabledNewsLangs->insert(QString(getAutoNewsLang()));
+        enabledNewsLangs->insert(KisWebsiteLanguages::getAutoNewsLang());
     }
 
     for (const auto &lang : newsLangs) {
         QAction *langItem = newsOptionsMenu->addAction(lang.name);
         langItem->setCheckable(true);
-        // We can copy `code` into the lambda because its backing string is a
-        // static string literal.
+
         const QString code = lang.siteCode;
         connect(langItem, &QAction::toggled, newsWidget, [=](bool checked) {
             newsWidget->toggleNewsLanguage(code, checked);
@@ -1011,16 +951,15 @@ QFont KisWelcomePageWidget::largerFont()
 
 void KisWelcomePageWidget::recentFilesResized()
 {
-    int scrollSize = qApp->style()->pixelMetric(QStyle::PM_SliderThickness);
     int spacing = 8;
+    int iconDefaultWidth = KisRecentDocumentsModelWrapper::DEFAULT_ICON_SIZE_LENGTH + spacing;
+    int scrollWidth = qApp->style()->pixelMetric(QStyle::PM_SliderThickness);
+    int availableWidth = recentDocumentsListView->width() - scrollWidth - 2;
 
-    int iconLength = KisRecentDocumentsModelWrapper::DEFALT_ICON_SIZE_LENGTH + spacing;
+    int iconsPerRow = qMax(1, int(availableWidth / iconDefaultWidth));
+    int iconWidth = floor(availableWidth / iconsPerRow) - spacing;
 
-    int currentSize = recentDocumentsListView->size().width()-scrollSize-2;
-    int iconAmount = floor(currentSize/iconLength);
-    int length = floor(currentSize / iconAmount)-spacing;
-
-    recentDocumentsListView->setIconSize(QSize(length,length));
+    recentDocumentsListView->setIconSize(QSize(iconWidth, iconWidth));
 }
 
 void KisWelcomePageWidget::newsStateChanged(bool hasNews)

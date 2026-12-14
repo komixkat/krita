@@ -118,7 +118,8 @@ void KisToolInvocationAction::activate(int shortcut)
         inputManager()->canvas()->resourceManager()->setUsingOtherColor(true);
     }
 
-    d->activatedToolProxy->activateToolAction(KisTool::Primary);
+    if(!d->activatedToolProxy.isNull())
+        d->activatedToolProxy->activateToolAction(KisTool::Primary);
 }
 
 void KisToolInvocationAction::deactivate(int shortcut)
@@ -193,11 +194,12 @@ void KisToolInvocationAction::begin(int shortcut, QEvent *event)
 
     } else if (shortcut == CancelShortcut) {
         /**
-         * The tools now have a KisTool::requestStrokeCancellation() method,
-         * so just request it.
+         * Dismiss any lingering popups. If there isn't anything to dismiss,
+         * just request the cancellation from the tool.
          */
-
-        inputManager()->canvas()->image()->requestStrokeCancellation();
+        if (!inputManager()->dismissPopupWidget()) {
+            inputManager()->canvas()->image()->requestStrokeCancellation();
+        }
     }
 }
 

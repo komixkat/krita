@@ -1383,6 +1383,22 @@ ColorSettingsTab::ColorSettingsTab(QWidget *parent, const char *name)
     m_page->cmbWorkingColorSpace->setCurrent(cfg.workingColorSpace());
     m_page->cmbWorkingColorSpace->setEnabled(cfg.useDefaultColorSpace());
 
+#ifdef HAVE_WAYLAND
+    {
+        m_pickedColorColorSpaceGroup.addButton(m_page->radioAssumeSRgb, KisConfig::AssumeSRgb);
+        m_pickedColorColorSpaceGroup.addButton(m_page->radioAssumeRec709G22, KisConfig::AssumeRec709G22);
+
+        QAbstractButton *button = m_pickedColorColorSpaceGroup.button(cfg.assumedPickedColorColorSpace());
+        KIS_ASSERT(button);
+
+        if (button) {
+            button->setChecked(true);
+        }
+    }
+#else
+    m_page->grpPickedColorColorSpace->setVisible(false);
+#endif
+
     if (!m_colorManagedByOS) {
         m_page->bnAddColorProfile->setIcon(koIcon("document-import-16"));
         connect(m_page->bnAddColorProfile, SIGNAL(clicked()), SLOT(installProfile()));
@@ -1693,11 +1709,22 @@ void ColorSettingsTab::setDefault()
     m_page->chkAllowLCMSOptimization->setChecked(cfg.allowLCMSOptimization(true));
     m_page->chkForcePaletteColor->setChecked(cfg.forcePaletteColors(true));
     m_page->cmbMonitorIntent->setCurrentIndex(cfg.monitorRenderIntent(true));
-    QAbstractButton *button = m_pasteBehaviourGroup.button(cfg.pasteBehaviour(true));
-    Q_ASSERT(button);
-    if (button) {
-        button->setChecked(true);
+    {
+        QAbstractButton *button = m_pasteBehaviourGroup.button(cfg.pasteBehaviour(true));
+        Q_ASSERT(button);
+        if (button) {
+            button->setChecked(true);
+        }
     }
+#ifdef HAVE_WAYLAND
+    {
+        QAbstractButton *button = m_pickedColorColorSpaceGroup.button(cfg.assumedPickedColorColorSpace(true));
+        Q_ASSERT(button);
+        if (button) {
+            button->setChecked(true);
+        }
+    }
+#endif /* HAVE_WAYLAND */
 }
 
 
@@ -2303,6 +2330,69 @@ DisplaySettingsTab::DisplaySettingsTab(QWidget *parent, const char *name)
 {
     KisConfig cfg(true);
 
+#ifdef HAVE_WAYLAND
+    {
+        const QString protocolDefault = i18nc("@item:inlistbox", "Default");
+        const QString protocolX11 = i18nc("@item:inlistbox", "X11 (stable)");
+        const QString protocolX11Tooltip =
+            i18nc("@item:tooltip",
+                  "Stable, has proper tablet support, but may lack color "
+                  "management when working on a Wayland desktop via XWayland "
+                  "compatibility layer.");
+        const QString protocolWayland = i18nc("@item:inlistbox", "Wayland (experimental)");
+        const QString protocolWaylandTooltip =
+            i18nc("@item:tooltip",
+                  "Experimental, may have issues with tablet support, has "
+                  "correct color management on Wayland desktop, "
+                  "required for HDR support.");
+
+        const KisConfig::DisplayProtocol preferredProtocol = cfg.preferredDisplayProtocol();
+
+        auto currentProtocol = []() -> std::optional<KisConfig::DisplayProtocol> {
+            const QString platformName = qApp->platformName();
+            if (platformName == "wayland") {
+                return KisConfig::DisplayProtocolWayland;
+            } else if (platformName == "xcb") {
+                return KisConfig::DisplayProtocolXcb;
+            } else {
+                qWarning().nospace() << "WARNING: Unknown plaform plugin name reported by QApplication: \""
+                                     << platformName << "\"";
+            }
+
+            return std::nullopt;
+        }();
+
+        if (currentProtocol) {
+            lblCurrentDisplayProtocolValue->setText(*currentProtocol == KisConfig::DisplayProtocolWayland ? protocolWayland : protocolX11);
+            lblCurrentDisplayProtocolValue->setToolTip(*currentProtocol == KisConfig::DisplayProtocolWayland ? protocolWaylandTooltip : protocolX11Tooltip);
+        } else {
+            lblCurrentDisplayProtocolValue->setText(i18nc("display protocol", "Unknown"));
+        }
+
+        cmbPreferredDisplayProtocol->addItem(protocolDefault, KisConfig::DisplayProtocolDefault);
+        cmbPreferredDisplayProtocol->addItem(protocolX11, KisConfig::DisplayProtocolXcb);
+        cmbPreferredDisplayProtocol->addItem(protocolWayland, KisConfig::DisplayProtocolWayland);
+
+        cmbPreferredDisplayProtocol->setItemData(1, protocolX11Tooltip, Qt::ToolTipRole);
+        cmbPreferredDisplayProtocol->setItemData(2, protocolWaylandTooltip, Qt::ToolTipRole);
+
+        cmbPreferredDisplayProtocol->setToolTip(i18nc("@info:tooltip",
+            "<p>Selects a preferred display protocol. Needs restart.</p>"));
+
+        int index = cmbPreferredDisplayProtocol->findData(preferredProtocol);
+
+        KIS_SAFE_ASSERT_RECOVER(index >= 0) {
+            index = 0;
+        }
+        cmbPreferredDisplayProtocol->setCurrentIndex(index);
+    }
+#else
+    lblCurrentDisplayProtocolValue->setVisible(false);
+    cmbPreferredDisplayProtocol->setVisible(false);
+    lblPreferredDisplayProtocol->setVisible(false);
+    lblCurrentDisplayProtocol->setVisible(false);
+#endif /* HAVE_WAYLAND */
+
     const QString rendererOpenGLText = i18nc("canvas renderer", "OpenGL");
     const QString rendererSoftwareText = i18nc("canvas renderer", "Software Renderer (very slow)");
 #ifdef Q_OS_WIN
@@ -2610,6 +2700,24 @@ void DisplaySettingsTab::setDefault()
 
     cmbPreferedRootSurfaceFormat->setCurrentIndex(formatToIndex(KisConfig::BT709_G22));
     slotPreferredSurfaceFormatChanged(cmbPreferedRootSurfaceFormat->currentIndex());
+
+    if (KisOpenGL::xcbGlProviderProtocol().has_value()) {
+        cfg.setPreferXcbEglProvider(cfg.preferXcbEglProvider(true));
+    }
+
+#ifdef HAVE_WAYLAND
+    {
+        auto defaultValue = cfg.preferredDisplayProtocol(true);
+        cfg.setPreferredDisplayProtocol(defaultValue);
+        int index = cmbPreferredDisplayProtocol->findData(defaultValue);
+
+        KIS_SAFE_ASSERT_RECOVER(index >= 0)
+        {
+            index = 0;
+        }
+        cmbPreferredDisplayProtocol->setCurrentIndex(index);
+    }
+#endif
 }
 
 void DisplaySettingsTab::slotUseOpenGLToggled(bool isChecked)
@@ -3260,6 +3368,9 @@ bool KisDlgPreferences::editPreferences(std::optional<PageDesc>page)
         cfg.setAllowLCMSOptimization(m_colorSettings->m_page->chkAllowLCMSOptimization->isChecked());
         cfg.setForcePaletteColors(m_colorSettings->m_page->chkForcePaletteColor->isChecked());
         cfg.setPasteBehaviour(m_colorSettings->m_pasteBehaviourGroup.checkedId());
+#ifdef HAVE_WAYLAND
+        cfg.setAssumedPickedColorColorSpace(KisConfig::AssumedPickedColorColorSpace(m_colorSettings->m_pickedColorColorSpaceGroup.checkedId()));
+#endif /* HAVE_WAYLAND */
         cfg.setRenderIntent(m_colorSettings->m_page->cmbMonitorIntent->currentIndex());
 
         // Tablet settings
@@ -3324,6 +3435,10 @@ bool KisDlgPreferences::editPreferences(std::optional<PageDesc>page)
         if (KisOpenGL::xcbGlProviderProtocol().has_value()) {
             cfg.setPreferXcbEglProvider(m_displaySettings->cmbPreferredXcbGlApi->currentData().value<KisOpenGL::XcbGLProviderProtocol>() == KisOpenGL::XCB_EGL);
         }
+
+#ifdef HAVE_WAYLAND
+        cfg.setPreferredDisplayProtocol(m_displaySettings->cmbPreferredDisplayProtocol->currentData().value<KisConfig::DisplayProtocol>());
+#endif
 
         cfg.setUseOpenGLTextureBuffer(m_displaySettings->chkUseTextureBuffer->isChecked());
         cfg.setOpenGLFilteringMode(m_displaySettings->cmbFilterMode->currentIndex());

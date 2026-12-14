@@ -246,8 +246,9 @@ void KoDockWidgetTitleBar::Private::updateButtonSizes()
     lockButton->setFixedSize(buttonSize);
 }
 
-void KoDockWidgetTitleBar::hideEvent(QHideEvent *event){
-    Q_UNUSED(event);
+void KoDockWidgetTitleBar::hideEvent(QHideEvent *event)
+{
+    QWidget::hideEvent(event);
     d->updateButtonSizes();
 
     /**
@@ -261,10 +262,10 @@ void KoDockWidgetTitleBar::hideEvent(QHideEvent *event){
     }
 }
 
-void KoDockWidgetTitleBar::showEvent(QShowEvent *event){
-    Q_UNUSED(event);
+void KoDockWidgetTitleBar::showEvent(QShowEvent *event)
+{
+    QWidget::showEvent(event);
     d->updateButtonSizes();
-    d->closeButton->setVisible(true);
 
     /**
      * On Qt6 QDockWidget will read the size hint of the titlebar
@@ -275,6 +276,11 @@ void KoDockWidgetTitleBar::showEvent(QShowEvent *event){
     if (parentWidget() && parentWidget()->layout()) {
         parentWidget()->layout()->update();
     }
+}
+
+void KoDockWidgetTitleBar::setTitleVisible(bool visible)
+{
+    setVisible(visible);
 }
 
 QSize KoDockWidgetTitleBar::sizeHint() const

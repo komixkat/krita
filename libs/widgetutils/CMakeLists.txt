@@ -52,6 +52,7 @@ set(kritawidgetutils_LIB_SRCS
     KisRootSurfaceTrackerBase.cpp
     KisPlatformPopupPositionInterface.cpp
     KisPlatformPopupPositionInterface.h
+    KisWebsiteLanguages.cpp
 
     config/khelpclient.cpp
     config/klanguagebutton.cpp
@@ -72,7 +73,6 @@ set(kritawidgetutils_LIB_SRCS
     xmlgui/kaboutkdedialog_p.cpp
     xmlgui/kactioncategory.cpp
     xmlgui/kactioncollection.cpp
-    xmlgui/kbugreport.cpp
     xmlgui/kcheckaccelerators.cpp
     xmlgui/kedittoolbar.cpp
     xmlgui/khelpmenu.cpp

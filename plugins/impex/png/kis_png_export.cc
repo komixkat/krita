@@ -62,7 +62,7 @@ KisImportExportErrorCode KisPNGExport::convert(KisDocument *document, QIODevice 
     options.storeMetaData = configuration->getBool("storeMetaData", false);
     options.downsample = configuration->getBool("downsample", false);
     options.storeColorSpaceInfo = configuration->getBool("storeColorSpaceInfo", true);
-    options.writeCicpIfPossible = configuration->getBool("writeCicpIfPossible", false);
+    options.writeOnlyCicpIfPossible = configuration->getBool("writeOnlyCicpIfPossible", false);
     options.storeExtraColorChunks = configuration->getBool("storeExtraColorChunks", false);
 
     const QString conversionOption = configuration->getString("floatingPointConversionOption", "KeepSame");
@@ -123,7 +123,7 @@ KisPropertiesConfigurationSP KisPNGExport::defaultConfiguration(const QByteArray
     cfg->setProperty("storeAuthor", false);
     cfg->setProperty("downsample", false);
     cfg->setProperty("storeColorSpaceInfo", true);
-    cfg->setProperty("writeCicpIfPossible", false);
+    cfg->setProperty("writeOnlyCicpIfPossible", false);
     cfg->setProperty("storeExtraColorChunks", false);
     cfg->setProperty("floatingPointConversionOption", "KeepSame");
     return cfg;
@@ -200,8 +200,11 @@ void KisWdgOptionsPNG::setConfiguration(const KisPropertiesConfigurationSP cfg)
         cmbFloatingConversion->setItemData(i, toolTipList.at(i), Qt::ToolTipRole);
         cmbFloatingConversion->setItemData(i, conversionOptionName.at(i), Qt::UserRole+1);
     }
-    QString optionName =
-        cfg->getString("floatingPointConversionOption", "KeepSame");
+
+    const bool isPQ = cfg->getPropertyLazy(KisImportExportFilter::CICPTransferCharacteristicsTag, int(TRC_UNSPECIFIED)) == int(TRC_ITU_R_BT_2100_0_PQ);
+    const bool isRec2020 = cfg->getPropertyLazy(KisImportExportFilter::CICPPrimariesTag, int(PRIMARIES_ITU_R_BT_709_5)) == int(PRIMARIES_ITU_R_BT_2020_2_AND_2100_0);
+
+    QString optionName = isPQ? isRec2020? "Rec2100PQ": "ApplyPQ": cfg->getString("floatingPointConversionOption", "KeepSame");
     if (conversionOptionName.contains(optionName)) {
         cmbFloatingConversion->setCurrentIndex(
             conversionOptionName.indexOf(optionName));
@@ -218,7 +221,7 @@ void KisWdgOptionsPNG::setConfiguration(const KisPropertiesConfigurationSP cfg)
     }
 
     gbSaveColorInfo->setChecked(cfg->getBool("storeColorSpaceInfo", true));
-    chkCICP->setChecked(cfg->getBool("writeCicpIfPossible", true));
+    chkCICP->setChecked(cfg->getBool("writeOnlyCicpIfPossible", true));
     chkExtraColorChunks->setChecked(cfg->getBool("storeExtraColorChunks", true));
 
 
@@ -294,7 +297,7 @@ KisPropertiesConfigurationSP KisWdgOptionsPNG::configuration() const
     cfg->setProperty("storeMetaData", storeMetaData);
     cfg->setProperty("downsample", downsample);
     cfg->setProperty("storeColorSpaceInfo", saveColorInfo);
-    cfg->setProperty("writeCicpIfPossible", saveCICP);
+    cfg->setProperty("writeOnlyCicpIfPossible", saveCICP);
     cfg->setProperty("storeExtraColorChunks", extraColor);
     cfg->setProperty("floatingPointConversionOption", conversionMode);
     return cfg;
@@ -307,7 +310,7 @@ void KisWdgOptionsPNG::on_alpha_toggled(bool checked)
 
 void KisWdgOptionsPNG::onConversionPolicyChanged()
 {
-    cmbFloatingConversion->setEnabled(m_floatingPoint && (chkCICP->isChecked() && chkCICP->isEnabled()));
+    cmbFloatingConversion->setEnabled(m_floatingPoint && (chkCICP->isEnabled()));
     const QString conversionMode = cmbFloatingConversion->currentData(Qt::UserRole+1).toString();
     if (cmbFloatingConversion->isEnabled()) {
         chkForceSRGB->setEnabled(conversionMode == "KeepSame");

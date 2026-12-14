@@ -138,6 +138,10 @@ KisToolTransform::KisToolTransform(KoCanvasBase * canvas)
     keepAspectRatioAction->setCheckable(true);
     keepAspectRatioAction->setChecked(false);
 
+    constrainMovementAction = new KisAction(i18n("Constrain Movement"));
+    constrainMovementAction->setCheckable(true);
+    constrainMovementAction->setChecked(false);
+
     applyTransformation = new KisAction(i18n("Apply"));
     resetTransformation = new KisAction(i18n("Reset"));
 
@@ -185,6 +189,7 @@ KisToolTransform::~KisToolTransform()
     delete rotateNinetyCWAction;
     delete rotateNinetyCCWAction;
     delete keepAspectRatioAction;
+    delete constrainMovementAction;
 }
 
 void KisToolTransform::outlineChanged()
@@ -446,6 +451,8 @@ QMenu* KisToolTransform::popupActionsMenu()
             m_contextMenu->addSeparator();
             keepAspectRatioAction->setChecked(m_currentArgs.keepAspectRatio());
             m_contextMenu->addAction(keepAspectRatioAction);
+            constrainMovementAction->setChecked(m_currentArgs.constrainMovement());
+            m_contextMenu->addAction(constrainMovementAction);
         }
 
         m_contextMenu->addSeparator();
@@ -999,6 +1006,7 @@ void KisToolTransform::startStroke(ToolTransformArgs::TransformMode mode, bool f
                         koIcon("object-locked"), 4000, KisFloatingMessage::High);
             }
 
+            initGuiAfterTransformMode();
             return;
         }
 
@@ -1021,6 +1029,8 @@ void KisToolTransform::startStroke(ToolTransformArgs::TransformMode mode, bool f
                               "Layer type cannot use the transform tool. Use transform mask instead."),
                         koIcon("object-locked"), 4000, KisFloatingMessage::High);
             }
+
+            initGuiAfterTransformMode();
             return;
         }
 
@@ -1039,6 +1049,8 @@ void KisToolTransform::startStroke(ToolTransformArgs::TransformMode mode, bool f
                     i18nc("floating message in transformation tool",
                           "Layer has children with transform masks. Please disable them before doing transformation."),
                     koIcon("object-locked"), 8000, KisFloatingMessage::High);
+
+            initGuiAfterTransformMode();
             return;
         }
 
@@ -1264,6 +1276,7 @@ QWidget* KisToolTransform::createOptionWidget()
     connect(rotateNinetyCCWAction, SIGNAL(triggered(bool)), m_optionsWidget, SLOT(slotRotateCCW()));
 
     connect(keepAspectRatioAction, SIGNAL(triggered(bool)), m_optionsWidget, SLOT(slotSetKeepAspectRatio(bool)));
+    connect(constrainMovementAction, SIGNAL(triggered(bool)), m_optionsWidget, SLOT(slotSetConstrainMovement(bool)));
 
 
     connect(warpAction, SIGNAL(triggered(bool)), this, SLOT(slotUpdateToWarpType()));

@@ -168,7 +168,7 @@ KisAnimCurvesDockerTitlebar::KisAnimCurvesDockerTitlebar(QWidget* parent) :
         btnOnionSkinsMenu = new QToolButton(this);
         btnOnionSkinsMenu->setAutoRaise(true);
         btnOnionSkinsMenu->setIcon(KisIconUtils::loadIcon("onion_skin_options"));
-        btnOnionSkinsMenu->setToolTip(i18n("Onion skins menu"));
+        btnOnionSkinsMenu->setToolTip(i18n("Show Onion skins docker"));
         btnOnionSkinsMenu->setIconSize(QSize(22, 22));
         layout->addWidget(btnOnionSkinsMenu);
 
@@ -181,48 +181,48 @@ KisAnimCurvesDockerTitlebar::KisAnimCurvesDockerTitlebar(QWidget* parent) :
         btnAudioMenu->hide(); // (NOTE: Hidden for now while audio features develop.)
         layout->addWidget(btnAudioMenu);
 
-        {   // Settings menu..
-            btnSettingsMenu = new QToolButton(this);
-            btnSettingsMenu->setIcon(KisIconUtils::loadIcon("view-choose-22"));
-            btnSettingsMenu->setToolTip(i18n("Animation settings menu"));
-            btnSettingsMenu->setIconSize(QSize(22, 22));
-            btnSettingsMenu->setAutoRaise(true);
+        {   // Duration and timing menu..
+            btnTimingMenu = new QToolButton(this);
+            btnTimingMenu->setIcon(KisIconUtils::loadIcon("time-menu"));
+            btnTimingMenu->setToolTip(i18n("Duration and timing menu"));
+            btnTimingMenu->setIconSize(QSize(22, 22));
+            btnTimingMenu->setAutoRaise(true);
 
-            QWidget *settingsMenuWidget = new QWidget(this);
-            QHBoxLayout *settingsMenuLayout = new QHBoxLayout(settingsMenuWidget);
+            QWidget *timingMenuWidget = new QWidget(this);
+            QHBoxLayout *timingMenuLayout = new QHBoxLayout(timingMenuWidget);
 
-            QWidget *fields = new QWidget(settingsMenuWidget);
+            QWidget *fields = new QWidget(timingMenuWidget);
             QFormLayout *fieldsLayout = new QFormLayout(fields);
 
-            sbStartFrame = new KisIntParseSpinBox(settingsMenuWidget);
+            sbStartFrame = new KisIntParseSpinBox(timingMenuWidget);
             sbStartFrame->setMaximum(10000);
             fieldsLayout->addRow(i18n("Clip Start: "), sbStartFrame);
 
-            sbEndFrame = new KisIntParseSpinBox(settingsMenuWidget);
+            sbEndFrame = new KisIntParseSpinBox(timingMenuWidget);
             sbEndFrame->setMaximum(10000);
             fieldsLayout->addRow(i18n("Clip End: "), sbEndFrame);
 
-            sbFrameRate = new KisIntParseSpinBox(settingsMenuWidget);
+            sbFrameRate = new KisIntParseSpinBox(timingMenuWidget);
             sbFrameRate->setMinimum(0);
             sbFrameRate->setMaximum(180);
             fieldsLayout->addRow(i18n("Frame Rate: "), sbFrameRate);
 
-            QWidget *buttons = new QWidget(settingsMenuWidget);
+            QWidget *buttons = new QWidget(timingMenuWidget);
             QVBoxLayout *buttonsLayout = new QVBoxLayout(buttons);
             buttonsLayout->setAlignment(Qt::AlignTop);
 
-            settingsMenuLayout->addWidget(fields);
-            settingsMenuLayout->addWidget(buttons);
+            timingMenuLayout->addWidget(fields);
+            timingMenuLayout->addWidget(buttons);
 
-            layout->addWidget(btnSettingsMenu);
+            layout->addWidget(btnTimingMenu);
 
             QMenu *settingsPopMenu = new QMenu(this);
             QWidgetAction *settingsMenuAction = new QWidgetAction(this);
-            settingsMenuAction->setDefaultWidget(settingsMenuWidget);
+            settingsMenuAction->setDefaultWidget(timingMenuWidget);
             settingsPopMenu->addAction(settingsMenuAction);
 
-            btnSettingsMenu->setPopupMode(QToolButton::InstantPopup);
-            btnSettingsMenu->setMenu(settingsPopMenu);
+            btnTimingMenu->setPopupMode(QToolButton::InstantPopup);
+            btnTimingMenu->setMenu(settingsPopMenu);
         }
 
         widgetAreaLayout->addWidget(widget);
@@ -485,9 +485,9 @@ void KisAnimCurvesDocker::setViewManager(KisViewManager *view)
     m_d->titlebar->btnRemoveKey->setDefaultAction(action);
     m_d->titlebar->btnRemoveKey->setIconSize(QSize(22, 22));
 
-    action = actionManager->createAction("interpolation_constant");
+    action = actionManager->createAction("interpolation_bezier");
     connect(action, &KisAction::triggered,
-            m_d->curvesView, &KisAnimCurvesView::applyConstantMode);
+            m_d->curvesView, &KisAnimCurvesView::applyBezierMode);
     m_d->titlebar->btnGroupInterpolation->addAction(action);
 
     action = actionManager->createAction("interpolation_linear");
@@ -495,29 +495,29 @@ void KisAnimCurvesDocker::setViewManager(KisViewManager *view)
             m_d->curvesView, &KisAnimCurvesView::applyLinearMode);
     m_d->titlebar->btnGroupInterpolation->addAction(action);
 
-    action = actionManager->createAction("interpolation_bezier");
+    action = actionManager->createAction("interpolation_constant");
     connect(action, &KisAction::triggered,
-            m_d->curvesView, &KisAnimCurvesView::applyBezierMode);
+            m_d->curvesView, &KisAnimCurvesView::applyConstantMode);
     m_d->titlebar->btnGroupInterpolation->addAction(action);
-
-    action = actionManager->createAction("tangents_sharp");
-    connect(action, &KisAction::triggered,
-            m_d->curvesView, &KisAnimCurvesView::applySharpMode);
-    m_d->titlebar->btnGroupTangents->addAction(action);
 
     action = actionManager->createAction("tangents_smooth");
     connect(action, &KisAction::triggered,
             m_d->curvesView, &KisAnimCurvesView::applySmoothMode);
     m_d->titlebar->btnGroupTangents->addAction(action);
 
-    action = actionManager->createAction("zoom_to_fit_range");
+    action = actionManager->createAction("tangents_sharp");
     connect(action, &KisAction::triggered,
-            m_d->curvesView, &KisAnimCurvesView::zoomToFitChannel);
-    m_d->titlebar->btnGroupZoomFit->addAction(action);
+            m_d->curvesView, &KisAnimCurvesView::applySharpMode);
+    m_d->titlebar->btnGroupTangents->addAction(action);
 
     action = actionManager->createAction("zoom_to_fit_curve");
     connect(action, &KisAction::triggered,
             m_d->curvesView, &KisAnimCurvesView::zoomToFitCurve);
+    m_d->titlebar->btnGroupZoomFit->addAction(action);
+
+    action = actionManager->createAction("zoom_to_fit_range");
+    connect(action, &KisAction::triggered,
+            m_d->curvesView, &KisAnimCurvesView::zoomToFitChannel);
     m_d->titlebar->btnGroupZoomFit->addAction(action);
 
     {
