@@ -307,6 +307,8 @@ KisPresetChooser::KisPresetChooser(QWidget *parent)
     m_chooser->showImportExportBtns(false);
     layout->addWidget(m_chooser);
 
+    connect(KisResourceItemChooserSync::instance(), SIGNAL(sizeChanged(int)),
+            this, SLOT(slotBaseLengthChanged(int)));
     connect(KisResourceItemChooserSync::instance(), SIGNAL(baseLengthChanged(int)),
             this, SLOT(slotBaseLengthChanged(int)));
     connect(m_chooser, SIGNAL(resourceSelected(KoResourceSP )),
@@ -360,6 +362,7 @@ void KisPresetChooser::notifyConfigChanged()
     int newIconSize = cfg.presetIconSize();
     m_delegate->setIconSize(newIconSize);
     setIconSize(newIconSize);
+    setViewMode((KisPresetChooser::ViewMode)cfg.presetChooserViewMode());
 }
 
 void KisPresetChooser::updateViewSettings()
