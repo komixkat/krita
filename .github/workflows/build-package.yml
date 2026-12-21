@@ -169,13 +169,12 @@ jobs:
             echo "AUR PKGBUILD gained a prepare() function; update the injection logic." >&2
             exit 1
           fi
-          cat >> PKGBUILD <<'EOF'
-
-prepare() {
-  cd "${srcdir}/${_pkgname}"
-  git apply --3way --verbose .github/patches/custom-splash.patch
-}
-EOF
+          printf '%s\n' \
+            '' \
+            'prepare() {' \
+            '  cd "${srcdir}/${_pkgname}"' \
+            '  git apply --3way --verbose .github/patches/custom-splash.patch' \
+            '}' >> PKGBUILD
           chown -R builder:builder /home/builder/krita-git
           echo "--- PKGBUILD summary (for tuning) ---"
           grep -nE '^(options|source|makedepends)=|cmake|ninja|BUILD_TESTING|CMAKE_BUILD_TYPE' PKGBUILD || true
