@@ -55,9 +55,10 @@ jobs:
             cd /tmp/chk
             if git cat-file -e "${last}^{commit}" 2>/dev/null; then
               # Ignore translations, docs and CI-only files: they change the
-              # SHA but not the compiled program.
+              # SHA but not the compiled program. Build-time patches do change
+              # it, so .github/patches/ is deliberately NOT ignored.
               changed=$(git diff --name-only "$last" "$head" \
-                | grep -Ev '^(po/|\.github/|\.gitlab|\.kde-ci|\.clang|\.git|README|HACKING|AUTHORS|\.mailmap|LICENSES/|NOTICE)' || true)
+                | grep -Ev '^(po/|\.github/workflows/|\.gitlab|\.kde-ci|\.clang|\.gitignore$|\.gitattributes$|\.gitmodules$|README|HACKING|AUTHORS|\.mailmap|LICENSES/|NOTICE)' || true)
               if [ -z "$changed" ]; then
                 echo "Only translation/doc/CI files changed since last build, skipping."
                 run=false
@@ -69,6 +70,21 @@ jobs:
             fi
           fi
           echo "run=$run" >> "$GITHUB_OUTPUT"
+
+      - name: Verify custom-splash patch applies
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          repo="https://github.com/${{ github.repository }}.git"
+          sha="${{ steps.gate.outputs.sha }}"
+          rm -rf /tmp/patch-check
+          git clone --quiet --filter=blob:none --no-checkout --branch master "$repo" /tmp/patch-check
+          cd /tmp/patch-check
+          git checkout --quiet "$sha"
+          test -f .github/patches/custom-splash.patch
+          for f in krita/data/splash/custom/*.jpg; do test -s "$f"; done
+          # Fails fast and loudly if upstream changes the splash API.
+          git apply --check --3way .github/patches/custom-splash.patch
 
   # ---------------------------------------------------------------------------
   # The real build.
@@ -146,6 +162,20 @@ jobs:
           # last-built tag always refer to the same code.
           sed -i "s|github.com/${{ github.repository }}.git|&#commit=${{ needs.check.outputs.sha }}|" PKGBUILD
           grep -n '^source=' PKGBUILD
+
+          # Keep upstream-tracked sources pristine in the repo and apply the
+          # fork's splash customization only while building the package.
+          if grep -q '^prepare()' PKGBUILD; then
+            echo "AUR PKGBUILD gained a prepare() function; update the injection logic." >&2
+            exit 1
+          fi
+          cat >> PKGBUILD <<'EOF'
+
+prepare() {
+  cd "${srcdir}/${_pkgname}"
+  git apply --3way --verbose .github/patches/custom-splash.patch
+}
+EOF
           chown -R builder:builder /home/builder/krita-git
           echo "--- PKGBUILD summary (for tuning) ---"
           grep -nE '^(options|source|makedepends)=|cmake|ninja|BUILD_TESTING|CMAKE_BUILD_TYPE' PKGBUILD || true

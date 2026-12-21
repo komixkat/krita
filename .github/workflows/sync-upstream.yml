@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  issues: write
 
 jobs:
   sync:
@@ -33,36 +32,69 @@ jobs:
       - name: Merge upstream/master into local branch
         id: merge
         run: |
-          set -e
+          set -euo pipefail
           git checkout master
-          if git merge --no-edit upstream/master; then
-            echo "merged=clean" >> "$GITHUB_OUTPUT"
-          else
-            echo "merged=conflict" >> "$GITHUB_OUTPUT"
-            git merge --abort || true
-            exit 1
+
+          # README.md is deliberately fork-owned. Save the exact fork copy so
+          # upstream edits to it (including conflicting ones) are discarded.
+          git show HEAD:README.md > "$RUNNER_TEMP/README.fork"
+
+          if git merge --no-edit --no-ff upstream/master; then
+            if cmp -s "$RUNNER_TEMP/README.fork" README.md; then
+              echo "merged=clean" >> "$GITHUB_OUTPUT"
+              echo "readme=unchanged" >> "$GITHUB_OUTPUT"
+            else
+              cp "$RUNNER_TEMP/README.fork" README.md
+              git add README.md
+              git commit --amend --no-edit
+              echo "merged=clean" >> "$GITHUB_OUTPUT"
+              echo "readme=preserved" >> "$GITHUB_OUTPUT"
+            fi
+            exit 0
           fi
 
-      - name: Push updated branch
-        if: steps.merge.outputs.merged == 'clean'
-        run: git push origin master
+          # Conflict path: restore the fork README, then check what remains.
+          cp "$RUNNER_TEMP/README.fork" README.md
+          git add README.md
+          unmerged=$(git diff --name-only --diff-filter=U)
 
-      - name: File an issue on conflict
-        if: failure()
-        uses: actions/github-script@v7
-        with:
-          script: |
-            await github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title: "Upstream sync failed - merge conflict",
-              body: [
-                "The scheduled sync with `invent.kde.org/graphics/krita` (mirrored on ",
-                "GitHub as `KDE/krita`) hit a merge conflict, almost certainly in ",
-                "`libs/ui/kis_splash_screen.cpp` where the custom-splash patch lives.",
-                "",
-                "To fix: pull upstream locally, merge, resolve the conflict in that ",
-                "file (keep the '--- custom splash override ---' block), push, then ",
-                "re-run this workflow or close this issue once `master` is green again."
-              ].join("\n")
-            });
+          if [ -z "$unmerged" ]; then
+            git commit --no-edit
+            echo "merged=readme-preserved" >> "$GITHUB_OUTPUT"
+            echo "readme=preserved" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          {
+            echo "merged=conflict"
+            echo "files<<EOF"
+            printf '%s\n' "$unmerged"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+          git merge --abort || true
+          exit 1
+
+      - name: Report unresolved conflicts
+        if: steps.merge.outputs.merged == 'conflict'
+        run: |
+          files="${{ steps.merge.outputs.files }}"
+          oneline=$(printf '%s' "$files" | tr '\n' ' ')
+          echo "::error::Unresolved upstream merge conflicts: $oneline"
+          {
+            echo "### Upstream sync needs manual resolution"
+            echo
+            echo "Unresolved files:"
+            printf '%s\n' "$files" | sed 's/^/- `/; s/$/`/'
+            echo
+            echo "The merge was aborted, so master is unchanged. Resolve locally,"
+            echo "push the result, then re-run this workflow."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Note fork README preservation
+        if: steps.merge.outputs.readme == 'preserved'
+        run: |
+          echo "Fork README kept verbatim; upstream README changes were skipped." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push updated branch
+        if: steps.merge.outputs.merged != 'conflict'
+        run: git push origin master

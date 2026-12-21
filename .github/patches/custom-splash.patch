@@ -1,0 +1,170 @@
+diff --git a/krita/data/splash/splash.qrc b/krita/data/splash/splash.qrc
+index 1a310282e39c14573e017c783e544c169d703215..4327cb93d3f1436001aff2b6e5dcbdaf2e1824df 100644
+--- a/krita/data/splash/splash.qrc
++++ b/krita/data/splash/splash.qrc
+@@ -9,5 +9,14 @@
+         <file alias="0.png">electrichearts_20250824A_kiki_4K.png</file>
+         <file alias="1.png">splash_holidays_dummy.png</file>
+         <file alias="corpo1.jpg">corpo1.jpg</file>
++        <!-- Custom splashes: one is picked at random per launch.
++             Read in libs/ui/kis_splash_screen.cpp via QDir(":/splash/custom"). -->
++        <file alias="custom/01_eye.jpg">custom/01_eye.jpg</file>
++        <file alias="custom/02_purple_burst.jpg">custom/02_purple_burst.jpg</file>
++        <file alias="custom/03_sky_tower.jpg">custom/03_sky_tower.jpg</file>
++        <file alias="custom/04_moon_tree.jpg">custom/04_moon_tree.jpg</file>
++        <file alias="custom/05_sky_platform.jpg">custom/05_sky_platform.jpg</file>
++        <file alias="custom/06_blue_orb.jpg">custom/06_blue_orb.jpg</file>
++        <file alias="custom/07_petals.jpg">custom/07_petals.jpg</file>
+     </qresource>
+ </RCC>
+diff --git a/libs/ui/kis_splash_screen.cpp b/libs/ui/kis_splash_screen.cpp
+index 8b9e75ae4f95c9288e08033bcb00d616237235bb..175c8c7aa4ad0ed8b96574416610f55ce8c1b8aa 100644
+--- a/libs/ui/kis_splash_screen.cpp
++++ b/libs/ui/kis_splash_screen.cpp
+@@ -14,6 +14,10 @@
+ #include <QCheckBox>
+ #include <kis_debug.h>
+ #include <QFile>
++#include <QFileInfo>
++#include <QDir>
++#include <QRandomGenerator>
++#include <QStandardPaths>
+ #include <QWindow>
+ #include <QSvgWidget>
+ #include <QVBoxLayout>
+@@ -56,6 +60,9 @@ QString KisSplashScreen::Source::description() const
+ 
+ QString KisSplashScreen::Source::artistCredit() const
+ {
++    if (!creditText.isEmpty()) {
++        return creditText;
++    }
+     if (artistName.isEmpty()) {
+         return QString();
+     } else {
+@@ -63,6 +70,85 @@ QString KisSplashScreen::Source::artistCredit() const
+     }
+ }
+ 
++namespace {
++
++// --- custom splash override -------------------------------------------------
++// One splash is picked at random per launch, in this order:
++//   1. $KRITA_CUSTOM_SPLASH (one existing file path, no credit)
++//   2. every png/jpg/jpeg/webp in <config dir>/splashes/ plus
++//      <config dir>/custom_splash.png (Linux: ~/.config/krita/splashes/)
++//   3. the images bundled into this build (:/splash/custom/)
++//   4. nothing: fall through to the stock Krita splash.
++// User images can set a credit via the first line of splashes/credit.txt;
++// bundled images use kBundledCredit. The pick is cached so every caller in one
++// session (startup splash, About dialog, Android splash) sees the same image.
++KisSplashScreen::Source customSplashSource()
++{
++    static const QString kBundledCredit = QStringLiteral("Screenshot by komixkat");
++    static QString s_path;
++    static QString s_credit;
++    static bool s_resolved = false;
++
++    if (!s_resolved) {
++        s_resolved = true;
++        const QString envPath = qEnvironmentVariable("KRITA_CUSTOM_SPLASH");
++        if (!envPath.isEmpty() && QFileInfo::exists(envPath)) {
++            s_path = envPath;
++        } else {
++            const QString configDir =
++                QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation);
++            const QDir splashDir(configDir + QStringLiteral("/splashes"));
++            const QStringList nameFilters = {
++                QStringLiteral("*.png"), QStringLiteral("*.jpg"),
++                QStringLiteral("*.jpeg"), QStringLiteral("*.webp")
++            };
++            QStringList candidates;
++            const QStringList files = splashDir.entryList(
++                nameFilters, QDir::Files | QDir::Readable, QDir::Name);
++            for (const QString &file : files) {
++                candidates << splashDir.filePath(file);
++            }
++            const QString single = configDir + QStringLiteral("/custom_splash.png");
++            if (QFileInfo::exists(single)) {
++                candidates << single;
++            }
++
++            const bool fromUser = !candidates.isEmpty();
++            if (!fromUser) {
++                const QDir bundledDir(QStringLiteral(":/splash/custom"));
++                const QStringList bundled = bundledDir.entryList(nameFilters, QDir::Files, QDir::Name);
++                for (const QString &file : bundled) {
++                    candidates << bundledDir.filePath(file);
++                }
++            }
++            if (!candidates.isEmpty()) {
++                s_path = candidates.at(
++                    int(QRandomGenerator::global()->bounded(quint32(candidates.size()))));
++                if (fromUser) {
++                    QFile creditFile(splashDir.filePath(QStringLiteral("credit.txt")));
++                    if (creditFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
++                        s_credit = QString::fromUtf8(creditFile.readLine()).trimmed();
++                    }
++                } else {
++                    s_credit = kBundledCredit;
++                }
++            }
++        }
++    }
++
++    KisSplashScreen::Source source;
++    source.key = QStringLiteral("custom");
++    source.title = i18nc("Splash screen option using a custom image", "Custom");
++    source.resourcePath = s_path;
++    source.creditText = s_credit;
++    source.isAvailable = !s_path.isEmpty();
++    source.isDefault = false;
++    return source;
++}
++
++} // namespace
++// ---------------------------------------------------------------------------
++
+ KisSplashScreen::KisSplashScreen(int height, QWidget *parent, Qt::WindowFlags f)
+     : QWidget(parent, f)
+       , m_versionHtml(qApp->applicationVersion().toHtmlEscaped())
+@@ -155,6 +241,10 @@ void KisSplashScreen::setLoadingText(QString text)
+ 
+ KisSplashScreen::Source KisSplashScreen::getCurrentSource()
+ {
++    const Source custom = customSplashSource();
++    if (custom.isAvailable) {
++        return custom;
++    }
+     return getAvailableSource(KisConfig(true).splashScreenImage());
+ }
+ 
+@@ -195,6 +285,7 @@ QVector<KisSplashScreen::Source> KisSplashScreen::getSources()
+             i18nc("Splash screen option showing Kiki", "Mascot"),
+             defaultSplashResourcePath(),
+             i18nc("Splash artist name", "Tyson Tan"),
++            QString(),
+             true,
+             true,
+         },
+@@ -205,6 +296,7 @@ QVector<KisSplashScreen::Source> KisSplashScreen::getSources()
+             // This splash screen was also created by Tyson, but they preferred
+             // to not be credited prominently for something so simple.
+             QString(),
++            QString(),
+             canChoose,
+             false,
+         },
+diff --git a/libs/ui/kis_splash_screen.h b/libs/ui/kis_splash_screen.h
+index 60260e7adbe71249b65d2ea65c1f64ef8a3759b1..bbf677d8bc10967e4bc1820ef2112567587f2dd8 100644
+--- a/libs/ui/kis_splash_screen.h
++++ b/libs/ui/kis_splash_screen.h
+@@ -26,6 +26,8 @@ public:
+         QString title;
+         QString resourcePath;
+         QString artistName;
++        // Used verbatim as the on-screen credit when set (fork customization).
++        QString creditText;
+         bool isAvailable;
+         bool isDefault;
+ 

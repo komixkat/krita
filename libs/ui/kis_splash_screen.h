@@ -26,8 +26,6 @@ public:
         QString title;
         QString resourcePath;
         QString artistName;
-        // Used verbatim as the on-screen credit when set (fork customization).
-        QString creditText;
         bool isAvailable;
         bool isDefault;
 
